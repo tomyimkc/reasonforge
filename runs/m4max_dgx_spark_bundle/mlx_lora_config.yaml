@@ -1,0 +1,29 @@
+# ReasonForge 'LoRA Without Regret' Config — Apple M4 Max (48 GB) — Highest Knowledge-per-FLOP Sparse MoE (30B-A3B)
+# ~17GB weights in 48GB RAM, ~3B active parameters per token: 30B knowledge with 3B rollout speed.
+model: "mlx-community/Qwen3-30B-A3B-4bit"
+train: true
+fine_tune_type: lora
+data: "./runs/m4max_dgx_spark_bundle/mlx_data"
+adapter_path: "./runs/m4max_dgx_spark_bundle/adapters/m4_max_48gb_qwen3_30b_a3b"
+batch_size: 1
+iters: 400
+learning_rate: 0.0001
+max_seq_length: 6144
+mask_prompt: true
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 50
+save_every: 100
+lora_parameters:
+  rank: 32
+  scale: 64.0
+  dropout: 0.0
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.switch_mlp.gate_proj"
+    - "mlp.switch_mlp.up_proj"
+    - "mlp.switch_mlp.down_proj"
+    - "mlp.gate"

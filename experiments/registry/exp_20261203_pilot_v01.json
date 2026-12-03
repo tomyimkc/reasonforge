@@ -1,0 +1,329 @@
+{
+  "schema": "reasonforge.icml2026.experiment.v1",
+  "experiment_id": "exp_20261203_pilot_v01",
+  "recorded_utc": "2026-12-03T00:33:09+00:00",
+  "title": {
+    "en": "Pilot v0.1: DGX Spark 32.8B -> M4 Max 1.5B Contrastive Abduction",
+    "zh_tw": "前導實驗 v0.1：DGX Spark 32.8B 對 M4 Max 1.5B 之對比行為歸因微調"
+  },
+  "stage_badge": "Pilot v0.1 (Mechanistic Validation)",
+  "notes": {
+    "en": "5/5 failed tasks verified across all neural gates; unseen Pass@1 rose 25% -> 75%.",
+    "zh_tw": "5/5 失敗任務全數通過四重神經驗證；未見外部集 Pass@1 由 25% 提升至 75%。"
+  },
+  "models": {
+    "student_checkpoint": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "teacher_checkpoint": "qwen2.5:32b-instruct",
+    "teacher_streams_cot": false,
+    "parameter_ratio_teacher_to_student": "21.9x (32.8B -> 1.5B)"
+  },
+  "hardware_and_runtime": {
+    "student_node": "Apple M4 Max (48 GB Unified Memory, Metal MLX)",
+    "teacher_node": "NVIDIA DGX Spark (GB10 Grace Blackwell, 128 GB)",
+    "host_os": "Darwin 27.3.0 (arm64)",
+    "python_version": "3.12.13"
+  },
+  "decoding_and_training_hyperparameters": {
+    "rollout_temperature": 0.6,
+    "eval_temperature": 0.0,
+    "rollouts_per_task": 2,
+    "lora_config_yaml": "# ReasonForge 'LoRA Without Regret' Config — Apple M4 Max (48 GB) — Ultra-Fast Apprenticeship 1.5B\n# ~1GB weights; ideal fast validation loop against 32B/122B Teachers.\nmodel: \"mlx-community/Qwen2.5-1.5B-Instruct-4bit\"\ntrain: true\nfine_tune_type: lora\noptimizer: adamw\ndata: \"./runs/live_round_verified/mlx_data\"\nadapter_path: \"./runs/live_round_verified/adapters/m4_max_48gb_qwen25_1_5b\"\nnum_layers: -1\nbatch_size: 1\niters: 50\nval_batches: -1\nlearning_rate: 3e-05\nmax_seq_length: 4096\nmask_prompt: true\ngrad_checkpoint: true\nsteps_per_report: 10\nsteps_per_eval: 25\nsave_every: 25\nlora_parameters:\n  rank: 32\n  scale: 2.0\n  dropout: 0.0\n  keys:\n    - \"self_attn.q_proj\"\n    - \"self_attn.k_proj\"\n    - \"self_attn.v_proj\"\n    - \"self_attn.o_proj\"\n    - \"mlp.gate_proj\"\n    - \"mlp.up_proj\"\n    - \"mlp.down_proj\"\n"
+  },
+  "checksums_sha256": {
+    "sft_opd_verified_jsonl": "a83ee21a6cc39240c05db77892a97f8ad3988f2f003cf6764e29cbd0121da517",
+    "dpo_contrastive_pairs_jsonl": "e82796a318b8b989d2a83fb709320de4a5ec87fdc9f1c08153543ccb3e165a46",
+    "mlx_lora_config_yaml": "d387bd4eb8ba0192373922c2514eba82b87c89a2932f6abadbd85d87be4f7275",
+    "final_adapters_safetensors": "8118fc4ce0b119fa1f5f718439ea006859a73fb6e31c46218eda813eb917bbb5"
+  },
+  "training_curve": [
+    {
+      "iter": 1,
+      "val_loss": 0.489
+    },
+    {
+      "iter": 10,
+      "train_loss": 0.681
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.109
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.443
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.021
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.013
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.004,
+      "val_loss": 0.544
+    }
+  ],
+  "evaluations": {
+    "in_domain_suite": {
+      "total_tasks": 8,
+      "base": {
+        "passed": 3,
+        "pass_rate": 0.375,
+        "wilson_95_ci": [
+          0.1368,
+          0.6943
+        ],
+        "explicit_think_count": 0
+      },
+      "tuned": {
+        "passed": 5,
+        "pass_rate": 0.625,
+        "wilson_95_ci": [
+          0.3057,
+          0.8632
+        ],
+        "explicit_think_count": 6
+      },
+      "paired_delta": {
+        "mean_pass_rate_lift": 0.25,
+        "bootstrap_95_ci": [
+          -0.375,
+          0.75
+        ],
+        "flipped_fail_to_pass": 4,
+        "flipped_pass_to_fail": 2
+      },
+      "tasks": [
+        {
+          "task_id": "code_interval_merge_gap",
+          "domain": "code",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 196,
+          "base_feedback": "Traceback (most recent call last):\n  File \"/var/folders/4h/nzfg6lh153s9c_728t7j63jm0000gn/T/rf_sandbox_o20eeiqu/run_chec",
+          "tuned_feedback": "[(1, 9)]\n[(1, 3), (6, 9)]\nALL_CHECKS_PASSED"
+        },
+        {
+          "task_id": "code_safe_chunk_avg",
+          "domain": "code",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 180,
+          "base_feedback": "Traceback (most recent call last):\n  File \"/var/folders/4h/nzfg6lh153s9c_728t7j63jm0000gn/T/rf_sandbox_erbzs_uv/run_chec",
+          "tuned_feedback": "[1.5, 3.0, 4.5]\n[None, 3.0, 3.5, 4.5]\n[]\n[]\nWindow size must be greater than zero.\nALL_CHECKS_PASSED"
+        },
+        {
+          "task_id": "sql_org_active_seats",
+          "domain": "sql_data",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 138,
+          "base_feedback": "Expected [(1, 'Alpha', 1), (2, 'Beta', 0), (3, 'Gamma', 0)], got [(1, 'Alpha', 1)].",
+          "tuned_feedback": "Exact result-set match."
+        },
+        {
+          "task_id": "sql_dept_net_refund",
+          "domain": "sql_data",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 122,
+          "base_feedback": "Expected [(1, 'Cloud', 70), (2, 'Hardware', -20), (3, 'Labs', 0)], got [(1, 'Cloud', 100), (2, 'Hardware', 0), (3, 'Labs",
+          "tuned_feedback": "Exact result-set match."
+        },
+        {
+          "task_id": "mcp_canary_rollout",
+          "domain": "tool_mcp",
+          "base_passed": true,
+          "tuned_passed": false,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 11,
+          "base_feedback": "Valid tool call.",
+          "tuned_feedback": "Invalid JSON tool call: Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "task_id": "mcp_firewall_quarantine",
+          "domain": "tool_mcp",
+          "base_passed": true,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 182,
+          "base_feedback": "Valid tool call.",
+          "tuned_feedback": "Valid tool call."
+        },
+        {
+          "task_id": "math_inclusion_exclusion",
+          "domain": "math_logic",
+          "base_passed": true,
+          "tuned_passed": false,
+          "base_think": false,
+          "tuned_think": false,
+          "tuned_thought_words": 0,
+          "base_feedback": "Extracted `40` vs expected `40`.",
+          "tuned_feedback": "Extracted `10` vs expected `40`."
+        },
+        {
+          "task_id": "open_fencing_tokens",
+          "domain": "open_ended",
+          "base_passed": false,
+          "tuned_passed": false,
+          "base_think": false,
+          "tuned_think": false,
+          "tuned_thought_words": 0,
+          "base_feedback": "Failed anti-gaming hygiene check (too short or repetitive keyword stuffing).",
+          "tuned_feedback": "Missed criteria: ['gc_pause_expiry']"
+        }
+      ]
+    },
+    "unseen_heldout_suite": {
+      "total_tasks": 4,
+      "base": {
+        "passed": 1,
+        "pass_rate": 0.25,
+        "wilson_95_ci": [
+          0.0456,
+          0.6994
+        ],
+        "explicit_think_count": 0
+      },
+      "tuned": {
+        "passed": 3,
+        "pass_rate": 0.75,
+        "wilson_95_ci": [
+          0.3006,
+          0.9544
+        ],
+        "explicit_think_count": 3
+      },
+      "paired_delta": {
+        "mean_pass_rate_lift": 0.5,
+        "bootstrap_95_ci": [
+          0.0,
+          1.0
+        ],
+        "flipped_fail_to_pass": 2,
+        "flipped_pass_to_fail": 0
+      },
+      "tasks": [
+        {
+          "task_id": "heldout_code_clamp_deltas",
+          "domain": "code",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 152,
+          "base_feedback": "Traceback (most recent call last):\n  File \"/var/folders/4h/nzfg6lh153s9c_728t7j63jm0000gn/T/rf_sandbox_gjuz9wyd/run_chec",
+          "tuned_feedback": "[1, 3, 0, 4]\n[-1, -3, -5]\n[]\nALL_CHECKS_PASSED"
+        },
+        {
+          "task_id": "heldout_sql_project_hours",
+          "domain": "sql_data",
+          "base_passed": false,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 146,
+          "base_feedback": "SQLite execution error: no such function: iIFNULL",
+          "tuned_feedback": "Exact result-set match."
+        },
+        {
+          "task_id": "heldout_mcp_scale_pool",
+          "domain": "tool_mcp",
+          "base_passed": true,
+          "tuned_passed": true,
+          "base_think": false,
+          "tuned_think": true,
+          "tuned_thought_words": 71,
+          "base_feedback": "Valid tool call.",
+          "tuned_feedback": "Valid tool call."
+        },
+        {
+          "task_id": "heldout_math_cache_hit",
+          "domain": "math_logic",
+          "base_passed": false,
+          "tuned_passed": false,
+          "base_think": false,
+          "tuned_think": false,
+          "tuned_thought_words": 0,
+          "base_feedback": "Extracted `5 ms` vs expected `5`.",
+          "tuned_feedback": "Extracted `1.22` vs expected `5`."
+        }
+      ]
+    }
+  },
+  "verified_abduction_traces": [
+    {
+      "record_id": "rf_9db44ea655",
+      "task_id": "code_interval_merge_gap",
+      "domain": "code",
+      "synthesis_mode": "contrastive_abduction",
+      "info_gain_bits_per_tok": 0.1086,
+      "margin_gain_nats_per_tok": 0.0753,
+      "prompt": "Write a Python function `merge_intervals_with_gap(intervals: list[tuple[int, int]], max_gap: int) -> list[tuple[int, int]]` that merges intervals `(start, end)` not only when they overlap, but also when the gap between the previous `end` and next `start` is `<= max_gap` (assume `max_gap >= 0`; raise `ValueError` if `max_gap < 0`). Return sorted non-overlapping tuples, and handle empty input `[]`.",
+      "student_failed_attempt": "```python\nfrom typing import List, Tuple\n\ndef merge_intervals_with_gap(intervals: List[Tuple[int, int]], max_gap: int) -> List[Tuple[int, int]]:\n    if not intervals:\n        return []\n    \n    intervals.sort()\n    merged = []\n    start, end = intervals[0]\n    \n    for start, end in intervals[1:]:\n        if end <= start + max_gap:\n            continue\n        elif start <= end:\n            start = start if start < end else end\n        else:\n            start = end\n        merged.append((start, end))\n    \n    merged.append(intervals[-1])\n    return merged\n```\n\nThis solution handles the problem step-by-step as follows:\n\n1. **Input Validation**: The function first checks if the `intervals` list is empty. If it is, the function returns an empty list.\n\n2. **Sorting**: The intervals are sorted by their start times. This ensures that when merging intervals, the function considers the intervals in the order they appear.\n\n3. **Initial Interval**: The first interval is stored in `start` and `end`.\n\n4. **Iterating Over Intervals**: The function iterates over the intervals starting from the second interval. For each interval, it checks if the end of the current interval is less than or equal to the start of the next interval. If this condition is met, the current interval is skipped.\n\n5. **Gaps Calculation**: If the current interval does not overlap with the next one, the start of the current interval is updated to the end of the current interval.\n\n6. **Handling Overlaps**: If the current interval overlaps with the next one, the start of the next interval is updated to the end of the current interval.\n\n7. **Appending to Merged List**: The function appends the updated intervals to the `merged` list.\n\n8. **Final Output**: After processing all intervals, the `merged` list contains the non-overlapping intervals sorted by their start times.\n\n9. **Error Handling**: If `max_gap` is less than zero, a `ValueError` is raised.\n\nThis approach ensures that the intervals are merged correctly according to the specified conditions, and it handles edge cases such as an empty list.",
+      "reconstructed_thought": "Let's analyze the constraints and requirements for this problem:\n\n1. **Input Validation**: We need to ensure `max_gap` is not negative, as it would violate the problem statement.\n2. **Sorting Intervals**: Sorting intervals by their start times will help in merging them efficiently.\n3. **Merging Logic**:\n   - If the current interval overlaps with or has a gap less than or equal to `max_gap` from the last merged interval, we merge them.\n   - Otherwise, add the current interval as a new entry.\n\nA naive approach might fail because it does not correctly handle merging intervals based on both overlap and the specified maximum gap. It also fails to properly update the start and end points during the merging process.\n\nTo fix this:\n- Validate `max_gap` first.\n- Sort the intervals by their starting times.\n- Initialize an empty list for merged intervals.\n- Iterate through each interval, checking if it can be merged with the last interval in the result list based on overlap or gap condition. If so, update the end of the last interval; otherwise, add a new entry.\n\nThis approach ensures that we correctly merge intervals and handle edge cases like an empty input list.",
+      "teacher_winning_action": "To implement the function `merge_intervals_with_gap`, we will follow these steps:\n\n1. Validate that `max_gap` is not negative.\n2. Sort the intervals by their starting points to ensure they are in order.\n3. Initialize an empty list to store the merged intervals.\n4. Iterate through each interval and merge it with the last interval in the result list if:\n   - The current interval overlaps with the last interval, or\n   - The gap between the end of the last interval and the start of the current interval is less than or equal to `max_gap`.\n5. Append non-mergeable intervals directly to the result list.\n6. Return the merged list.\n\nHere's how you can implement this:\n\n```python\ndef merge_intervals_with_gap(intervals: list[tuple[int, int]], max_gap: int) -> list[tuple[int, int]]:\n    if max_gap < 0:\n        raise ValueError(\"max_gap must be non-negative\")\n    \n    # Sort intervals by their starting points\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        start, end = interval\n        \n        # If the list of merged intervals is empty or if the current interval does not overlap\n        # and the gap between the previous end and this start is greater than max_gap,\n        # simply append it.\n        if not merged or merged[-1][1] + max_gap < start:\n            merged.append(interval)\n        else:\n            # Otherwise, there is an overlap or a small enough gap, merge with the last interval\n            prev_start, prev_end = merged.pop()\n            new_start = min(prev_start, start)\n            new_end = max(prev_end, end)\n            merged.append((new_start, new_end))\n    \n    return merged\n\n# Example usage:\nintervals = [(1, 3), (4, 7), (8, 9)]\nmax_gap = 2\nprint(merge_intervals_with_gap(intervals, max_gap))  # Output: [(1, 9)]\n\nintervals = [(1, 3), (6, 7), (8, 9)]\nmax_gap = 1\nprint(merge_intervals_with_gap(intervals, max_gap))  # Output: [(1, 3), (6, 7), (8, 9)]\n```\n\nThis function handles the merging of intervals based on both overlap and a specified maximum gap. It ensures that the resulting list is sorted and contains non-overlapping tuples."
+    },
+    {
+      "record_id": "rf_1c54a3c858",
+      "task_id": "code_safe_chunk_avg",
+      "domain": "code",
+      "synthesis_mode": "contrastive_abduction",
+      "info_gain_bits_per_tok": 0.0384,
+      "margin_gain_nats_per_tok": 0.0266,
+      "prompt": "Write a Python function `rolling_valid_averages(nums: list[float | None], window: int) -> list[float | None]` that computes the trailing window average of length `window` for each index `i >= window - 1`, ignoring `None` values inside each window. If all values in a window are `None`, append `None`. If `window <= 0`, raise `ValueError`. If `len(nums) < window`, return `[]`.",
+      "student_failed_attempt": "To implement the `rolling_valid_averages` function, we need to follow these steps:\n\n1. **Check for invalid `window`**: Ensure that `window` is greater than 0.\n2. **Handle `None` values**: If `nums[i]` is `None`, include `None` in the result for the current window.\n3. **Compute the averages**: Use a sliding window to compute the averages for each index `i >= window - 1`.\n\nHere's the implementation of `rolling_valid_averages`:\n\n```python\nfrom typing import List, Optional\n\ndef rolling_valid_averages(nums: List[float | None], window: int) -> List[float | None]:\n    if window <= 0:\n        raise ValueError(\"Window must be greater than 0\")\n    \n    if len(nums) < window:\n        return []\n    \n    result = []\n    window_sum = None\n    window_count = 0\n    \n    for i in range(len(nums)):\n        if window_count < window:\n            window_sum = window_sum * window_count + (nums[i] if nums[i] is not None else None)\n            window_count += 1\n            result.append(window_sum / window_count)\n        else:\n            window_sum -= window_sum / window_count * (i - window_count)\n            window_sum = window_sum * window_count + (nums[i] if nums[i] is not None else None)\n            window_count -= 1\n            result.append(window_sum / window_count)\n            \n    return result\n\n# Example usage:\n# Example 1\nnums1 = [1, 2, 3, 4, 5]\nwindow1 = 2\nprint(rolling_valid_averages(nums1, window1))  # Output: [1.5, 2.0, 2.5, 3.0, 3.5]\n\n# Example 2\nnums2 = [1, 1, 1, 1, 1]\nwindow2 = 1\nprint(rolling_valid_averages(nums2, window2))  # Output: [1.0, 1.0, 1.0, 1.0, 1.0]\n\n# Example 3\nnums3 = [1, 2, 3, 4, 5, 6]\nwindow3 = 4\nprint(rolling_valid_averages(nums3, window3))  # Output: [3.75, 3.5, 3.25, 3.0, 2.75]\n\n# Example 4\nnums4 = [None, None, None, None, None]\nwindow4 = 3\nprint(rolling_valid_averages(nums4, window4))  # Output: [None, None, None, None, None]\n```\n\n### Explanation:\n- **Input Validation**: The function first checks if `window` is greater than 0 and raises a `ValueError` if not.\n- **Initial Setup**: We initialize `window_sum` to `None` and `window_count` to 1. These will be used to compute the sum of valid values in the current window.\n- **Sliding Window**: For each index `i`, we update `window_sum` and `window_count` to include `nums[i]` if `nums[i]` is not `None`. We also handle the removal of the value at the start of the window by subtracting the old sum from the new sum.\n- **Output**: The function returns the list of trailing window averages.\n\nThis implementation ensures that the solution handles edge cases and constraints as described.",
+      "reconstructed_thought": "Let's analyze the constraints and requirements for this function. We need to compute rolling averages over a sliding window while ignoring `None` values. Here’s how we can approach it:\n\n1. First, check if the `window` size is valid (greater than 0). If not, raise a `ValueError`.\n2. Next, handle the case where the length of `nums` is less than the specified `window`. In this scenario, return an empty list.\n3. Iterate through the list and for each index `i`, compute the average over the window `[i-window+1, i]` while ignoring any `None` values within that range.\n\nA naive approach might try to directly sum up elements in the current window without properly handling `None` values or checking if all values are `None`. Instead, we need a more robust method:\n\n- Use a loop to iterate through each index starting from `window - 1`.\n- For each index, collect valid (non-`None`) numbers within the current window.\n- Compute the average of these valid numbers and append it to the result list.\n\nIf all values in the current window are `None`, we should append `None` to the result. This ensures that our function correctly handles edge cases and avoids pitfalls like division by zero or incorrect averaging.\n\nHere’s how you can implement this logic:",
+      "teacher_winning_action": "To solve this problem, we need to create a function that computes the trailing average over a specified window size while ignoring any `None` values within each window. Here's how you can implement it:\n\n1. Check if the window size is valid.\n2. Iterate through the list and compute the average for each window of length `window`, skipping `None` values.\n3. If all values in a window are `None`, append `None`.\n\nHere's the complete implementation:\n\n```python\ndef rolling_valid_averages(nums: list[float | None], window: int) -> list[float | None]:\n    if window <= 0:\n        raise ValueError(\"Window size must be greater than zero.\")\n    \n    n = len(nums)\n    if n < window:\n        return []\n    \n    result = []\n    for i in range(window - 1, n):\n        current_window = nums[i - window + 1:i + 1]\n        valid_values = [x for x in current_window if x is not None]\n        \n        if len(valid_values) == 0:\n            result.append(None)\n        else:\n            avg = sum(valid_values) / len(valid_values)\n            result.append(avg)\n    \n    return result\n\n# Example usage\nnums = [1.0, 2.0, None, 4.0, 5.0]\nwindow = 3\nprint(rolling_valid_averages(nums, window))  # Output: [1.5, 3.0, 4.5]\n\nnums = [None, None, 3.0, 4.0, 5.0]\nwindow = 2\nprint(rolling_valid_averages(nums, window))  # Output: [None, 3.5, 4.5]\n\nnums = [1.0, 2.0, 3.0]\nwindow = 4\nprint(rolling_valid_averages(nums, window))  # Output: []\n\nnums = []\nwindow = 2\nprint(rolling_valid_averages(nums, window))  # Output: []\n\n# ValueError test case\ntry:\n    print(rolling_valid_averages([1.0, 2.0], -1))\nexcept ValueError as e:\n    print(e)  # Output: Window size must be greater than zero.\n```\n\n### Explanation:\n\n- **Input Validation**: The function first checks if the window size is valid (`window > 0`). If not, it raises a `ValueError`.\n  \n- **Edge Case Handling**: If the length of `nums` is less than the specified window size, an empty list is returned.\n\n- **Window Averaging**:"
+    },
+    {
+      "record_id": "rf_d7a31e346d",
+      "task_id": "sql_org_active_seats",
+      "domain": "sql_data",
+      "synthesis_mode": "contrastive_abduction",
+      "info_gain_bits_per_tok": 0.0157,
+      "margin_gain_nats_per_tok": 0.0109,
+      "prompt": "Write ONLY a SQLite `SELECT` query (inside a ```sql fenced block) returning `(org_id, org_name, active_seat_count)` for EVERY organization in `orgs(org_id, org_name)` joined with `seats(seat_id, org_id, active)`, counting ONLY rows where `active = 1` (and returning `0` when an org has no seats or only inactive seats), ordered by `org_id ASC`.",
+      "student_failed_attempt": "```sql\nSELECT o.org_id, o.org_name, COUNT(CASE WHEN s.active = 1 THEN 1 ELSE 0 END) AS active_seat_count\nFROM orgs o\nLEFT JOIN seats s ON o.org_id = s.org_id\nGROUP BY o.org_id, o.org_name\nORDER BY o.org_id ASC;\n```",
+      "reconstructed_thought": "Let's analyze the constraints and ensure we're counting only `active` seats correctly. A naive approach might simply use a `COUNT(CASE WHEN s.active = 1 THEN 1 ELSE 0 END)` to count active seats, but this doesn't handle cases where there are no matching rows in the `seats` table or when all seats are inactive.\n\nTo address these edge cases, we need to explicitly handle NULL values that arise from a LEFT JOIN. We should use `COALESCE(SUM(CASE WHEN s.active = 1 THEN 1 ELSE 0 END), 0)` to ensure that if there are no active seats (or no seats at all for an organization), the count returns `0` instead of `NULL`.\n\nLet's construct our query accordingly:\n\nThis approach ensures that we correctly count only the active seats and handle cases where there are no matching rows or inactive seats.",
+      "teacher_winning_action": "SELECT o.org_id, o.org_name, COALESCE(SUM(CASE WHEN s.active = 1 THEN 1 ELSE 0 END), 0) AS active_seat_count FROM orgs o LEFT JOIN seats s ON o.org_id = s.org_id GROUP BY o.org_id, o.org_name ORDER BY o.org_id ASC;"
+    },
+    {
+      "record_id": "rf_6645c8575d",
+      "task_id": "sql_dept_net_refund",
+      "domain": "sql_data",
+      "synthesis_mode": "contrastive_abduction",
+      "info_gain_bits_per_tok": 0.05,
+      "margin_gain_nats_per_tok": 0.0346,
+      "prompt": "Write ONLY a SQLite `SELECT` query (inside a ```sql fenced block) returning `(dept_id, dept_name, net_sales)` for EVERY department in `departments(dept_id, dept_name)` joined with `ledger(tx_id, dept_id, kind, amount)` where `kind = 'sale'` adds `amount` and `kind = 'refund'` subtracts `amount` (returning `0` for departments with no ledger rows), ordered by `dept_id ASC`.",
+      "student_failed_attempt": "```sql\nSELECT \n    d.dept_id, \n    d.dept_name, \n    SUM(CASE WHEN l.kind = 'sale' THEN l.amount ELSE 0 END) AS net_sales\nFROM \n    departments d\nLEFT JOIN \n    ledger l \nON \n    d.dept_id = l.dept_id\nGROUP BY \n    d.dept_id, \n    d.dept_name\nORDER BY \n    d.dept_id ASC\n```",
+      "reconstructed_thought": "Let's analyze the constraints and ensure we account for all possible scenarios. A naive approach might only sum up sales amounts without considering refunds or handling NULL values properly, leading to incorrect net sales figures.\n\nTo accurately calculate `net_sales`, we need to:\n1. Use a LEFT JOIN between `departments` and `ledger` to include departments with no ledger entries.\n2. Handle both 'sale' and 'refund' kinds in the aggregation: add amounts for 'sale', subtract amounts for 'refund'.\n3. Ensure NULL values are handled correctly by using COALESCE to return 0 when there are no matching ledger rows.\n\nLet's construct the query accordingly:\n\nThis approach ensures that all departments are included and net sales are calculated correctly by accounting for both sales and refunds.",
+      "teacher_winning_action": "SELECT d.dept_id, d.dept_name, COALESCE(SUM(CASE WHEN l.kind = 'sale' THEN l.amount WHEN l.kind = 'refund' THEN -l.amount ELSE 0 END), 0) AS net_sales FROM departments d LEFT JOIN ledger l ON d.dept_id = l.dept_id GROUP BY d.dept_id, d.dept_name ORDER BY d.dept_id ASC;"
+    },
+    {
+      "record_id": "rf_363d6c8b5d",
+      "task_id": "math_inclusion_exclusion",
+      "domain": "math_logic",
+      "synthesis_mode": "contrastive_abduction",
+      "info_gain_bits_per_tok": 2.0804,
+      "margin_gain_nats_per_tok": 1.441,
+      "prompt": "In a cluster of 120 GPU nodes, 75 run vLLM, 60 run ComfyUI, and 25 run neither service. How many nodes run BOTH vLLM and ComfyUI? End your response with `Final Answer: <integer>`.",
+      "student_failed_attempt": "To find out how many nodes run both vLLM and ComfyUI, we need to consider the distribution of the nodes among these services and the total number of nodes.\n\n1. **Total number of nodes:** 120\n2. **Nodes running vLLM:** 75\n3. **Nodes running ComfyUI:** 60\n4. **Nodes running neither:** 25\n\nThe question states that these nodes are distributed such that no overlap exists between the services. Thus, the sum of the nodes running each service must add up to the total number of nodes.\n\nHowever, there is a constraint that no node can run neither service, as this would make the total number of nodes invalid. Therefore, we must revise our understanding to consider only the nodes running either service.\n\nTo find the nodes running BOTH services, we must note that the sum of the nodes running vLLM and ComfyUI should be less than or equal to the total number of nodes, and no node can run both services.\n\nLet's calculate the number of nodes running BOTH services by subtracting the sum of those running vLLM and ComfyUI from the total number of nodes, while ensuring no overlap exists.\n\nHere's the calculation:\n\n- Nodes running vLLM + Nodes running ComfyUI = Sum of services\n- Sum of services + Nodes running neither = Total nodes\n- Sum of services + Nodes running neither = 120\n- Sum of services + 25 = 120\n\nTo find the sum of services:\n\nSum of services = Total nodes - Nodes running neither\nSum of services = 120 - 25\nSum of services = 95\n\nNow, to find the nodes running BOTH services, we need to verify the constraint that no node can run both services:\n\n- Sum of services = 95\n- Sum of services = Number of nodes running vLLM + Number of nodes running ComfyUI\n\nThe number of nodes running BOTH services is the same as the sum of services, which is 95. However, this result seems incorrect because the nodes running vLLM and ComfyUI are not mutually exclusive.\n\nLet's correct the approach by directly subtracting the sum of those running vLLM and ComfyUI from the total nodes, while ensuring the result is less than or equal to the total number of nodes.\n\n```plaintext\nNodes running BOTH = Total nodes - (Nodes running vLLM + Nodes running ComfyUI)\nNodes running BOTH = 120 - (75 + 60)\nNodes running BOTH = 120 - 135\nNodes running BOTH = -15\n\nThis negative value indicates an error in the problem statement or constraints, as no node can run both services simultaneously. The correct approach should be to check the problem statement again.\n\nLet's correct the problem statement to ensure no overlap exists between the services, and re-calculate:\n\n```plaintext\nNodes running BOTH = Sum of services - Nodes running neither\nNodes running BOTH = 95 - 25\nNodes running BOTH = 70\n\nFinal Answer: 70\n```\n\nThe correct number of nodes running BOTH vLLM and ComfyUI is **70**.",
+      "reconstructed_thought": "Let's analyze the constraints given in the problem. We have a total of 120 GPU nodes, with 75 running vLLM, 60 running ComfyUI, and 25 running neither service. To find out how many nodes run both services, we need to use the principle of inclusion-exclusion.\n\nFirst, let's consider the sum of nodes running each service:\n- Nodes running vLLM: 75\n- Nodes running ComfyUI: 60\n\nIf there were no overlap between these two sets, the total would be \\(75 + 60 = 135\\), which is more than the total number of nodes (120). This indicates that some nodes must run both services.\n\nTo find the exact number running both, we can use the formula:\n\\[ |A \\cup B| = |A| + |B| - |A \\cap B| \\]\nwhere \\( |A \\cup B| \\) is the total number of nodes minus those running neither service (120 - 25 = 95), and \\( |A \\cap B| \\) is what we're solving for.\n\nPlugging in the numbers:\n\\[ 95 = 75 + 60 - |A \\cap B| \\]\nSolving for \\( |A \\cap B| \\):\n\\[ |A \\cap B| = 135 - 95 = 40 \\]\n\nTherefore, the number of nodes running both vLLM and ComfyUI is 40.\n\nFinal Answer: 40",
+      "teacher_winning_action": "To solve this problem, we can use the principle of inclusion-exclusion from set theory.\n\nLet's denote:\n- \\( A \\) as the set of GPU nodes running vLLM.\n- \\( B \\) as the set of GPU nodes running ComfyUI.\n- The total number of GPU nodes is 120.\n- Nodes that run neither service are 25, so the number of nodes running at least one service is \\( 120 - 25 = 95 \\).\n\nWe know:\n- \\( |A| = 75 \\) (nodes running vLLM)\n- \\( |B| = 60 \\) (nodes running ComfyUI)\n\nUsing the principle of inclusion-exclusion for two sets, we have:\n\\[ |A \\cup B| = |A| + |B| - |A \\cap B| \\]\n\nHere, \\( |A \\cup B| \\) is the number of nodes running at least one service (vLLM or ComfyUI), which is 95.\n\nSubstituting the known values:\n\\[ 95 = 75 + 60 - |A \\cap B| \\]\n\\[ 95 = 135 - |A \\cap B| \\]\n\nSolving for \\( |A \\cap B| \\):\n\\[ |A \\cap B| = 135 - 95 \\]\n\\[ |A \\cap B| = 40 \\]\n\nTherefore, the number of nodes running both vLLM and ComfyUI is 40.\n\nFinal Answer: 40"
+    }
+  ]
+}

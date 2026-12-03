@@ -1,0 +1,161 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "adapter_path": "./runs/live_round_verified/adapters/m4_max_48gb_qwen25_1_5b",
+  "total_tasks": 8,
+  "base": {
+    "passed": 3,
+    "explicit_think_count": 0,
+    "details": [
+      {
+        "task_id": "code_interval_merge_gap",
+        "domain": "code",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Traceback (most recent call last):\n  File \"/var/folders/4h/nzfg6lh153s9c_728t7j63jm0000gn/T/rf_sandbox_o20eeiqu/run_chec"
+      },
+      {
+        "task_id": "code_safe_chunk_avg",
+        "domain": "code",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Traceback (most recent call last):\n  File \"/var/folders/4h/nzfg6lh153s9c_728t7j63jm0000gn/T/rf_sandbox_erbzs_uv/run_chec"
+      },
+      {
+        "task_id": "sql_org_active_seats",
+        "domain": "sql_data",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Expected [(1, 'Alpha', 1), (2, 'Beta', 0), (3, 'Gamma', 0)], got [(1, 'Alpha', 1)]."
+      },
+      {
+        "task_id": "sql_dept_net_refund",
+        "domain": "sql_data",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Expected [(1, 'Cloud', 70), (2, 'Hardware', -20), (3, 'Labs', 0)], got [(1, 'Cloud', 100), (2, 'Hardware', 0), (3, 'Labs"
+      },
+      {
+        "task_id": "mcp_canary_rollout",
+        "domain": "tool_mcp",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Valid tool call."
+      },
+      {
+        "task_id": "mcp_firewall_quarantine",
+        "domain": "tool_mcp",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Valid tool call."
+      },
+      {
+        "task_id": "math_inclusion_exclusion",
+        "domain": "math_logic",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Extracted `40` vs expected `40`."
+      },
+      {
+        "task_id": "open_fencing_tokens",
+        "domain": "open_ended",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Failed anti-gaming hygiene check (too short or repetitive keyword stuffing)."
+      }
+    ]
+  },
+  "tuned": {
+    "passed": 5,
+    "explicit_think_count": 6,
+    "details": [
+      {
+        "task_id": "code_interval_merge_gap",
+        "domain": "code",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": true,
+        "thought_words": 196,
+        "feedback": "[(1, 9)]\n[(1, 3), (6, 9)]\nALL_CHECKS_PASSED"
+      },
+      {
+        "task_id": "code_safe_chunk_avg",
+        "domain": "code",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": true,
+        "thought_words": 180,
+        "feedback": "[1.5, 3.0, 4.5]\n[None, 3.0, 3.5, 4.5]\n[]\n[]\nWindow size must be greater than zero.\nALL_CHECKS_PASSED"
+      },
+      {
+        "task_id": "sql_org_active_seats",
+        "domain": "sql_data",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": true,
+        "thought_words": 138,
+        "feedback": "Exact result-set match."
+      },
+      {
+        "task_id": "sql_dept_net_refund",
+        "domain": "sql_data",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": true,
+        "thought_words": 122,
+        "feedback": "Exact result-set match."
+      },
+      {
+        "task_id": "mcp_canary_rollout",
+        "domain": "tool_mcp",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": true,
+        "thought_words": 11,
+        "feedback": "Invalid JSON tool call: Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "task_id": "mcp_firewall_quarantine",
+        "domain": "tool_mcp",
+        "passed": true,
+        "score": 1.0,
+        "has_think_chain": true,
+        "thought_words": 182,
+        "feedback": "Valid tool call."
+      },
+      {
+        "task_id": "math_inclusion_exclusion",
+        "domain": "math_logic",
+        "passed": false,
+        "score": 0.0,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Extracted `10` vs expected `40`."
+      },
+      {
+        "task_id": "open_fencing_tokens",
+        "domain": "open_ended",
+        "passed": false,
+        "score": 0.75,
+        "has_think_chain": false,
+        "thought_words": 0,
+        "feedback": "Missed criteria: ['gc_pause_expiry']"
+      }
+    ]
+  }
+}

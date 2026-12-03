@@ -1,0 +1,15 @@
+# Python / Virtualenv / Cache
+.venv/
+.hf_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Large model weights & temporary run checkpoints (keep JSONL/JSON telemetry, ignore heavy safetensors)
+*.safetensors
+runs/probe_*
+runs/live_round_01/
+.DS_Store

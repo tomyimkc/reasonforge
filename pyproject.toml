@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reasonforge"
+version = "0.1.0"
+description = "Closed-loop AI self-learning toolkit: Contrastive Behavioral Abduction, 4-Gate Thought Verification, Dual-Mode Verifiers, and LoRA-Without-Regret OPD/GRPO training."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.25.0",
+    "pydantic>=2.5.0",
+]
+
+[project.optional-dependencies]
+mac-mlx = [
+    "mlx>=0.22.0",
+    "mlx-lm>=0.21.0",
+]
+local-scorer = [
+    "torch>=2.2.0",
+    "transformers>=4.46.0",
+]
+gpu-train = [
+    "torch>=2.4.0",
+    "transformers>=4.48.0",
+    "trl>=0.15.0",
+    "peft>=0.14.0",
+    "datasets>=3.0.0",
+    "unsloth",
+    "vllm>=0.7.0",
+]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+reasonforge = "reasonforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

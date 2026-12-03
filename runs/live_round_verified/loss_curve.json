@@ -1,0 +1,9 @@
+[
+  {"iter": 1, "val_loss": 0.489},
+  {"iter": 10, "train_loss": 0.681},
+  {"iter": 20, "train_loss": 0.109},
+  {"iter": 25, "val_loss": 0.443},
+  {"iter": 30, "train_loss": 0.021},
+  {"iter": 40, "train_loss": 0.013},
+  {"iter": 50, "train_loss": 0.004, "val_loss": 0.544}
+]

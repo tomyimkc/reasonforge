@@ -1,0 +1,31 @@
+# ReasonForge 'LoRA Without Regret' Config — Apple M4 Max (48 GB) — Ultra-Fast Apprenticeship 1.5B
+# ~1GB weights; ideal fast validation loop against 32B/122B Teachers.
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: "./runs/live_round_verified/mlx_data"
+adapter_path: "./runs/live_round_verified/adapters/m4_max_48gb_qwen25_1_5b"
+num_layers: -1
+batch_size: 1
+iters: 50
+val_batches: -1
+learning_rate: 3e-05
+max_seq_length: 4096
+mask_prompt: true
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 25
+save_every: 25
+lora_parameters:
+  rank: 32
+  scale: 2.0
+  dropout: 0.0
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"

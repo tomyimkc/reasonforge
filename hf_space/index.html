@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReasonForge — ICML-2026 Reproducible Experiment Log</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <span class="venue-tag" id="venueTag">ICML-2026 Reproducibility Protocol · Open Lab Log</span>
+        <h1 id="mainTitle">ReasonForge: Contrastive Behavioral Abduction</h1>
+        <p class="subtitle" id="mainSubtitle"></p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btnZh" onclick="setLang('zh_tw')">繁體中文</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="notice-box" id="scientificNotice"></div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="results" onclick="switchTab('results')" id="tabBtnResults"></button>
+      <button class="tab-btn" data-tab="traces" onclick="switchTab('traces')" id="tabBtnTraces"></button>
+      <button class="tab-btn" data-tab="method" onclick="switchTab('method')" id="tabBtnMethod"></button>
+      <button class="tab-btn" data-tab="repro" onclick="switchTab('repro')" id="tabBtnRepro"></button>
+    </nav>
+
+    <!-- Tab 1: Results, 95% CIs & Loss Curve -->
+    <section class="tab-panel active" id="panel-results">
+      <div class="two-col">
+        <div class="card">
+          <h2 id="ciChartTitle"></h2>
+          <div id="ciSvgContainer"></div>
+        </div>
+        <div class="card">
+          <h2 id="lossChartTitle"></h2>
+          <div id="lossSvgContainer"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h2 id="heldoutTableTitle"></h2>
+        <div style="overflow-x:auto;">
+          <table id="heldoutTable"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="indomainTableTitle"></h2>
+        <div style="overflow-x:auto;">
+          <table id="indomainTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Interactive 4-Gate Trace Inspector -->
+    <section class="tab-panel" id="panel-traces">
+      <div class="card">
+        <div class="trace-selector-bar">
+          <label for="traceSelect" style="font-weight:600;" id="traceSelectLabel"></label>
+          <select id="traceSelect" onchange="renderSelectedTrace()"></select>
+          <span id="traceGateBadges"></span>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <h3 id="lblPrompt"></h3>
+          <pre id="tracePrompt"></pre>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 id="lblStudentFail"></h3>
+            <pre id="traceStudentFail"></pre>
+          </div>
+          <div>
+            <h3 id="lblReconstructedThink"></h3>
+            <div class="thought-box" id="traceThought"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="lblTeacherWin"></h3>
+          <pre id="traceTeacherWin"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Methodology & Competitive Roadmap -->
+    <section class="tab-panel" id="panel-method">
+      <div class="two-col">
+        <div class="card" id="methodCard"></div>
+        <div class="card" id="roadmapCard"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: ICML 2026 Reproducibility Manifest -->
+    <section class="tab-panel" id="panel-repro">
+      <div class="two-col">
+        <div class="card" id="reproEnvCard"></div>
+        <div class="card" id="reproHashCard"></div>
+      </div>
+      <div class="card">
+        <h2 id="yamlTitle"></h2>
+        <pre id="yamlBlock"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="./data/experiments_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
