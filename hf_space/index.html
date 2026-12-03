@@ -14,9 +14,14 @@
         <h1 id="mainTitle">ReasonForge: Contrastive Behavioral Abduction</h1>
         <p class="subtitle" id="mainSubtitle"></p>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language toggle">
-        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
-        <button class="lang-btn" id="btnZh" onclick="setLang('zh_tw')">繁體中文</button>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="btnZh" onclick="setLang('zh_tw')">繁體中文</button>
+        </div>
+        <div>
+          <select id="expSelect" onchange="renderAll()" style="min-width:260px; font-weight:600;"></select>
+        </div>
       </div>
     </header>
 
@@ -31,8 +36,15 @@
       <button class="tab-btn" data-tab="repro" onclick="switchTab('repro')" id="tabBtnRepro"></button>
     </nav>
 
-    <!-- Tab 1: Results, 95% CIs & Loss Curve -->
+    <!-- Tab 1: Results, 4-Arm Ablation, 95% CIs & Loss Curve -->
     <section class="tab-panel active" id="panel-results">
+      <div class="card" id="ablationCard" style="display:none; margin-bottom: 18px;">
+        <h2 id="ablationTableTitle"></h2>
+        <div style="overflow-x:auto;">
+          <table id="ablationTable"></table>
+        </div>
+      </div>
+
       <div class="two-col">
         <div class="card">
           <h2 id="ciChartTitle"></h2>
@@ -51,7 +63,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="indomainCard">
         <h2 id="indomainTableTitle"></h2>
         <div style="overflow-x:auto;">
           <table id="indomainTable"></table>

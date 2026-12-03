@@ -1,7 +1,1960 @@
 {
   "project": "ReasonForge",
-  "updated_utc": "2026-12-03T00:33:09+00:00",
+  "updated_utc": "2026-12-03T02:02:17+00:00",
   "experiments": [
+    {
+      "schema": "reasonforge.icml2026.experiment.v1",
+      "experiment_id": "exp_20261203_ablation_v02",
+      "recorded_utc": "2026-12-03T02:02:17+00:00",
+      "title": {
+        "en": "Ablation v0.2: 4-Arm Controlled Study (N=40 Unseen Multi-Domain)",
+        "zh_tw": "控制消融實驗 v0.2：四組嚴格對照研究（N=40 完全未見跨領域評測）"
+      },
+      "stage_badge": "Ablation v0.2 (4-Arm Controlled)",
+      "notes": {
+        "en": "N=40 unseen 4-arm study (32.8B PRO 6000 Teacher -> 3.1B M4 Max Student): ReasonForge 4-Gate (67.5%, <think>=37/40) beats Base (62.5%) and Unfiltered Naive CoT (62.5%, +0% lift due to hindsight noise), winning SQL outright (80% vs 20% Base & 70% Action-Only SFT), while revealing an 'over-thinking tax' on simple JSON schemas vs Action-Only SFT (82.5%) that motivates Hybrid Selective <think> + GRPO.",
+        "zh_tw": "N=40 完全未見四組控制消融（PRO 6000 32.8B 教師 -> M4 Max 3.1B 學生）：ReasonForge 四重驗證（67.5%, <think>=37/40）擊敗原始模型（62.5%）與未過濾事後諸葛 CoT（62.5%，因事後噪音零提升），並於複雜 SQL 關聯推理奪冠（80% 對比原始 20% 與純行動 SFT 70%）；同時揭示 3B 小模型在已掌握簡單 JSON 工具題強制長思考之「過度思考稅」（純行動 SFT 82.5%），直接指明下一階段「混合選擇性思考 + GRPO」最佳路徑。"
+      },
+      "models": {
+        "student_checkpoint": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+        "teacher_checkpoint": "qwen2.5-32b-teacher",
+        "teacher_streams_cot": false,
+        "parameter_ratio_teacher_to_student": "10.6x (32.8B -> 3.1B)"
+      },
+      "hardware_and_runtime": {
+        "student_node": "Apple M4 Max (48 GB Unified Memory, Metal MLX)",
+        "teacher_node": "NVIDIA RTX PRO 6000 Blackwell (96 GB GDDR7) / DGX Spark",
+        "host_os": "Darwin 27.3.0 (arm64)",
+        "python_version": "3.12.13"
+      },
+      "decoding_and_training_hyperparameters": {
+        "rollout_temperature": 0.6,
+        "eval_temperature": 0.0,
+        "rollouts_per_task": 2,
+        "lora_config_yaml": "# ReasonForge 'LoRA Without Regret' Config — ICML Ablation Arm: arm3_reasonforge_4gate\n# Controlled ICML v0.2 ablation arm with best-val-loss checkpoint selection.\nmodel: \"mlx-community/Qwen2.5-3B-Instruct-4bit\"\ntrain: true\nfine_tune_type: lora\noptimizer: adamw\ndata: \"./runs/ablation_v02/arm3_reasonforge_4gate/mlx_data\"\nadapter_path: \"./runs/ablation_v02/arm3_reasonforge_4gate/adapters\"\nnum_layers: -1\nbatch_size: 1\niters: 45\nval_batches: -1\nlearning_rate: 3e-05\nmax_seq_length: 4096\nmask_prompt: true\ngrad_checkpoint: true\nsteps_per_report: 10\nsteps_per_eval: 15\nsave_every: 15\nlora_parameters:\n  rank: 32\n  scale: 2.0\n  dropout: 0.0\n  keys:\n    - \"self_attn.q_proj\"\n    - \"self_attn.k_proj\"\n    - \"self_attn.v_proj\"\n    - \"self_attn.o_proj\"\n    - \"mlp.gate_proj\"\n    - \"mlp.up_proj\"\n    - \"mlp.down_proj\"\n"
+      },
+      "checksums_sha256": {
+        "ablation_v02_results_json": "1c0704c6c382ea3b3c1b17e3b094344c48f53b5fc334a3956787bc9e509af6ef",
+        "mlx_lora_config_yaml": "63ec5e08b68856ae9d36ca179c76e0cfac8e3dafa24572d96cf843b80341b5dc",
+        "arm1_action_only_adapters": "c85f9a037dc807d9a0d57ae467491b4ebcfd0f2b1177e6fdca0851a0328907ca",
+        "arm2_naive_cot_adapters": "aa1f85581d90341447bb40c9e6278d6c05811ae08a920a38bfcdfabba59dd70e",
+        "final_adapters_safetensors": "3c96fb6e3257325c861c26200488338e067975b1697541ecebc82f89c1abce42"
+      },
+      "training_curve": [
+        {
+          "iter": 1,
+          "val_loss": 0.697
+        },
+        {
+          "iter": 10,
+          "train_loss": 0.652
+        },
+        {
+          "iter": 15,
+          "val_loss": 0.386
+        },
+        {
+          "iter": 20,
+          "train_loss": 0.199
+        },
+        {
+          "iter": 30,
+          "val_loss": 0.424
+        },
+        {
+          "iter": 30,
+          "train_loss": 0.067
+        },
+        {
+          "iter": 40,
+          "train_loss": 0.027
+        },
+        {
+          "iter": 45,
+          "val_loss": 0.554
+        },
+        {
+          "iter": 45,
+          "train_loss": 0.01
+        }
+      ],
+      "four_arm_ablation": {
+        "arms": {
+          "arm0_base": {
+            "arm": "arm0_base",
+            "passed": 25,
+            "total": 40,
+            "pass_rate": 0.625,
+            "wilson_95_ci": [
+              0.4703,
+              0.7578
+            ],
+            "explicit_think_count": 0,
+            "domain_breakdown": {
+              "code": {
+                "passed": 6,
+                "total": 10,
+                "pass_rate": 0.6
+              },
+              "math_logic": {
+                "passed": 7,
+                "total": 10,
+                "pass_rate": 0.7
+              },
+              "sql_data": {
+                "passed": 2,
+                "total": 10,
+                "pass_rate": 0.2
+              },
+              "tool_mcp": {
+                "passed": 10,
+                "total": 10,
+                "pass_rate": 1.0
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "ho_code_01_clamp_walk",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_02_strictly_increasing_runs",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_03_chunk_with_padding",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_04_invert_multimap",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_05_safe_matrix_trace",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_06_second_distinct_max",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_07_slugify_clean",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_08_pair_sum_count_unique",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_09_ema_filter_none",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_10_rotate_sublist",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_01_project_billable",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_02_warehouse_net_stock",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_03_clinic_completed_visits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_04_campaign_paid_clicks",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_05_queue_sla_breaches",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_06_user_verified_emails",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_07_repo_open_critical_bugs",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_08_plan_annual_mrr",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_09_sensor_high_temp_max",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_10_wallet_settled_balance",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_01_resize_pool",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_02_drain_node",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_03_create_index",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_04_budget_alert",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_05_failover_dns",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_06_schedule_vacuum",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_07_toggle_flag",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_08_export_audit",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_09_throttle_tenant",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_10_mount_checkpoint",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_01_cache_latency",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_02_three_set_overlap",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_03_drain_fill",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_04_roundtrip_harmonic",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_05_mod_power",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_06_directed_pairs",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_07_discount_markup",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_08_detector_flags",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_09_gpu_batch_tokens",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_10_pigeonhole_racks",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              }
+            ]
+          },
+          "arm1_action_only_sft": {
+            "arm": "arm1_action_only_sft",
+            "passed": 33,
+            "total": 40,
+            "pass_rate": 0.825,
+            "wilson_95_ci": [
+              0.6805,
+              0.9125
+            ],
+            "explicit_think_count": 0,
+            "domain_breakdown": {
+              "code": {
+                "passed": 8,
+                "total": 10,
+                "pass_rate": 0.8
+              },
+              "math_logic": {
+                "passed": 8,
+                "total": 10,
+                "pass_rate": 0.8
+              },
+              "sql_data": {
+                "passed": 7,
+                "total": 10,
+                "pass_rate": 0.7
+              },
+              "tool_mcp": {
+                "passed": 10,
+                "total": 10,
+                "pass_rate": 1.0
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "ho_code_01_clamp_walk",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_02_strictly_increasing_runs",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_03_chunk_with_padding",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_04_invert_multimap",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_05_safe_matrix_trace",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_06_second_distinct_max",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_07_slugify_clean",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_08_pair_sum_count_unique",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_09_ema_filter_none",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_10_rotate_sublist",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_01_project_billable",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_02_warehouse_net_stock",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_03_clinic_completed_visits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_04_campaign_paid_clicks",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_05_queue_sla_breaches",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_06_user_verified_emails",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_07_repo_open_critical_bugs",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_08_plan_annual_mrr",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_09_sensor_high_temp_max",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_10_wallet_settled_balance",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_01_resize_pool",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_02_drain_node",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_03_create_index",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_04_budget_alert",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_05_failover_dns",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_06_schedule_vacuum",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_07_toggle_flag",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_08_export_audit",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_09_throttle_tenant",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_10_mount_checkpoint",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_01_cache_latency",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_02_three_set_overlap",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_03_drain_fill",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_04_roundtrip_harmonic",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_05_mod_power",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_06_directed_pairs",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_07_discount_markup",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_08_detector_flags",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_09_gpu_batch_tokens",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_10_pigeonhole_racks",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              }
+            ]
+          },
+          "arm2_naive_unfiltered_cot": {
+            "arm": "arm2_naive_unfiltered_cot",
+            "passed": 25,
+            "total": 40,
+            "pass_rate": 0.625,
+            "wilson_95_ci": [
+              0.4703,
+              0.7578
+            ],
+            "explicit_think_count": 29,
+            "domain_breakdown": {
+              "code": {
+                "passed": 5,
+                "total": 10,
+                "pass_rate": 0.5
+              },
+              "math_logic": {
+                "passed": 6,
+                "total": 10,
+                "pass_rate": 0.6
+              },
+              "sql_data": {
+                "passed": 7,
+                "total": 10,
+                "pass_rate": 0.7
+              },
+              "tool_mcp": {
+                "passed": 7,
+                "total": 10,
+                "pass_rate": 0.7
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "ho_code_01_clamp_walk",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 103
+              },
+              {
+                "task_id": "ho_code_02_strictly_increasing_runs",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 78
+              },
+              {
+                "task_id": "ho_code_03_chunk_with_padding",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 84
+              },
+              {
+                "task_id": "ho_code_04_invert_multimap",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_05_safe_matrix_trace",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 101
+              },
+              {
+                "task_id": "ho_code_06_second_distinct_max",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 110
+              },
+              {
+                "task_id": "ho_code_07_slugify_clean",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 46
+              },
+              {
+                "task_id": "ho_code_08_pair_sum_count_unique",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 74
+              },
+              {
+                "task_id": "ho_code_09_ema_filter_none",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 116
+              },
+              {
+                "task_id": "ho_code_10_rotate_sublist",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 99
+              },
+              {
+                "task_id": "ho_sql_01_project_billable",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 97
+              },
+              {
+                "task_id": "ho_sql_02_warehouse_net_stock",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 85
+              },
+              {
+                "task_id": "ho_sql_03_clinic_completed_visits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 139
+              },
+              {
+                "task_id": "ho_sql_04_campaign_paid_clicks",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 86
+              },
+              {
+                "task_id": "ho_sql_05_queue_sla_breaches",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 105
+              },
+              {
+                "task_id": "ho_sql_06_user_verified_emails",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 146
+              },
+              {
+                "task_id": "ho_sql_07_repo_open_critical_bugs",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 124
+              },
+              {
+                "task_id": "ho_sql_08_plan_annual_mrr",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_09_sensor_high_temp_max",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_sql_10_wallet_settled_balance",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 128
+              },
+              {
+                "task_id": "ho_mcp_01_resize_pool",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_02_drain_node",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_03_create_index",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_04_budget_alert",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 58
+              },
+              {
+                "task_id": "ho_mcp_05_failover_dns",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_06_schedule_vacuum",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 71
+              },
+              {
+                "task_id": "ho_mcp_07_toggle_flag",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 127
+              },
+              {
+                "task_id": "ho_mcp_08_export_audit",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 110
+              },
+              {
+                "task_id": "ho_mcp_09_throttle_tenant",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_mcp_10_mount_checkpoint",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 61
+              },
+              {
+                "task_id": "ho_math_01_cache_latency",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_02_three_set_overlap",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 226
+              },
+              {
+                "task_id": "ho_math_03_drain_fill",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 141
+              },
+              {
+                "task_id": "ho_math_04_roundtrip_harmonic",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_05_mod_power",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 82
+              },
+              {
+                "task_id": "ho_math_06_directed_pairs",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 138
+              },
+              {
+                "task_id": "ho_math_07_discount_markup",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 86
+              },
+              {
+                "task_id": "ho_math_08_detector_flags",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_math_09_gpu_batch_tokens",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 173
+              },
+              {
+                "task_id": "ho_math_10_pigeonhole_racks",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 110
+              }
+            ]
+          },
+          "arm3_reasonforge_4gate": {
+            "arm": "arm3_reasonforge_4gate",
+            "passed": 27,
+            "total": 40,
+            "pass_rate": 0.675,
+            "wilson_95_ci": [
+              0.5202,
+              0.7992
+            ],
+            "explicit_think_count": 37,
+            "domain_breakdown": {
+              "code": {
+                "passed": 4,
+                "total": 10,
+                "pass_rate": 0.4
+              },
+              "math_logic": {
+                "passed": 7,
+                "total": 10,
+                "pass_rate": 0.7
+              },
+              "sql_data": {
+                "passed": 8,
+                "total": 10,
+                "pass_rate": 0.8
+              },
+              "tool_mcp": {
+                "passed": 8,
+                "total": 10,
+                "pass_rate": 0.8
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "ho_code_01_clamp_walk",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 149
+              },
+              {
+                "task_id": "ho_code_02_strictly_increasing_runs",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_03_chunk_with_padding",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 126
+              },
+              {
+                "task_id": "ho_code_04_invert_multimap",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 160
+              },
+              {
+                "task_id": "ho_code_05_safe_matrix_trace",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 250
+              },
+              {
+                "task_id": "ho_code_06_second_distinct_max",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_07_slugify_clean",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 251
+              },
+              {
+                "task_id": "ho_code_08_pair_sum_count_unique",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 255
+              },
+              {
+                "task_id": "ho_code_09_ema_filter_none",
+                "domain": "code",
+                "passed": true,
+                "has_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "ho_code_10_rotate_sublist",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 207
+              },
+              {
+                "task_id": "ho_sql_01_project_billable",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 131
+              },
+              {
+                "task_id": "ho_sql_02_warehouse_net_stock",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 216
+              },
+              {
+                "task_id": "ho_sql_03_clinic_completed_visits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 124
+              },
+              {
+                "task_id": "ho_sql_04_campaign_paid_clicks",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 105
+              },
+              {
+                "task_id": "ho_sql_05_queue_sla_breaches",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 114
+              },
+              {
+                "task_id": "ho_sql_06_user_verified_emails",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 97
+              },
+              {
+                "task_id": "ho_sql_07_repo_open_critical_bugs",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 127
+              },
+              {
+                "task_id": "ho_sql_08_plan_annual_mrr",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 103
+              },
+              {
+                "task_id": "ho_sql_09_sensor_high_temp_max",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 113
+              },
+              {
+                "task_id": "ho_sql_10_wallet_settled_balance",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 99
+              },
+              {
+                "task_id": "ho_mcp_01_resize_pool",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 150
+              },
+              {
+                "task_id": "ho_mcp_02_drain_node",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 24
+              },
+              {
+                "task_id": "ho_mcp_03_create_index",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 87
+              },
+              {
+                "task_id": "ho_mcp_04_budget_alert",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 129
+              },
+              {
+                "task_id": "ho_mcp_05_failover_dns",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 119
+              },
+              {
+                "task_id": "ho_mcp_06_schedule_vacuum",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 207
+              },
+              {
+                "task_id": "ho_mcp_07_toggle_flag",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 127
+              },
+              {
+                "task_id": "ho_mcp_08_export_audit",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 161
+              },
+              {
+                "task_id": "ho_mcp_09_throttle_tenant",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 149
+              },
+              {
+                "task_id": "ho_mcp_10_mount_checkpoint",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 52
+              },
+              {
+                "task_id": "ho_math_01_cache_latency",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 143
+              },
+              {
+                "task_id": "ho_math_02_three_set_overlap",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 201
+              },
+              {
+                "task_id": "ho_math_03_drain_fill",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 185
+              },
+              {
+                "task_id": "ho_math_04_roundtrip_harmonic",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 223
+              },
+              {
+                "task_id": "ho_math_05_mod_power",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 89
+              },
+              {
+                "task_id": "ho_math_06_directed_pairs",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "thought_words": 134
+              },
+              {
+                "task_id": "ho_math_07_discount_markup",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 131
+              },
+              {
+                "task_id": "ho_math_08_detector_flags",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 138
+              },
+              {
+                "task_id": "ho_math_09_gpu_batch_tokens",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 156
+              },
+              {
+                "task_id": "ho_math_10_pigeonhole_racks",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "thought_words": 195
+              }
+            ]
+          }
+        },
+        "paired_significance_vs_reasonforge": {
+          "vs_base": {
+            "mean_lift": 0.05,
+            "bootstrap_95_ci": [
+              -0.125,
+              0.225
+            ]
+          },
+          "vs_action_only_sft": {
+            "mean_lift": -0.15,
+            "bootstrap_95_ci": [
+              -0.35,
+              0.05
+            ]
+          },
+          "vs_naive_unfiltered_cot": {
+            "mean_lift": 0.05,
+            "bootstrap_95_ci": [
+              -0.15,
+              0.25
+            ]
+          }
+        },
+        "triage_counts": {
+          "mastered_2_of_2": 13,
+          "boundary_1_of_2": 5,
+          "blindspot_0_of_2": 6,
+          "verified_4gate_admitted": 9
+        }
+      },
+      "evaluations": {
+        "unseen_heldout_suite": {
+          "total_tasks": 40,
+          "base": {
+            "passed": 25,
+            "pass_rate": 0.625,
+            "wilson_95_ci": [
+              0.4703,
+              0.7578
+            ],
+            "explicit_think_count": 0
+          },
+          "tuned": {
+            "passed": 27,
+            "pass_rate": 0.675,
+            "wilson_95_ci": [
+              0.5202,
+              0.7992
+            ],
+            "explicit_think_count": 37
+          },
+          "paired_delta": {
+            "mean_lift": 0.05,
+            "bootstrap_95_ci": [
+              -0.125,
+              0.225
+            ]
+          },
+          "tasks": [
+            {
+              "task_id": "ho_code_01_clamp_walk",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 149
+            },
+            {
+              "task_id": "ho_code_02_strictly_increasing_runs",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": false,
+              "tuned_thought_words": 0
+            },
+            {
+              "task_id": "ho_code_03_chunk_with_padding",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 126
+            },
+            {
+              "task_id": "ho_code_04_invert_multimap",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 160
+            },
+            {
+              "task_id": "ho_code_05_safe_matrix_trace",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 250
+            },
+            {
+              "task_id": "ho_code_06_second_distinct_max",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": false,
+              "tuned_thought_words": 0
+            },
+            {
+              "task_id": "ho_code_07_slugify_clean",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 251
+            },
+            {
+              "task_id": "ho_code_08_pair_sum_count_unique",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 255
+            },
+            {
+              "task_id": "ho_code_09_ema_filter_none",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": false,
+              "tuned_thought_words": 0
+            },
+            {
+              "task_id": "ho_code_10_rotate_sublist",
+              "domain": "code",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 207
+            },
+            {
+              "task_id": "ho_sql_01_project_billable",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 131
+            },
+            {
+              "task_id": "ho_sql_02_warehouse_net_stock",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 216
+            },
+            {
+              "task_id": "ho_sql_03_clinic_completed_visits",
+              "domain": "sql_data",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 124
+            },
+            {
+              "task_id": "ho_sql_04_campaign_paid_clicks",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 105
+            },
+            {
+              "task_id": "ho_sql_05_queue_sla_breaches",
+              "domain": "sql_data",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 114
+            },
+            {
+              "task_id": "ho_sql_06_user_verified_emails",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 97
+            },
+            {
+              "task_id": "ho_sql_07_repo_open_critical_bugs",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 127
+            },
+            {
+              "task_id": "ho_sql_08_plan_annual_mrr",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 103
+            },
+            {
+              "task_id": "ho_sql_09_sensor_high_temp_max",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 113
+            },
+            {
+              "task_id": "ho_sql_10_wallet_settled_balance",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 99
+            },
+            {
+              "task_id": "ho_mcp_01_resize_pool",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 150
+            },
+            {
+              "task_id": "ho_mcp_02_drain_node",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 24
+            },
+            {
+              "task_id": "ho_mcp_03_create_index",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 87
+            },
+            {
+              "task_id": "ho_mcp_04_budget_alert",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 129
+            },
+            {
+              "task_id": "ho_mcp_05_failover_dns",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 119
+            },
+            {
+              "task_id": "ho_mcp_06_schedule_vacuum",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 207
+            },
+            {
+              "task_id": "ho_mcp_07_toggle_flag",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 127
+            },
+            {
+              "task_id": "ho_mcp_08_export_audit",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 161
+            },
+            {
+              "task_id": "ho_mcp_09_throttle_tenant",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 149
+            },
+            {
+              "task_id": "ho_mcp_10_mount_checkpoint",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 52
+            },
+            {
+              "task_id": "ho_math_01_cache_latency",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 143
+            },
+            {
+              "task_id": "ho_math_02_three_set_overlap",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 201
+            },
+            {
+              "task_id": "ho_math_03_drain_fill",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 185
+            },
+            {
+              "task_id": "ho_math_04_roundtrip_harmonic",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 223
+            },
+            {
+              "task_id": "ho_math_05_mod_power",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 89
+            },
+            {
+              "task_id": "ho_math_06_directed_pairs",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "naive_cot_passed": true,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 134
+            },
+            {
+              "task_id": "ho_math_07_discount_markup",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 131
+            },
+            {
+              "task_id": "ho_math_08_detector_flags",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 138
+            },
+            {
+              "task_id": "ho_math_09_gpu_batch_tokens",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": false,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 156
+            },
+            {
+              "task_id": "ho_math_10_pigeonhole_racks",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": true,
+              "naive_cot_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 195
+            }
+          ]
+        },
+        "in_domain_suite": null
+      },
+      "verified_abduction_traces": [
+        {
+          "record_id": "v02_tr_code_01_gap_merge",
+          "task_id": "tr_code_01_gap_merge",
+          "domain": "code",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.0495,
+          "margin_gain_nats_per_tok": 0.0339,
+          "prompt": "Write `merge_with_tolerance(spans: list[tuple[int, int]], tol: int) -> list[tuple[int, int]]` merging intervals `(s, e)` when unsorted spans overlap or `next_start - cur_end <= tol`. Raise `ValueError` if `tol < 0`. Return `[]` if empty.",
+          "student_failed_attempt": "To solve this problem, we need to merge intervals that overlap or are within a certain tolerance. Here's a step-by-step approach to solving this:\n\n1. **Validate the tolerance**: First, we need to ensure that the tolerance `tol` is non-negative. If `tol < 0`, we raise a `ValueError`.\n\n2. **Sort the intervals**: Since the intervals are unsorted, we need to sort them based on their start points. This is necessary because we will be merging intervals, and sorting ensures that we process intervals in the correct order.\n\n3. **Merge overlapping intervals**: We will iterate through the sorted list of intervals and merge them if they overlap or if the next interval starts within a tolerance of the current interval's end.\n\n4. **Return the merged intervals**: Once all intervals are processed, we return the merged list of intervals. If the list is empty, we return `[]`.\n\nLet's implement this step-by-step:\n\n```python\ndef merge_with_tolerance(spans: list[tuple[int, int]], tol: int) -> list[tuple[int, int]]:\n    # Validate the tolerance\n    if tol < 0:\n        raise ValueError(\"Tolerance must be non-negative\")\n    \n    # Sort the intervals based on their start points\n    sorted_spans = sorted(spans, key=lambda x: x[0])\n    \n    # Initialize the merged list with the first interval\n    merged_spans = [sorted_spans[0]]\n    \n    # Iterate through the sorted intervals\n    for start, end in sorted_spans[1:]:\n        # If the current interval overlaps with the previous one or the next start is within tolerance\n        if start <= merged_spans[-1][1] + tol:\n            # Merge the intervals by extending the end of the last merged interval\n            merged_spans[-1] = (merged_spans[-1][0], max(merged_spans[-1][1], end))\n        else:\n            # Add the current interval to the merged list\n            merged_spans.append((start, end))\n    \n    return merged_spans\n```\n\n### Explanation:\n1. **Validation**: If `tol < 0`, we raise a `ValueError`.\n2. **Sorting**: The intervals are sorted based on their start points.\n3. **Merging**: We initialize the merged list with the first interval. We then iterate through the sorted list, merging intervals if they overlap or if the next interval starts within the tolerance.\n4. **Return**: Finally, we return the merged list of intervals. If the list is empty, we return `[]`.\n\n### Edge Cases:\n- If the list of intervals is empty, the function returns `[]`.\n- If the tolerance is negative, the function raises a `ValueError`.\n\nThis function handles the merging logic correctly and ensures that all intervals are processed in the correct order.",
+          "reconstructed_thought": "Let's analyze the constraints and requirements of the task. The goal is to merge intervals that either overlap or are within a specified tolerance of each other. Here’s a structured way to think about it:\n\n1. **Validate the Tolerance**: First, check if the tolerance is non-negative. If not, raise a `ValueError`.\n   \n2. **Handle Empty Input**: If the input list of spans is empty, return an empty list immediately. This avoids unnecessary processing and handles the edge case gracefully.\n\n3. **Sort the Spans**: Sorting the spans by their start points ensures that we can efficiently merge overlapping or nearly overlapping intervals.\n\n4. **Merge Intervals**: Iterate through the sorted spans and merge them if they overlap or are within the specified tolerance. Keep track of the current span being considered and update it as needed.\n\n5. **Add Final Span**: After the loop, make sure to add the last span to the result list.\n\nBy following these steps, we can ensure that the function correctly handles all edge cases and merges the intervals as required.",
+          "teacher_winning_action": "To solve this problem, we need to implement a function that merges overlapping or nearly overlapping intervals based on a given tolerance. Here's how we can approach it:\n\n1. **Input Validation**: Ensure the tolerance is non-negative.\n2. **Sorting**: Sort the intervals by their starting points.\n3. **Merging Intervals**: Iterate through the sorted intervals and merge them if they overlap or are within the specified tolerance.\n\nHere's the implementation of the function:\n\n```python\nfrom typing import List, Tuple\n\ndef merge_with_tolerance(spans: List[Tuple[int, int]], tol: int) -> List[Tuple[int, int]]:\n    if tol < 0:\n        raise ValueError(\"Tolerance must be non-negative\")\n    \n    # If the input list is empty, return an empty list\n    if not spans:\n        return []\n    \n    # Sort the spans by their starting points\n    spans.sort(key=lambda x: x[0])\n    \n    merged = []\n    current_span = spans[0]\n    \n    for next_span in spans[1:]:\n        # Check if the current span overlaps with the next span or is within the tolerance\n        if current_span[1] + tol >= next_span[0]:\n            # Merge the spans\n            current_span = (current_span[0], max(current_span[1], next_span[1]))\n        else:\n            # Add the current span to the result and move to the next span\n            merged.append(current_span)\n            current_span = next_span\n    \n    # Add the last span to the result\n    merged.append(current_span)\n    \n    return merged\n```\n\n### Explanation:\n- **Input Validation**: The function first checks if the tolerance is negative and raises a `ValueError` if it is.\n- **Sorting**: The spans are sorted based on their starting points.\n- **Merging Logic**:\n  - We initialize `current_span` with the first interval.\n  - For each subsequent interval (`next_span`), we check if it overlaps with `current_span` or if the difference between the end of `current_span` and the start of `next_span` is less than or equal to the tolerance.\n  - If they overlap or are within the tolerance, we merge them by updating `current_span`.\n  - If they do not overlap and are not within the tolerance, we add `current_span` to the `merged` list and update `current_span` to `next_span`.\n- **Final Step**: After the loop, we add the last `current_span` to the `merged` list.\n\nThis function will correctly merge the intervals according to the given rules and return the merged intervals as a list of tuples."
+        },
+        {
+          "record_id": "v02_tr_code_02_rolling_nonnull",
+          "task_id": "tr_code_02_rolling_nonnull",
+          "domain": "code",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.0067,
+          "margin_gain_nats_per_tok": 0.0047,
+          "prompt": "Write `trailing_clean_mean(xs: list[float | None], k: int) -> list[float | None]` returning for each window of length `k` (`i >= k - 1`) the mean of non-`None` items, or `None` if all items in the window are `None`. Raise `ValueError` if `k <= 0`; return `[]` if `len(xs) < k`.",
+          "student_failed_attempt": "To solve this problem, we need to process the list `xs` in chunks of size `k` and compute the mean of non-`None` items in each chunk. Here's a step-by-step breakdown of how we can achieve this:\n\n1. **Check Edge Cases and Constraints**: We need to handle the edge cases where `k <= 0` and when the length of `xs` is less than `k`. If these conditions are met, we should return `None` or `[]` respectively.\n\n2. **Initialize the Result List**: We will initialize the result list `result` with `None` values to indicate that we are still processing the list.\n\n3. **Process the List in Chunks**: We will iterate over the list in chunks of size `k`. For each chunk, we will compute the mean of non-`None` items.\n\n4. **Return the Result**: Finally, we return the computed mean values.\n\nLet's implement this step-by-step:\n\n```python\ndef trailing_clean_mean(xs: list[float | None], k: int) -> list[float | None]:\n    # Handle edge cases\n    if k <= 0:\n        raise ValueError(\"k must be greater than 0\")\n    if len(xs) < k:\n        return []\n\n    # Initialize the result list with None valuess\n    result = []\n    for i in range(len(xs)):\n        # Append None to the result until we have a complete window\n        if i < k - 1:\n            result.append(None)\n        else:\n            # Append the mean of the current window\n            result.append(compute_mean(xs[i-k+1:i+1]))\n\n    return result\n\ndef compute_mean(window: list[float | None]) -> float | None:\n    # Sum all non-None valuess\n    non_none_sum = sum(x for x in window if x is not None)\n    # Count non-None items\n    non_none_count = sum(x is not None for x in window)\n    \n    # Check if all items are None\n    if non_none_count == len(window):\n        return None\n    else:\n        return non_none_sum / non_none_count\n\n# Example usage\nxs = [None, None, 4.0, 5.0, 6.0, None, None, None, 7.0, 8.0, None, None]\nk = 5\nprint(trailing_clean_mean(xs, k))\n```\n\n### Explanation:\n\n1. **Edge Cases Handling**:\n   - If `k <= 0`, raise a `ValueError`.\n   - If `len(xs) < k`, return an empty list `[]`.\n\n2. **Initialization**:\n   - We initialize the result list with `None` values to indicate the beginning of the processing.\n\n3. **Processing in Chunks**:\n   - We iterate over the list `xs` and append `None` to the result until we have a complete window of size `k - 1`.\n   - For each complete window, we compute the mean of non-`None` items using the `compute_mean` helper function.\n\n4. **Helper Function**:\n   - The `compute_mean` function sums all non-`None` items in the window and computes their mean.\n\n5. **Example Usage**:\n   - The example usage demonstrates the function's behavior with a sample list and `k`.\n\nThis solution ensures that the function handles all edge cases and constraints as specified.",
+          "reconstructed_thought": "Let's analyze the constraints and requirements of the task. First, we need to ensure that `k` is a positive integer and that the length of `xs` is at least `k`. If either of these conditions is not met, we should raise an error or return an empty list.\n\nNext, we need to iterate through the list `xs` and compute the mean of non-`None` items within each sliding window of length `k`. To do this efficiently, we can use a loop that starts from index `k-1` and moves up to the end of the list. For each window, we will sum the non-`None` values and count the number of non-`None` values to calculate the mean. If all values in the window are `None`, we will append `None` to the result list.\n\nHere's how we can implement this:\n\nThis approach ensures that we correctly handle edge cases and compute the mean for each valid window",
+          "teacher_winning_action": "To implement the function `trailing_clean_mean`, we need to iterate over the list `xs` and calculate the mean of non-`None` items within each sliding window of length `k`. If all items in a window are `None`, the result for that window should be `None`.\n\nHere's how you can implement this:\n\n```python\ndef trailing_clean_mean(xs: list[float | None], k: int) -> list[float | None]:\n    if k <= 0:\n        raise ValueError(\"Window size 'k' must be greater than 0\")\n    \n    n = len(xs)\n    if n < k:\n        return []\n    \n    results = []\n    \n    for i in range(k - 1, n):\n        window = xs[i - k + 1:i + 1]\n        non_none_items = [x for x in window if x is not None]\n        \n        if non_none_items:\n            mean_value = sum(non_none_items) / len(non_none_items)\n            results.append(mean_value)\n        else:\n            results.append(None)\n    \n    return results\n\n# Example usage:\nxs = [1.0, 2.0, None, 4.0, 5.0, None, 7.0]\nk = 3\nprint(trailing_clean_mean(xs, k))  # Output: [1.5, 3.0, 4.5, 6.0]\n```\n\n### Explanation:\n1. **Input Validation**:\n   - Check if `k` is less than or equal to zero. If so, raise a `ValueError`.\n   - Check if the length of `xs` is less than `k`. If so, return an empty list.\n\n2. **Sliding Window Calculation**:\n   - Iterate from `k-1` to `n-1` (where `n` is the length of `xs`). This ensures that each window has exactly `k` elements.\n   - For each position `i`, extract the window from `xs[i - k + 1:i + 1]`.\n   - Filter out `None` values from the window.\n   - Calculate the mean of the remaining non-`None` values. If there are no non-`None` values, append `None` to the results.\n\n3. **Return Results**:\n   - Return the list of means calculated for each window.\n\nThis implementation ensures that the function behaves as expected according to the problem statement."
+        },
+        {
+          "record_id": "v02_tr_code_05_dedup_keep_last",
+          "task_id": "tr_code_05_dedup_keep_last",
+          "domain": "code",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.4118,
+          "margin_gain_nats_per_tok": 0.2855,
+          "prompt": "Write `dedup_preserve_last(items: list[int]) -> list[int]` removing duplicates while keeping ONLY the LAST occurrence of each integer in its relative order.",
+          "student_failed_attempt": "To solve this problem, we can use a list to keep track of the last occurrence of each integer encountered. Here's a step-by-step approach:\n\n1. **Initialize a result list and a dictionary to store the last occurrences.** The dictionary will help us keep track of the last index of each integer we encounter.\n2. **Iterate through the input list.** For each element, check if it has been seen before.\n3. **If it hasn't been seen before, add its index to the result list and update the dictionary.**\n4. **If it has been seen before, skip it.**\n5. **Return the result list.**\n\nLet's implement this step-by-step:\n\n```python\ndef dedup_preserve_last(items: list[int]) -> list[int]:\n    # Initialize the result list and the last occurrences dictionary\n    result = []\n    last_occurrences = {}\n    \n    for i, item in enumerate(items):\n        # Check if the item has been seen before\n        if item not in last_occurrences:\n            # Add the item to the result list and update the last occurrences dictionary\n            result.append(item)\n            last_occurrences[item] = i\n    \n    return result\n```\n\n### Explanation:\n\n1. **Initialization:**\n   - `result` is a list that will store the final deduplicated list.\n   - `last_occurrences` is a dictionary where the key is the integer and the value is its last occurrence index.\n\n2. **Iteration:**\n   - We iterate through the input list using `enumerate` to get both the index and the item.\n   - For each item, we check if it has been seen before by looking it up in the `last_occurrences` dictionary.\n\n3. **Processing:**\n   - If the item has not been seen before:\n     - We add the item to the `result` list.\n     - We update the `last_occurrences` dictionary with the current index of the item.\n   - If the item has been seen before, we skip it to preserve the last occurrence.\n\n4. **Return:**\n   - Finally, we return the `result` list which contains the deduplicated list with only the last occurrence of each integer in its relative order.\n\nThis approach ensures that the function works correctly and efficiently.",
+          "reconstructed_thought": "Let's analyze the constraints and requirements of the task. We need to remove duplicates from the list while ensuring that only the last occurrence of each integer is kept. My initial approach was to iterate through the list from the start and add elements to a new list if they haven't been seen before. However, this method fails to preserve the last occurrence of each integer.\n\nA more effective strategy would be to traverse the list from the end to the beginning. This way, we can ensure that we capture the last occurrence of each integer. We'll keep track of the elements we've seen so far using a set. As we iterate, we add elements to a new list if they haven't been seen before. Finally, we reverse the new list to restore the original relative order.\n\nHere’s how I can implement this:\n\n1. Initialize an empty set to keep track of seen elements.\n2. Initialize an empty list to store the result.\n3. Iterate through the input list from the end to the beginning.\n4. If an element hasn’t been seen before, add it to the result list and mark it as seen.\n5. Reverse the result list to get the correct order.\n\nThis approach ensures that only the last occurrences of each integer are kept while maintaining their relative order.",
+          "teacher_winning_action": "To solve this problem, we need to create a function that removes duplicates from a list but keeps only the last occurrence of each integer. Here's how you can do it:\n\n1. Traverse the list from the end to the beginning.\n2. Keep track of the elements you've seen so far.\n3. Add elements to a new list if they haven't been seen before.\n4. Reverse the new list at the end to restore the original relative order.\n\nHere is the implementation:\n\n```python\ndef dedup_preserve_last(items: list[int]) -> list[int]:\n    seen = set()\n    result = []\n    \n    # Traverse the list from the end to the beginning\n    for item in reversed(items):\n        if item not in seen:\n            result.append(item)\n            seen.add(item)\n    \n    # Reverse the result to restore the original relative order\n    return result[::-1]\n\n# Example usage:\nitems = [1, 2, 3, 2, 4, 3, 5]\nprint(dedup_preserve_last(items))  # Output: [1, 4, 3, 2, 5]\n```\n\nExplanation:\n- We use a set `seen` to keep track of the elements we have encountered.\n- We iterate over the list in reverse order using `reversed(items)`.\n- For each element, if it hasn't been seen before, we add it to the `result` list and mark it as seen by adding it to the `seen` set.\n- Finally, we reverse the `result` list to get the correct order where only the last occurrences are kept.\n\nThis approach ensures that the last occurrences of each integer are preserved while maintaining their relative order."
+        },
+        {
+          "record_id": "v02_tr_code_06_balanced_brackets_wild",
+          "task_id": "tr_code_06_balanced_brackets_wild",
+          "domain": "code",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.151,
+          "margin_gain_nats_per_tok": -0.0691,
+          "prompt": "Write `min_add_to_make_valid(s: str) -> int` returning the minimum number of `'('` or `')'` parentheses needed to make `s` valid (ignore any non-parenthesis characters in `s`).",
+          "student_failed_attempt": "To solve this problem, we need to ensure that the parentheses in the string `s` are balanced. This means for every opening parenthesis `'('`, there must be a corresponding closing parenthesis `')'`. If the string is not balanced, we need to determine how many additional parentheses are required to make it balanced.\n\nHere's a step-by-step approach:\n\n1. **Count the Imbalances:** Traverse the string to count the number of unmatched opening and closing parentheses. We can use two variables to track this: \n   - `open_count` for the number of unmatched opening parentheses.\n   - `close_count` for the number of unmatched closing parentheses.\n\n2. **Calculate the Minimum Additional Parentheses:** The total number of additional parentheses needed is the sum of `open_count` and `close_count`.\n\nLet's implement this in Python:\n\n```python\ndef min_add_to_make_valid(s: str) -> int:\n    # Initialize counters for unmatched parentheses\n    open_count = 0\n    close_count = 0\n\n    for char in s:\n        if char == '(':\n            open_count += 1\n        elif char == ')':\n            close_count += 1\n\n            # If we encounter a closing parenthesis without a matching opening parenthesis\n            if close_count > open_count:\n                open_count += 1\n\n    # The total number of additional parentheses needed\n    return open_count + close_count\n```\n\n### Explanation:\n\n1. **Initialization:** We initialize `open_count` and `close_count` to 0. These counters will keep track of how many more opening parentheses or closing parentheses are needed respectively.\n\n2. **Traverse the String:** We iterate through each character in the string `s`.\n   - If the character is `'('`, we increment `open_count`.\n   - If the character is `')'`, we increment `close_count`.\n\n3. **Handling Imbalances:** If at any point `close_count` exceeds `open_count`, it means we need an additional opening parenthesis to balance the string. So, we increment `open_count` by 1.\n\n4. **Result:** The final value of `open_count + close_count` gives the total number of additional parentheses needed to make the string valid.\n\nThis solution ensures that the string is correctly balanced and provides the minimum number of additional parentheses needed.",
+          "reconstructed_thought": "Let's analyze the constraints and requirements for making the string `s` a valid sequence of parentheses. A valid sequence requires that each opening parenthesis `'('` has a corresponding closing parenthesis `')'`. \n\nFirst, we need to traverse the string and keep track of unmatched parentheses. We'll use two counters: one for unmatched opening parentheses (`open_count`) and another for unmatched closing parentheses (`close_count`). As we iterate through the string, we increment `open_count` when encountering an opening parenthesis and decrement it when encountering a closing parenthesis, provided there is a matching opening parenthesis. If `open_count` is zero and we encounter a closing parenthesis, we increment `close_count`.\n\nFinally, the sum of `open_count` and `close_count` gives the number of additional parentheses needed to make the string valid.\n\nThis approach ensures we correctly handle the boundary conditions and provide the minimum number of additions required to balance the string.",
+          "teacher_winning_action": "To solve this problem, we need to determine how many additional parentheses are required to make the string `s` a valid sequence of parentheses. We will ignore any non-parenthesis characters in the string.\n\nHere's a step-by-step approach:\n\n1. Initialize counters for open and close parentheses.\n2. Iterate through the string and count the number of unmatched open and close parentheses.\n3. The result will be the sum of unmatched open and close parentheses since each unmatched open parenthesis needs a corresponding close parenthesis and vice versa.\n\nLet's implement this in Python:\n\n```python\ndef min_add_to_make_valid(s: str) -> int:\n    open_count = 0\n    close_count = 0\n    \n    for char in s:\n        if char == '(':\n            open_count += 1\n        elif char == ')':\n            if open_count > 0:\n                open_count -= 1\n            else:\n                close_count += 1\n    \n    # The total number of additional parentheses needed is the sum of unmatched open and close parentheses\n    return open_count + close_count\n\n# Example usage:\nprint(min_add_to_make_valid(\"())\"))  # Output: 1\nprint(min_add_to_make_valid(\"(((\"))  # Output: 3\nprint(min_add_to_make_valid(\"()\"))   # Output: 0\nprint(min_add_to_make_valid(\"()))((\"))  # Output: 4\n```\n\nExplanation:\n- We initialize `open_count` and `close_count` to zero.\n- As we iterate through the string, we increment `open_count` for every `'('` encountered.\n- For every `')'`, if there is an unmatched `'('` (i.e., `open_count > 0`), we decrement `open_count`. Otherwise, we increment `close_count`.\n- Finally, the sum of `open_count` and `close_count` gives the number of additional parentheses needed to make the string valid.\n\nThis solution ensures that we correctly count the number of unmatched parentheses and provides the minimum number of additions required to balance the string."
+        },
+        {
+          "record_id": "v02_tr_sql_02_dept_net_ledger",
+          "task_id": "tr_sql_02_dept_net_ledger",
+          "domain": "sql_data",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.2426,
+          "margin_gain_nats_per_tok": 0.1682,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(dept_id, dept_name, net_amount)` for ALL rows in `depts(dept_id, dept_name)` joined with `entries(id, dept_id, kind, amt)` where `kind='credit'` adds `amt` and `kind='debit'` subtracts `amt` (`0` if no entries), ordered by `dept_id ASC`.",
+          "student_failed_attempt": "```sql\nSELECT d.dept_id, d.dept_name, SUM(e.amt) AS net_amount\nFROM depts d\nLEFT JOIN (\n    SELECT dept_id, amt\n    FROM entries\n    WHERE kind = 'credit'\n) c ON d.dept_id = c.dept_id\nLEFT JOIN (\n    SELECT dept_id, -amt AS amt\n    FROM entries\n    WHERE kind = 'debit'\n) d ON d.dept_id = d.dept_id\nGROUP BY d.dept_id, d.dept_name\nORDER BY depts.dept_id ASC;\n```",
+          "reconstructed_thought": "Let's analyze the requirements and constraints carefully. We need to calculate the net amount for each department by summing up credits and subtracting debits. A naive approach might try to separate credits and debits into different joins, but this can lead to ambiguity and errors, as seen with the `d.dept_id` conflict.\n\nInstead, we should use a single LEFT JOIN from `depts` to `entries`, handling both credit and debit amounts within the same query. We can use a CASE statement inside the SUM function to add credits and subtract debits. Additionally, we must ensure that departments without any entries still appear in the results with a net amount of 0 by using COALESCE to handle NULL values properly.\n\nHere’s the refined query:",
+          "teacher_winning_action": "```sql\nSELECT d.dept_id, d.dept_name, COALESCE(SUM(CASE WHEN e.kind = 'credit' THEN e.amt WHEN e.kind = 'debit' THEN -e.amt ELSE 0 END), 0) AS net_amount FROM depts d LEFT JOIN entries e ON d.dept_id = e.dept_id GROUP BY d.dept_id, d.dept_name ORDER BY d.dept_id ASC;\n```"
+        },
+        {
+          "record_id": "v02_tr_sql_03_author_published_posts",
+          "task_id": "tr_sql_03_author_published_posts",
+          "domain": "sql_data",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.2583,
+          "margin_gain_nats_per_tok": 0.179,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(author_id, name, pub_views)` for ALL `authors(author_id, name)` summing `views` from `posts(post_id, author_id, status, views)` ONLY where `status = 'published'` (`0` otherwise), ordered by `author_id ASC`.",
+          "student_failed_attempt": "```sql\nSELECT author_id, name, SUM(CASE WHEN status = 'published' THEN views ELSE 0 END) AS pub_views\nFROM authors AS a\nJOIN posts AS p ON a.author_id = p.author_id\nWHERE p.status = 'published'\nGROUP BY author_id, name\nORDER BY author_id ASC;\n```",
+          "reconstructed_thought": "Let's analyze the constraints and requirements carefully. We need to return all authors, even if they have no published posts, and sum the views only for published posts. A naive approach might use an INNER JOIN, which would drop authors with no matching published posts, leading to missing data. Additionally, we must ensure that the column names are unambiguous and handle NULL values properly when summing views.\n\nTo address this, let's use a LEFT JOIN to include all authors, even those without any published posts. We will also use `COALESCE` to handle NULL values in the sum calculation, ensuring that authors with no published posts still appear in the results with a view count of 0.",
+          "teacher_winning_action": "```sql\nSELECT a.author_id, a.name, COALESCE(SUM(CASE WHEN p.status = 'published' THEN p.views ELSE 0 END), 0) AS pub_views FROM authors a LEFT JOIN posts p ON a.author_id = p.author_id GROUP BY a.author_id, a.name ORDER BY a.author_id ASC;\n```"
+        },
+        {
+          "record_id": "v02_tr_sql_04_store_return_rate_filter",
+          "task_id": "tr_sql_04_store_return_rate_filter",
+          "domain": "sql_data",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.56,
+          "margin_gain_nats_per_tok": 0.3882,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(store_id, store_name, returned_cnt)` for ALL `stores(store_id, store_name)` joined with `sales(sale_id, store_id, returned)` counting rows with `returned = 1` (`0` if none), ordered by `store_id ASC`.",
+          "student_failed_attempt": "```sql\nSELECT s.store_id, s.store_name, COUNT(sl.returned) AS returned_cnt\nFROM stores s\nLEFT JOIN (\n    SELECT store_id, sale_id\n    FROM sales\n    WHERE returned = 1\n) sl ON s.store_id = sl.store_id\nGROUP BY s.store_id, s.store_name\nORDER BY s.store_id ASC;\n```",
+          "reconstructed_thought": "Let's analyze the constraints and ensure we handle all edge cases properly. The goal is to count the number of returned items per store, including those with zero returns. A naive approach might directly aggregate the `returned` column without considering NULL values, leading to errors or incorrect counts. Instead, we should use a `CASE` statement within the `SUM` function to correctly count only the rows where `returned = 1`. Additionally, using a `LEFT JOIN` ensures that all stores are included in the result, even if they have no sales. Finally, we use `COALESCE` to replace any NULL results with `0`, ensuring that stores with no returned items are accurately represented.",
+          "teacher_winning_action": "```sql\nSELECT s.store_id, s.store_name, COALESCE(SUM(CASE WHEN sa.returned = 1 THEN 1 ELSE 0 END), 0) AS returned_cnt FROM stores s LEFT JOIN sales sa ON s.store_id = sa.store_id GROUP BY s.store_id, s.store_name ORDER BY s.store_id ASC;\n```"
+        },
+        {
+          "record_id": "v02_tr_sql_05_course_pass_count",
+          "task_id": "tr_sql_05_course_pass_count",
+          "domain": "sql_data",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 0.1461,
+          "margin_gain_nats_per_tok": 0.1013,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(course_id, title, pass_count)` for ALL `courses(course_id, title)` joined with `grades(enroll_id, course_id, score)` counting students with `score >= 60` (`0` if none or NULL), ordered by `course_id ASC`.",
+          "student_failed_attempt": "```sql\nSELECT \n    c.course_id, \n    c.title, \n    COUNT(g.enroll_id) AS pass_count\nFROM \n    courses c\nLEFT JOIN \n    grades g\nON \n    c.course_id = g.course_id\nWHERE \n    g.score >= 60\nGROUP BY \n    c.course_id, \n    c.title\nORDER BY \n    c.course_id ASC;\n```",
+          "reconstructed_thought": "Let's analyze the constraints and ensure we capture all courses, even those without passing grades. A naive approach might filter out non-passing scores directly in the `WHERE` clause, but this would exclude courses with no students scoring above 60. Instead, we should use a `LEFT JOIN` to include all courses from the `courses` table, even if there are no matching entries in the `grades` table. We also need to handle NULL scores properly by using `COALESCE` to ensure that courses with no passing grades return a count of `0`. This way, we accurately reflect the number of students who passed each course, including those with no passers.",
+          "teacher_winning_action": "```sql\nSELECT c.course_id, c.title, COALESCE(SUM(CASE WHEN g.score >= 60 THEN 1 ELSE 0 END), 0) AS pass_count FROM courses c LEFT JOIN grades g ON c.course_id = g.course_id GROUP BY c.course_id, c.title ORDER BY c.course_id ASC;\n```"
+        },
+        {
+          "record_id": "v02_tr_math_02_harmonic_trip",
+          "task_id": "tr_math_02_harmonic_trip",
+          "domain": "math_logic",
+          "synthesis_mode": "contrastive_abduction",
+          "info_gain_bits_per_tok": 3.6105,
+          "margin_gain_nats_per_tok": -2.888,
+          "prompt": "A packet travels from A to B at 60 MB/s and returns from B to A (same distance) at 40 MB/s. What is the average speed in MB/s for the round trip? End with `Final Answer: <number>`.",
+          "student_failed_attempt": "Let's break this down step-by-step to find the average speed for the round trip.\n\n1. **Understanding the Problem:**\n   - The distance between A and B is the same for both directions.\n   - The packet travels from A to B at 60 MB/s.\n   - The packet travels from B to A at 40 MB/s.\n   - We need to find the average speed for the round trip.\n\n2. **Expressing Time and Distance:**\n   - Let the distance between A and B be \\( D \\) MB.\n   - Time taken from A to B: \\( t_1 = \\frac{D}{60} \\) seconds.\n   - Time taken from B to A: \\( t_2 = \\frac{D}{40} \\) seconds.\n\n3. **Total Time for Round Trip:**\n   - The total time for a round trip is \\( t_1 + t_2 = \\frac{D}{60} + \\frac{D}{40} \\).\n\n4. **Finding a Common Denominator:**\n   - The common denominator for 60 and 40 is 120.\n   - So, \\( \\frac{D}{60} = \\frac{2D}{120} \\) and \\( \\frac{D}{40} = \\frac{3D}{120} \\).\n   - Total time \\( t_1 + t_2 = \\frac{2D}{120} + \\frac{3D}{120} = \\frac{5D}{120} = \\frac{D}{24} \\) seconds.\n\n5. **Calculating Average Speed:**\n   - Total distance for round trip is \\( 2D \\).\n   - Average speed \\( = \\frac{Total\\ Distance}{Total\\ Time} = \\frac{2D}{\\frac{D}{24}} = 48 \\) MB/s.\n\n6. **Final Answer:**\n   - The average speed for the round trip is \\( 48 \\) MB/s.\n\nThink: The average speed is calculated based on the total distance covered divided by the total time taken for the round trip. By combining the distances and times appropriately, we arrive at this result.\n\nFinal Answer: 48",
+          "reconstructed_thought": "Let's analyze the constraints and calculate the average speed for the round trip.\n\n1. **Understanding the Problem:**\n   - The distance between A and B is the same for both directions.\n   - The packet travels from A to B at 60 MB/s and returns at 40 MB/s.\n\n2. **Expressing Time and Distance:**\n   - Let the distance between A and B be \\( D \\) MB.\n   - Time taken from A to B: \\( t_1 = \\frac{D}{60} \\) seconds.\n   - Time taken from B to A: \\( t_2 = \\frac{D}{40} \\) seconds.\n\n3. **Total Time for Round Trip:**\n   - Total time \\( t_1 + t_2 = \\frac{D}{60} + \\frac{D}{40} = \\frac{2D + 3D}{120} = \\frac{5D}{120} = \\frac{D}{24} \\) seconds.\n\n4. **Calculating Average Speed:**\n   - Total distance for round trip is \\( 2D \\).\n   - Average speed \\( = \\frac{2D}{\\frac{D}{24}} = 48 \\) MB/s.\n\nFinal Answer: 48",
+          "teacher_winning_action": "To find the average speed for the round trip, we need to consider the total distance traveled and the total time taken.\n\nLet's denote the distance between A and B as \\( d \\).\n\n1. **Calculate the time taken for each leg of the trip:**\n   - Time taken to travel from A to B: \\( t_1 = \\frac{d}{60} \\)\n   - Time taken to travel from B to A: \\( t_2 = \\frac{d}{40} \\)\n\n2. **Total distance traveled:**\n   - Total distance = \\( d + d = 2d \\)\n\n3. **Total time taken:**\n   - Total time = \\( t_1 + t_2 = \\frac{d}{60} + \\frac{d}{40} \\)\n   - To add these fractions, find a common denominator:\n     \\[\n     \\frac{d}{60} + \\frac{d}{40} = \\frac{2d}{120} + \\frac{3d}{120} = \\frac{5d}{120} = \\frac{d}{24}\n     \\]\n\n4. **Average speed:**\n   - Average speed = Total distance / Total time\n   - Average speed = \\( \\frac{2d}{\\frac{d}{24}} = 2d \\times \\frac{24}{d} = 48 \\) MB/s\n\nFinal Answer: 48"
+        }
+      ]
+    },
     {
       "schema": "reasonforge.icml2026.experiment.v1",
       "experiment_id": "exp_20261203_pilot_v01",

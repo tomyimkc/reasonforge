@@ -6,7 +6,7 @@ colorTo: blue
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Bilingual (EN/繁中) ICML-style log for Contrastive Reasoning Abduction
+short_description: Bilingual ICML log for Contrastive Reasoning Abduction
 ---
 
 # ReasonForge — ICML-Style Reproducible Experiment Space (EN / 繁體中文)
