@@ -1,0 +1,44 @@
+# This CITATION.cff lets GitHub, Zenodo, Google Scholar, and reference managers cite this work
+# with a fixed authorship + date record, establishing a citable priority claim.
+#
+# Author of record: Yim Kin Cheong / 嚴健鏘 (Hong Kong), ORCID 0009-0005-9520-0033.
+cff-version: 1.2.0
+title: "ReasonForge: Failure-Inoculated KV-Cache Prompt Baking and Student-Aligned 4-Gate Causal Verification for Reasoning Distillation"
+message: "If you use this software, benchmark, or method in academic or industrial work, please cite it using this metadata."
+type: software
+authors:
+  - alias: tomyimkc
+    given-names: "Kin Cheong"
+    family-names: "Yim"
+    affiliation: "Independent Researcher, Hong Kong"
+    country: HK
+    orcid: "https://orcid.org/0009-0005-9520-0033"
+repository-code: "https://github.com/tomyimkc/reasonforge"
+url: "https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log"
+abstract: >-
+  ReasonForge is a reproducible framework for extracting, causally verifying, and distilling
+  compact <think> reasoning chains from stronger teacher language models (including non-streaming
+  and hidden-CoT endpoints) into smaller Apple Silicon MLX and CUDA student models without
+  jailbreaking or decrypting opaque API blocks. It introduces Failure-Inoculated Forward KV-Cache
+  Prompt Baking—conditioning the teacher's left-to-right causal KV cache on the student's failed
+  move prior to action generation and stripping the harness prompt during student training—combined
+  with Contrastive AST/SQL Behavioral Abduction and a 4-Gate Student-Weight Neural Tournament
+  (Provenance Anti-Smuggling, Student conditional log-probability margin lift, Sandbox Replay, and
+  Counterfactual Invariant Perturbation). Across controlled Qwen3-32B to Qwen3-1.7B multi-hop
+  evaluations (N=32 unseen tasks), 4-Gate Tournament Fusion lifts Pass@1 from 25.0% (Base) and 9.4%
+  (Action-Only) to 46.9% while reducing unclosed <think> repetition loops from 56% to 0% at 3.1x
+  higher token efficiency than raw teacher CoT distillation.
+keywords:
+  - large language models
+  - reasoning distillation
+  - chain of thought
+  - KV-cache prompt baking
+  - context distillation
+  - contrastive behavioral abduction
+  - counterfactual faithfulness
+  - small language models
+  - Apple Silicon MLX
+  - defensive publication
+license: Apache-2.0
+version: 0.3.0
+date-released: 2026-12-03

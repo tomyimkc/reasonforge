@@ -1,0 +1,39 @@
+{
+  "title": "ReasonForge: Failure-Inoculated KV-Cache Prompt Baking and Student-Aligned 4-Gate Causal Verification for Reasoning Distillation",
+  "description": "<p><strong>Author of record:</strong> Yim, Kin Cheong / 嚴健鏘 (Independent Researcher, Hong Kong; ORCID <code>0009-0005-9520-0033</code>).</p><p>ReasonForge extracts, causally verifies, and distills compact <code>&lt;think&gt;</code> reasoning chains from stronger teacher LLMs into compact edge student models without jailbreaking or decrypting hidden API blocks. Unlike backward answer-conditioned trace inversion (which suffers from Answer-First hindsight leakage) or generic prompt erasure (which ignores the student's specific failure mode), ReasonForge conditions the teacher's forward left-to-right KV cache on the student's failed rollout via a structured deliberation schema (<code>[MODE] &rarr; [INVARIANTS] &rarr; [TRACE_CALC] &rarr; [PITFALL_GUARD] &rarr; [ACTION]</code>), erases the harness during student LoRA training, and selects per-task reasoning traces across multiple paradigms via a 4-Gate Student-Weight Neural Tournament. On unseen multi-hop tasks (N=32, <code>Qwen3-32B-AWQ &rarr; Qwen3-1.7B-4bit</code>), Combined 4-Gate Fusion achieves <strong>46.9% Pass@1</strong> vs. 25.0% Base and 9.4% Action-Only, eliminating unclosed <code>&lt;think&gt;</code> loops (0/32 vs. 18/32 Base and 9/32 Raw Teacher CoT) at 3.1x fewer reasoning tokens. All claims are bound to SHA-256 artifacts with 95% Wilson and paired bootstrap confidence intervals and candidly documented sample-size boundaries.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "0.3.0",
+  "keywords": [
+    "large language models",
+    "reasoning distillation",
+    "chain of thought",
+    "KV-cache prompt baking",
+    "context distillation",
+    "contrastive behavioral abduction",
+    "counterfactual faithfulness",
+    "small language models",
+    "defensive publication"
+  ],
+  "creators": [
+    {
+      "name": "Yim, Kin Cheong",
+      "affiliation": "Independent Researcher (tomyimkc), Hong Kong",
+      "orcid": "0009-0005-9520-0033"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/tomyimkc/reasonforge",
+      "scheme": "url"
+    },
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log",
+      "scheme": "url"
+    }
+  ]
+}

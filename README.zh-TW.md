@@ -1,6 +1,8 @@
 # ReasonForge：因果推理擷取、KV-Cache 提示烘烤與四重神經驗證融合框架
 
-**[English](./README.md)** | **繁體中文** | **[ICML 2026 可重現性規範清單](./ICML_2026_REPRODUCIBILITY.md)** | **[Hugging Face 雙語互動實驗室](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
+**作者（Author of Record）：** **嚴健鏘 Kin Cheong Yim** · 獨立研究者，香港 · **[ORCID `0009-0005-9520-0033`](https://orcid.org/0009-0005-9520-0033)** · `Apache-2.0`
+
+**[English](./README.md)** | **繁體中文** | **[論文預印本 PDF (繁中)](./paper/ReasonForge-Preprint-ZH-TW.pdf)** | **[Preprint PDF (EN)](./paper/ReasonForge-Preprint-EN.pdf)** | **[主張與證據對照矩陣](./EVIDENCE-TO-CLAIM-MATRIX.md)** | **[v1.0 預註冊計畫](./PREREGISTRATION-V1-THESIS-SCALEUP.md)** | **[Hugging Face 雙語互動實驗室](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
 
 > **不進行越獄（Jailbreak）或破解封閉 API 加密區塊，結合「由左至右 KV-Cache 結構提示烘烤（Prompt Baking）」、「對比行為歸因」與「四重神經網路錦標賽融合」，將 32.8B 教師模型之深層推理能力高效對齊並蒸餾至 Apple Silicon MLX 輕量學生模型。**
 

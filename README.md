@@ -1,6 +1,8 @@
 # ReasonForge: Causal Reasoning Capture, KV-Harness Baking & 4-Gate Fusion
 
-**English** | **[繁體中文 (Traditional Chinese)](./README.zh-TW.md)** | **[ICML 2026 Reproducibility Manifest](./ICML_2026_REPRODUCIBILITY.md)** | **[Live HF Space Dashboard](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
+**Author:** **Kin Cheong Yim (嚴健鏘)** · Independent Researcher, Hong Kong · **[ORCID `0009-0005-9520-0033`](https://orcid.org/0009-0005-9520-0033)** · `Apache-2.0`
+
+**English** | **[繁體中文](./README.zh-TW.md)** | **[Preprint PDF (EN)](./paper/ReasonForge-Preprint-EN.pdf)** | **[論文預印本 PDF (繁中)](./paper/ReasonForge-Preprint-ZH-TW.pdf)** | **[Evidence-to-Claim Matrix](./EVIDENCE-TO-CLAIM-MATRIX.md)** | **[v1.0 Pre-Registration](./PREREGISTRATION-V1-THESIS-SCALEUP.md)** | **[Live HF Space](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
 
 > **Extracting, causally verifying, and distilling compact `<think>` reasoning chains from stronger Teacher LLMs into Apple Silicon MLX Student LLMs—via Left-to-Right KV-Cache Prompt Baking, Contrastive Behavioral Abduction, and 4-Gate Neural Tournament Fusion, without jailbreaking or decrypting opaque API blocks.**
 
