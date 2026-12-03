@@ -1,6 +1,6 @@
 {
   "project": "ReasonForge",
-  "updated_utc": "2026-12-03T02:02:17+00:00",
+  "updated_utc": "2026-12-03T07:07:03+00:00",
   "experiments": [
     {
       "schema": "reasonforge.icml2026.experiment.v1",
@@ -1952,6 +1952,2537 @@
           "student_failed_attempt": "Let's break this down step-by-step to find the average speed for the round trip.\n\n1. **Understanding the Problem:**\n   - The distance between A and B is the same for both directions.\n   - The packet travels from A to B at 60 MB/s.\n   - The packet travels from B to A at 40 MB/s.\n   - We need to find the average speed for the round trip.\n\n2. **Expressing Time and Distance:**\n   - Let the distance between A and B be \\( D \\) MB.\n   - Time taken from A to B: \\( t_1 = \\frac{D}{60} \\) seconds.\n   - Time taken from B to A: \\( t_2 = \\frac{D}{40} \\) seconds.\n\n3. **Total Time for Round Trip:**\n   - The total time for a round trip is \\( t_1 + t_2 = \\frac{D}{60} + \\frac{D}{40} \\).\n\n4. **Finding a Common Denominator:**\n   - The common denominator for 60 and 40 is 120.\n   - So, \\( \\frac{D}{60} = \\frac{2D}{120} \\) and \\( \\frac{D}{40} = \\frac{3D}{120} \\).\n   - Total time \\( t_1 + t_2 = \\frac{2D}{120} + \\frac{3D}{120} = \\frac{5D}{120} = \\frac{D}{24} \\) seconds.\n\n5. **Calculating Average Speed:**\n   - Total distance for round trip is \\( 2D \\).\n   - Average speed \\( = \\frac{Total\\ Distance}{Total\\ Time} = \\frac{2D}{\\frac{D}{24}} = 48 \\) MB/s.\n\n6. **Final Answer:**\n   - The average speed for the round trip is \\( 48 \\) MB/s.\n\nThink: The average speed is calculated based on the total distance covered divided by the total time taken for the round trip. By combining the distances and times appropriately, we arrive at this result.\n\nFinal Answer: 48",
           "reconstructed_thought": "Let's analyze the constraints and calculate the average speed for the round trip.\n\n1. **Understanding the Problem:**\n   - The distance between A and B is the same for both directions.\n   - The packet travels from A to B at 60 MB/s and returns at 40 MB/s.\n\n2. **Expressing Time and Distance:**\n   - Let the distance between A and B be \\( D \\) MB.\n   - Time taken from A to B: \\( t_1 = \\frac{D}{60} \\) seconds.\n   - Time taken from B to A: \\( t_2 = \\frac{D}{40} \\) seconds.\n\n3. **Total Time for Round Trip:**\n   - Total time \\( t_1 + t_2 = \\frac{D}{60} + \\frac{D}{40} = \\frac{2D + 3D}{120} = \\frac{5D}{120} = \\frac{D}{24} \\) seconds.\n\n4. **Calculating Average Speed:**\n   - Total distance for round trip is \\( 2D \\).\n   - Average speed \\( = \\frac{2D}{\\frac{D}{24}} = 48 \\) MB/s.\n\nFinal Answer: 48",
           "teacher_winning_action": "To find the average speed for the round trip, we need to consider the total distance traveled and the total time taken.\n\nLet's denote the distance between A and B as \\( d \\).\n\n1. **Calculate the time taken for each leg of the trip:**\n   - Time taken to travel from A to B: \\( t_1 = \\frac{d}{60} \\)\n   - Time taken to travel from B to A: \\( t_2 = \\frac{d}{40} \\)\n\n2. **Total distance traveled:**\n   - Total distance = \\( d + d = 2d \\)\n\n3. **Total time taken:**\n   - Total time = \\( t_1 + t_2 = \\frac{d}{60} + \\frac{d}{40} \\)\n   - To add these fractions, find a common denominator:\n     \\[\n     \\frac{d}{60} + \\frac{d}{40} = \\frac{2d}{120} + \\frac{3d}{120} = \\frac{5d}{120} = \\frac{d}{24}\n     \\]\n\n4. **Average speed:**\n   - Average speed = Total distance / Total time\n   - Average speed = \\( \\frac{2d}{\\frac{d}{24}} = 2d \\times \\frac{24}{d} = 48 \\) MB/s\n\nFinal Answer: 48"
+        }
+      ]
+    },
+    {
+      "schema": "reasonforge.icml2026.experiment.v1",
+      "experiment_id": "exp_20261203_fusion_v03",
+      "recorded_utc": "2026-12-03T07:07:03+00:00",
+      "title": {
+        "en": "Fusion v0.3: 6-Way Qwen3 Study — KV-Harness Baking vs. Abduction vs. Raw Teacher CoT vs. All-In Fusion (N=32 Multi-Hop)",
+        "zh_tw": "六路對照與融合實驗 v0.3：KV-Cache 提示烘烤 vs. 隱藏思維鏈逆向歸因 vs. 原生教師 CoT vs. 全融合錦標賽（N=32 多步推理）"
+      },
+      "stage_badge": "Fusion v0.3 (6-Way Modern Qwen3)",
+      "notes": {
+        "en": "6-Way Qwen3-32B-AWQ -> Qwen3-1.7B-4bit multi-hop study (N=32 unseen): Base=25.0%, Action-Only=9.4%, Post-Hoc Abduction=40.6%, Raw Teacher CoT=34.4%, KV-Harness Baked=34.4%, Combined All-In Fusion=46.9%. 4-Gate Tournament picks: {'raw_teacher_cot': 5, 'hidden_abduction': 1, 'kv_harness_baked': 9, 'fused_compressed': 0}.",
+        "zh_tw": "Qwen3-32B-AWQ 對 Qwen3-1.7B-4bit 六路多步推理對照（N=32 未見題庫）：原始模型=25.0%、純行動無思考=9.4%、事後逆向歸因=40.6%、原生教師 CoT=34.4%、KV-Harness 提示烘烤=34.4%、全融合錦標賽=46.9%。四重驗證錦標賽選中分佈：{'raw_teacher_cot': 5, 'hidden_abduction': 1, 'kv_harness_baked': 9, 'fused_compressed': 0}。"
+      },
+      "models": {
+        "student_checkpoint": "mlx-community/Qwen3-1.7B-4bit",
+        "teacher_checkpoint": "Qwen/Qwen3-32B-AWQ",
+        "teacher_streams_cot": true,
+        "parameter_ratio_teacher_to_student": "19.3x (32.8B -> 1.7B Qwen3)"
+      },
+      "hardware_and_runtime": {
+        "student_node": "Apple M4 Max (48 GB Unified Memory, Metal MLX)",
+        "teacher_node": "NVIDIA RTX PRO 6000 Blackwell (96 GB GDDR7, vLLM awq_marlin)",
+        "host_os": "Darwin 27.3.0 (arm64)",
+        "python_version": "3.12.13"
+      },
+      "decoding_and_training_hyperparameters": {
+        "rollout_temperature": 0.0,
+        "eval_temperature": 0.0,
+        "rollouts_per_task": 1,
+        "lora_config_yaml": "# ReasonForge 'LoRA Without Regret' Config — v0.3 6-Way Study: way5_combined_all_fusion\n# Controlled 6-Way Qwen3 study with ANSI-parsed best-val checkpointing.\nmodel: \"mlx-community/Qwen3-1.7B-4bit\"\ntrain: true\nfine_tune_type: lora\noptimizer: adamw\ndata: \"./runs/fusion_v03/way5_combined_all_fusion/mlx_data\"\nadapter_path: \"./runs/fusion_v03/way5_combined_all_fusion/adapters\"\nnum_layers: -1\nbatch_size: 1\niters: 45\nval_batches: -1\nlearning_rate: 3e-05\nmax_seq_length: 4096\nmask_prompt: true\ngrad_checkpoint: true\nsteps_per_report: 10\nsteps_per_eval: 15\nsave_every: 15\nlora_parameters:\n  rank: 32\n  scale: 2.0\n  dropout: 0.0\n  keys:\n    - \"self_attn.q_proj\"\n    - \"self_attn.k_proj\"\n    - \"self_attn.v_proj\"\n    - \"self_attn.o_proj\"\n    - \"mlp.gate_proj\"\n    - \"mlp.up_proj\"\n    - \"mlp.down_proj\"\n"
+      },
+      "checksums_sha256": {
+        "fusion_v03_results_json": "fa5acc6f19f7f28b358c25100a06bf1e01aabeb36f1d23ab9ba828be0a77ce7c",
+        "mlx_lora_config_yaml": "073381580fcd0d74085a61c9bc7c289e9060fa9f36e2bd516c908083e6647ed3",
+        "way1_action_only_adapters": "b405f568f7d01158832423aa4df92fb37c9bca0a9d2325e0fc56e029e66267ba",
+        "way2_hidden_abduction_adapters": "40a25931f17914191f4c3a4e1957b81b22f32df2cde6d4ce3fe72bf6c2106455",
+        "way3_raw_teacher_adapters": "c56437be688bdc040d8c877453c81529ef291ccae067388841ba7520984783d5",
+        "way4_kv_harness_adapters": "c211de606f87e316b132297491ab7df2067b315dfb3b462253de521b95b80fe4",
+        "way5_combined_fusion_adapters": "54efc20301262d59d83e53026f51ce1dacea9f04607b0b27776d7623aed2d242"
+      },
+      "training_curve": [
+        {
+          "iter": 1,
+          "val_loss": 1.145
+        },
+        {
+          "iter": 10,
+          "train_loss": 0.962
+        },
+        {
+          "iter": 15,
+          "val_loss": 0.551
+        },
+        {
+          "iter": 20,
+          "train_loss": 0.517
+        },
+        {
+          "iter": 30,
+          "val_loss": 0.464
+        },
+        {
+          "iter": 30,
+          "train_loss": 0.266
+        },
+        {
+          "iter": 40,
+          "train_loss": 0.269
+        },
+        {
+          "iter": 45,
+          "val_loss": 0.561
+        },
+        {
+          "iter": 45,
+          "train_loss": 0.068
+        }
+      ],
+      "six_way_fusion": {
+        "ways": {
+          "way0_base": {
+            "arm": "way0_base",
+            "passed": 8,
+            "total": 32,
+            "pass_rate": 0.25,
+            "wilson_95_ci": [
+              0.1325,
+              0.4211
+            ],
+            "explicit_think_count": 14,
+            "avg_thought_words": 439.4,
+            "domain_breakdown": {
+              "code": {
+                "passed": 0,
+                "total": 8,
+                "pass_rate": 0.0
+              },
+              "math_logic": {
+                "passed": 5,
+                "total": 8,
+                "pass_rate": 0.625
+              },
+              "sql_data": {
+                "passed": 0,
+                "total": 8,
+                "pass_rate": 0.0
+              },
+              "tool_mcp": {
+                "passed": 3,
+                "total": 8,
+                "pass_rate": 0.375
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 958
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 926
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 242
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 297
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 172
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 511
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 98
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 195
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 652
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 150
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 377
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 355
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 961
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 258
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              }
+            ]
+          },
+          "way1_action_only": {
+            "arm": "way1_action_only",
+            "passed": 3,
+            "total": 32,
+            "pass_rate": 0.0938,
+            "wilson_95_ci": [
+              0.0324,
+              0.2422
+            ],
+            "explicit_think_count": 0,
+            "avg_thought_words": 0.0,
+            "domain_breakdown": {
+              "code": {
+                "passed": 0,
+                "total": 8,
+                "pass_rate": 0.0
+              },
+              "math_logic": {
+                "passed": 0,
+                "total": 8,
+                "pass_rate": 0.0
+              },
+              "sql_data": {
+                "passed": 3,
+                "total": 8,
+                "pass_rate": 0.375
+              },
+              "tool_mcp": {
+                "passed": 0,
+                "total": 8,
+                "pass_rate": 0.0
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": false,
+                "thought_words": 0
+              }
+            ]
+          },
+          "way2_hidden_cot_abduction": {
+            "arm": "way2_hidden_cot_abduction",
+            "passed": 13,
+            "total": 32,
+            "pass_rate": 0.4062,
+            "wilson_95_ci": [
+              0.2552,
+              0.5774
+            ],
+            "explicit_think_count": 28,
+            "avg_thought_words": 144.2,
+            "domain_breakdown": {
+              "code": {
+                "passed": 2,
+                "total": 8,
+                "pass_rate": 0.25
+              },
+              "math_logic": {
+                "passed": 5,
+                "total": 8,
+                "pass_rate": 0.625
+              },
+              "sql_data": {
+                "passed": 5,
+                "total": 8,
+                "pass_rate": 0.625
+              },
+              "tool_mcp": {
+                "passed": 1,
+                "total": 8,
+                "pass_rate": 0.125
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 110
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 155
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 140
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 247
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 86
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 65
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 140
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 151
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 89
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 109
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 106
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 90
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 147
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 104
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 112
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 121
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 225
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 171
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 176
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 142
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 166
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 190
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 114
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 191
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 225
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 133
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 214
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 119
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              }
+            ]
+          },
+          "way3_raw_teacher_cot": {
+            "arm": "way3_raw_teacher_cot",
+            "passed": 11,
+            "total": 32,
+            "pass_rate": 0.3438,
+            "wilson_95_ci": [
+              0.2041,
+              0.5169
+            ],
+            "explicit_think_count": 23,
+            "avg_thought_words": 342.2,
+            "domain_breakdown": {
+              "code": {
+                "passed": 1,
+                "total": 8,
+                "pass_rate": 0.125
+              },
+              "math_logic": {
+                "passed": 6,
+                "total": 8,
+                "pass_rate": 0.75
+              },
+              "sql_data": {
+                "passed": 1,
+                "total": 8,
+                "pass_rate": 0.125
+              },
+              "tool_mcp": {
+                "passed": 3,
+                "total": 8,
+                "pass_rate": 0.375
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 526
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 484
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 383
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 243
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 500
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 364
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 460
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 459
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 247
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 221
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 282
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 211
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 296
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 224
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 262
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 166
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 193
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 434
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": false,
+                "unclosed_think": true,
+                "thought_words": 0
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 294
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 380
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 409
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 319
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 514
+              }
+            ]
+          },
+          "way4_kv_harness_baked": {
+            "arm": "way4_kv_harness_baked",
+            "passed": 11,
+            "total": 32,
+            "pass_rate": 0.3438,
+            "wilson_95_ci": [
+              0.2041,
+              0.5169
+            ],
+            "explicit_think_count": 32,
+            "avg_thought_words": 111.5,
+            "domain_breakdown": {
+              "code": {
+                "passed": 2,
+                "total": 8,
+                "pass_rate": 0.25
+              },
+              "math_logic": {
+                "passed": 5,
+                "total": 8,
+                "pass_rate": 0.625
+              },
+              "sql_data": {
+                "passed": 2,
+                "total": 8,
+                "pass_rate": 0.25
+              },
+              "tool_mcp": {
+                "passed": 2,
+                "total": 8,
+                "pass_rate": 0.25
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 126
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 98
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 146
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 160
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 89
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 115
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 74
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 94
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 129
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 98
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 108
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 122
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 87
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 126
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 107
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 96
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 146
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 110
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 103
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 105
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 74
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 90
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 93
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 108
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 133
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 104
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 156
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 143
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 125
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 91
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 95
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 117
+              }
+            ]
+          },
+          "way5_combined_all_fusion": {
+            "arm": "way5_combined_all_fusion",
+            "passed": 15,
+            "total": 32,
+            "pass_rate": 0.4688,
+            "wilson_95_ci": [
+              0.3087,
+              0.6355
+            ],
+            "explicit_think_count": 32,
+            "avg_thought_words": 120.9,
+            "domain_breakdown": {
+              "code": {
+                "passed": 2,
+                "total": 8,
+                "pass_rate": 0.25
+              },
+              "math_logic": {
+                "passed": 4,
+                "total": 8,
+                "pass_rate": 0.5
+              },
+              "sql_data": {
+                "passed": 5,
+                "total": 8,
+                "pass_rate": 0.625
+              },
+              "tool_mcp": {
+                "passed": 4,
+                "total": 8,
+                "pass_rate": 0.5
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "v3ho_code_01_prog_tax",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 136
+              },
+              {
+                "task_id": "v3ho_code_02_token_bucket_sim",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 145
+              },
+              {
+                "task_id": "v3ho_code_03_streak_bonus_score",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 120
+              },
+              {
+                "task_id": "v3ho_code_04_quorum_quorum_check",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 97
+              },
+              {
+                "task_id": "v3ho_code_05_compress_deltas_rle",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 91
+              },
+              {
+                "task_id": "v3ho_code_06_SLA_downtime_merge",
+                "domain": "code",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 104
+              },
+              {
+                "task_id": "v3ho_code_07_lru_evict_count",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 98
+              },
+              {
+                "task_id": "v3ho_code_08_pareto_frontier_2d",
+                "domain": "code",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 110
+              },
+              {
+                "task_id": "v3ho_sql_01_enterprise_net_arr",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 137
+              },
+              {
+                "task_id": "v3ho_sql_02_region_severe_incidents",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 146
+              },
+              {
+                "task_id": "v3ho_sql_03_vendor_late_penalty",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 124
+              },
+              {
+                "task_id": "v3ho_sql_04_sku_gross_profit",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 109
+              },
+              {
+                "task_id": "v3ho_sql_05_student_honors_credits",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 112
+              },
+              {
+                "task_id": "v3ho_sql_06_pool_idle_waste",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 133
+              },
+              {
+                "task_id": "v3ho_sql_07_branch_net_cash",
+                "domain": "sql_data",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 94
+              },
+              {
+                "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+                "domain": "sql_data",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 110
+              },
+              {
+                "task_id": "v3ho_mcp_01_kv_pool_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 135
+              },
+              {
+                "task_id": "v3ho_mcp_02_autoscaler_calc",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 109
+              },
+              {
+                "task_id": "v3ho_mcp_03_log_retention_calc",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 133
+              },
+              {
+                "task_id": "v3ho_mcp_04_lora_vram_budget",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 107
+              },
+              {
+                "task_id": "v3ho_mcp_05_stripe_net_fee",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 147
+              },
+              {
+                "task_id": "v3ho_mcp_06_replication_bandwidth",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 119
+              },
+              {
+                "task_id": "v3ho_mcp_07_sla_error_budget",
+                "domain": "tool_mcp",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 81
+              },
+              {
+                "task_id": "v3ho_mcp_08_raid_usable_tb",
+                "domain": "tool_mcp",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 160
+              },
+              {
+                "task_id": "v3ho_math_01_funnel_cascade",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 129
+              },
+              {
+                "task_id": "v3ho_math_02_two_tier_penalty",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 157
+              },
+              {
+                "task_id": "v3ho_math_03_joint_drain_stop",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 154
+              },
+              {
+                "task_id": "v3ho_math_04_panel_at_least_two",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 67
+              },
+              {
+                "task_id": "v3ho_math_05_weighted_harmonic_three",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 109
+              },
+              {
+                "task_id": "v3ho_math_06_inclusion_three_tools",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 153
+              },
+              {
+                "task_id": "v3ho_math_07_cyclic_mod_sum",
+                "domain": "math_logic",
+                "passed": true,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 126
+              },
+              {
+                "task_id": "v3ho_math_08_retry_expectation",
+                "domain": "math_logic",
+                "passed": false,
+                "has_think": true,
+                "unclosed_think": false,
+                "thought_words": 117
+              }
+            ]
+          }
+        },
+        "tournament_picks": {
+          "raw_teacher_cot": 5,
+          "hidden_abduction": 1,
+          "kv_harness_baked": 9,
+          "fused_compressed": 0
+        },
+        "paired_lifts": {
+          "kv_harness_vs_base": [
+            0.0938,
+            -0.125,
+            0.2812
+          ],
+          "kv_harness_vs_posthoc_abduction": [
+            -0.0625,
+            -0.25,
+            0.125
+          ],
+          "fusion_vs_base": [
+            0.2188,
+            0.0,
+            0.4062
+          ],
+          "fusion_vs_action_only": [
+            0.375,
+            0.2188,
+            0.5625
+          ],
+          "fusion_vs_raw_teacher": [
+            0.125,
+            -0.0938,
+            0.3438
+          ]
+        }
+      },
+      "evaluations": {
+        "unseen_heldout_suite": {
+          "total_tasks": 32,
+          "base": {
+            "passed": 8,
+            "pass_rate": 0.25,
+            "wilson_95_ci": [
+              0.1325,
+              0.4211
+            ],
+            "explicit_think_count": 14
+          },
+          "tuned": {
+            "passed": 15,
+            "pass_rate": 0.4688,
+            "wilson_95_ci": [
+              0.3087,
+              0.6355
+            ],
+            "explicit_think_count": 32
+          },
+          "paired_delta": {
+            "mean_lift": 0.2188,
+            "bootstrap_95_ci": [
+              0.0,
+              0.4062
+            ]
+          },
+          "tasks": [
+            {
+              "task_id": "v3ho_code_01_prog_tax",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 136
+            },
+            {
+              "task_id": "v3ho_code_02_token_bucket_sim",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 145
+            },
+            {
+              "task_id": "v3ho_code_03_streak_bonus_score",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 120
+            },
+            {
+              "task_id": "v3ho_code_04_quorum_quorum_check",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 97
+            },
+            {
+              "task_id": "v3ho_code_05_compress_deltas_rle",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 91
+            },
+            {
+              "task_id": "v3ho_code_06_SLA_downtime_merge",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 104
+            },
+            {
+              "task_id": "v3ho_code_07_lru_evict_count",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 98
+            },
+            {
+              "task_id": "v3ho_code_08_pareto_frontier_2d",
+              "domain": "code",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 110
+            },
+            {
+              "task_id": "v3ho_sql_01_enterprise_net_arr",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 137
+            },
+            {
+              "task_id": "v3ho_sql_02_region_severe_incidents",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 146
+            },
+            {
+              "task_id": "v3ho_sql_03_vendor_late_penalty",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 124
+            },
+            {
+              "task_id": "v3ho_sql_04_sku_gross_profit",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 109
+            },
+            {
+              "task_id": "v3ho_sql_05_student_honors_credits",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 112
+            },
+            {
+              "task_id": "v3ho_sql_06_pool_idle_waste",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 133
+            },
+            {
+              "task_id": "v3ho_sql_07_branch_net_cash",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 94
+            },
+            {
+              "task_id": "v3ho_sql_08_pipeline_flaky_runs",
+              "domain": "sql_data",
+              "base_passed": false,
+              "action_sft_passed": true,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 110
+            },
+            {
+              "task_id": "v3ho_mcp_01_kv_pool_calc",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 135
+            },
+            {
+              "task_id": "v3ho_mcp_02_autoscaler_calc",
+              "domain": "tool_mcp",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 109
+            },
+            {
+              "task_id": "v3ho_mcp_03_log_retention_calc",
+              "domain": "tool_mcp",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 133
+            },
+            {
+              "task_id": "v3ho_mcp_04_lora_vram_budget",
+              "domain": "tool_mcp",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 107
+            },
+            {
+              "task_id": "v3ho_mcp_05_stripe_net_fee",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 147
+            },
+            {
+              "task_id": "v3ho_mcp_06_replication_bandwidth",
+              "domain": "tool_mcp",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 119
+            },
+            {
+              "task_id": "v3ho_mcp_07_sla_error_budget",
+              "domain": "tool_mcp",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 81
+            },
+            {
+              "task_id": "v3ho_mcp_08_raid_usable_tb",
+              "domain": "tool_mcp",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 160
+            },
+            {
+              "task_id": "v3ho_math_01_funnel_cascade",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 129
+            },
+            {
+              "task_id": "v3ho_math_02_two_tier_penalty",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 157
+            },
+            {
+              "task_id": "v3ho_math_03_joint_drain_stop",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 154
+            },
+            {
+              "task_id": "v3ho_math_04_panel_at_least_two",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 67
+            },
+            {
+              "task_id": "v3ho_math_05_weighted_harmonic_three",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": false,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 109
+            },
+            {
+              "task_id": "v3ho_math_06_inclusion_three_tools",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 153
+            },
+            {
+              "task_id": "v3ho_math_07_cyclic_mod_sum",
+              "domain": "math_logic",
+              "base_passed": true,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": true,
+              "raw_teacher_passed": true,
+              "kv_harness_passed": true,
+              "fusion_passed": true,
+              "tuned_passed": true,
+              "base_think": true,
+              "tuned_think": true,
+              "tuned_thought_words": 126
+            },
+            {
+              "task_id": "v3ho_math_08_retry_expectation",
+              "domain": "math_logic",
+              "base_passed": false,
+              "action_sft_passed": false,
+              "hidden_abduct_passed": false,
+              "raw_teacher_passed": false,
+              "kv_harness_passed": true,
+              "fusion_passed": false,
+              "tuned_passed": false,
+              "base_think": false,
+              "tuned_think": true,
+              "tuned_thought_words": 117
+            }
+          ]
+        },
+        "in_domain_suite": null
+      },
+      "verified_abduction_traces": [
+        {
+          "record_id": "v03_v3tr_code_01_tiered_billing",
+          "task_id": "v3tr_code_01_tiered_billing",
+          "domain": "code",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 0.4372,
+          "margin_gain_nats_per_tok": 0.3031,
+          "prompt": "Write `compute_tiered_bill(units: int) -> int`: first 100 units cost 2 each, next 200 units (101..300) cost 3 each, and any units above 300 cost 5 each. Apply a flat 10% integer-floor discount (`total * 9 // 10`) ONLY if raw total >= 800. Raise `ValueError` if `units < 0`.",
+          "student_failed_attempt": "<think>\nOkay, let's see. I need to write a function called compute_tiered_bill that takes an integer units and returns an integer. The problem is about calculating the total cost for different tiers of units. Let me break it down.\n\nFirst, the function needs to handle different ranges of units. The first 100 units cost 2 each. Then the next 200 units (from 101 to 300) cost 3 each. Any units beyond 300 cost 5 each. So, I need to calculate the cost in those tiers.\n\nLet me think about how to structure this. Let's split the units into three parts:\n\n1. First 100 units: 2 * units.\n2. Next 200 units (from 101 to 300): 3 * (units - 100) if units are between 101 and 300. Wait, no. Wait, the first 100 are at 2, then the next 200 (so from 101 to 300) are at 3. So for units up to 300, the first 100 at 2, next 200 at 3. But if units are more than 300, then the first 100 at 2, next 200 at 3, and the rest at 5.\n\nSo, the total cost would be:\n\n- For units <= 100: 2 * units.\n- For units between 101 and 300: 2*100 + 3*(units - 100).\n- For units > 300: 2*100 + 3*200 + 5*(units - 300).\n\nWait, but the problem says \"next 200 units (101..300) cost 3 each\". So, the first 100 are at 2, then the next 200 (from 101 to 300) are at 3. So for units up to 300, the first 100 at 2, next 200 at 3. But if units are more than 300, then the first 100 at 2, next 200 at 3, and the rest at 5.\n\nSo, the formula would be:\n\nif units <= 100: 2 * units\n\nelse if units <= 300: 2*100 + 3*(units - 100)\n\nelse: 2*100 + 3*200 + 5*(units - 300)\n\nBut wait, the first 100 is 2, then next 200 (from 101 to 300) is 3. So for units up to 300, the first 100 at 2, next 200 at 3. So for units between 101 and 300, the first 100 is 2, then the next 200 is 3. So the total for units up to 300 is 2*100 + 3*(units - 100). But if units are more than 300, then the first 100 at 2, next 200 at 3, and the rest at 5.\n\nSo, the code would need to calculate the cost in these tiers.\n\nNow, the function also has a discount. The discount is 10% integer floor. So, after calculating the total, if the total is >=800, then apply the discount. But the discount is only applied if the raw total >=800. So, the steps are:\n\nCalculate total cost without discount.\n\nIf total >=800, then total = total * 9 // 10.\n\nBut wait, the discount is 10% integer floor. So, for example, if total is 800, then 800 * 9 //10 = 720. But if total is 801, then 801 * 9 //10 = 720.9, but since it's integer, it's 720. So, the discount is 10% of the total, but rounded down.\n\nBut the problem says \"apply a flat 10% integer-floor discount (total * 9 // 10) ONLY if raw total >= 800.\"\n\nSo, the discount is applied only if the raw total is >=800. So, the steps are:\n\nCalculate the total cost.\n\nIf total >=800, then total = total * 9 // 10.\n\nBut wait, the discount is 10% of the total, but the problem says to apply the discount as total * 9 // 10. So, for example, if total is 800, then 800 * 9 //10 = 720. So, the discount is 80, but the problem says to apply the discount as 9//10.\n\nSo, the code would be:\n\ntotal = calculate_cost(units)\n\nif total >=800:\n\n    total = total * 9 // 10\n\nBut wait, the discount is 10% of the total, but the problem says to apply it as total * 9 //10. So, for example, 800 * 9 //10 = 720. So, the discount is 80, but the code is to apply the discount as 9//10.\n\nSo, the code for the function is:\n\ndef compute_tiered_bill(units: int) -> int:\n\n    if units < 0:\n\n        raise ValueError(\"units cannot be negative\")\n\n    total = 0\n\n    if units <= 100:\n\n        total = 2 * units\n\n    elif units <= 300:\n\n        total = 2 * 100 + 3 * (units - 100)\n\n    else:\n\n        total = 2 * 100 + 3 * 200 + 5 * (units - 300)\n\n    if total >= 800:\n\n        total = total * 9 // 10\n\n    return total\n\nWait, but what if units is 0? Well, the function is called with units, but the problem says units is an integer. But the function is supposed to handle units >=0. But the problem says to raise ValueError if units <0. So, the function checks for units <0 and raises ValueError.\n\nBut what about units being 0? Well, the code would handle it. For example, if units is 0, then the total is 0. But the code would return 0.\n\nBut let's test some cases.\n\nCase 1: units = 100. Then total is 2*100=200. Since 200 <800, no discount. Return 200.\n\nCase 2: units = 300. Total is 2*100 + 3*200 = 200 + 600 = 800. Then, since 800 >=800, apply discount. 800 *9//10 = 720. So return 720.\n\nCase 3: units = 301. Then total is 2*100 + 3*200 +5*(301-300) = 200 +600 +5= 805. Then, since 805 >=800, apply discount. 805 *9//10 = 805 * 0.9 = 724.5, but integer division. 805 *9 = 7245, divided by 10 is 724.5, but since it's integer, it's 724.5? Wait, but the problem says to apply the discount as total *9//10. So, 805 *9 = 7245, divided",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: units >= 0; tier boundaries at 100 and 300; discount applies only if raw total >= 800\nStep-by-Step Derivation: 1. If units <= 100: total = units * 2  \n2. If 100 < units <= 300: total = 100*2 + (units-100)*3  \n3. If units > 300: total = 100*2 + 200*3 + (units-300)*5  \n4. Apply discount: if total >= 800, total = (total * 9) // 10  \n5. Return integer floor of total\nEdge-Case Guard: Forgetting to floor the discount calculation (e.g., using floating-point division instead of integer division with `//`)\n\n--- [Way 4 KV-Harness Prompt-Baked (94w)] ---\nInvariants & Constraints: units >= 0; tier boundaries at 100 and 300; discount applies only if raw total >= 800\nStep-by-Step Derivation: 1. If units <= 100: total = units * 2  \n2. If 100 < units <= 300: total = 100*2 + (units-100)*3  \n3. If units > 300: total = 100*2 + 200*3 + (units-300)*5  \n4. Apply discount: if total >= 800, total = (total * 9) // 10  \n5. Return integer floor of total\nEdge-Case Guard: Forgetting to floor the discount calculation (e.g., using floating-point division instead of integer division with `//`)\n\n--- [Way 2 Post-Hoc Abduction (118w)] ---\nLet's break down the function again:\n\n1. **Boundary Check**: Ensure `units` is non-negative.\n2. **Cost Calculation**:\n   - For `units <= 100`, cost is `2 * units`.\n   - For `101 <= units <= 300`, cost is `2 * 100 + 3 * (units - 100)`.\n   - For `units > 300`, cost is `2 * 100 + 3 * 200 + 5 * (units - 300)`.\n\n3. **Total Cost Calculation**:\n   - Calculate `total` by summing up the costs for each tier.\n   - Apply the flat 10% discount to `total` if `total >= 800`.\n\nHere's the revised function:\n\nThis revised function handles the cost calculation for different tiers of units and applies the discount if the total cost is at least\n\n--- [Way 3 Raw Teacher CoT (1139w)] ---\nOkay, I need to write a Python function called compute_tiered_bill that takes an integer units and returns the calculated bill based on certain tiers. Let me think through the steps.\n\nFirst, the problem says the first 100 units cost $2 each. Then the next 200 units (from 101 to 300) cost $3 each. Any units above 300 cost $5 each. Oh right, and there's a discount if the raw total is at least 800. The discount is 10%, but it's applied as total * 9 // 10, which is integer division. Also, if units is negative, we need to raise a ValueError.\n\nSo first, check if units is negative. If yes, raise Valu",
+          "teacher_winning_action": "```python\ndef compute_tiered_bill(units: int) -> int:\n    if units < 0:\n        raise ValueError(\"Units cannot be negative\")\n    \n    if units <= 100:\n        total = units * 2\n    elif units <= 300:\n        total = 100 * 2 + (units - 100) * 3\n    else:\n        total = 100 * 2 + 200 * 3 + (units - 300) * 5\n\n    if total >= 800:\n        total = (total * 9) // 10\n\n    return total\n```"
+        },
+        {
+          "record_id": "v03_v3tr_code_02_cooldown_scheduler",
+          "task_id": "v3tr_code_02_cooldown_scheduler",
+          "domain": "code",
+          "synthesis_mode": "winner:hidden_abduction",
+          "info_gain_bits_per_tok": 0.3599,
+          "margin_gain_nats_per_tok": 0.2495,
+          "prompt": "Write `accepted_timestamps(events: list[tuple[str, int]], cooldown: int) -> list[int]` processing `(key, ts)` in given order: accept an event iff `key` was never accepted before OR `ts - last_accepted_ts[key] >= cooldown`, returning accepted `ts` values in order. Raise `ValueError` if `cooldown < 0`.",
+          "student_failed_attempt": "<think>\nOkay, let's see. I need to write a function called accepted_timestamps that takes a list of events, each being a tuple of a key and a timestamp, and a cooldown value. The goal is to process these events in order and accept the timestamps based on the cooldown rule. The function should return a list of accepted timestamps in order. Also, if the cooldown is negative, raise a ValueError.\n\nFirst, I need to think about how to track the last accepted time for each key. For each key in the events, if the current timestamp minus the last accepted time is at least the cooldown, then the event is accepted. Otherwise, it's not. But if the key hasn't been accepted before, then it's accepted.\n\nSo, the steps would be:\n\n1. Initialize a dictionary to keep track of the last accepted time for each key. Let's call it last_accepted.\n\n2. Iterate through each event in the input list. For each (key, ts):\n\n   a. Check if the key is in last_accepted. If not, then the event is accepted, and we add ts to the result list. Then, update last_accepted[key] to ts.\n\n   b. If the key is already in last_accepted, check if ts - last_accepted[key] >= cooldown. If yes, add ts to the result and update last_accepted[key] to ts. If not, skip this event.\n\nBut wait, the problem says to process the events in the given order. So, for each event, if it's accepted, we add it to the result list. But the order of the result list is the same as the order of the events that were accepted.\n\nBut wait, the problem says to return the accepted ts values in order. So, the order of the result list is the same as the order in which the events were accepted. So, for example, if the first event is accepted, then the second is not, then the third is accepted, the result list would have the first and third timestamps.\n\nSo, the approach is:\n\nInitialize a dictionary to track the last accepted time for each key.\n\nInitialize an empty list for the result.\n\nFor each (key, ts) in the events list:\n\n   if key not in last_accepted or ts - last_accepted[key] >= cooldown:\n\n       add ts to the result list\n\n       update last_accepted[key] to ts\n\nBut wait, the condition is: if the key was never accepted before OR the current ts minus the last accepted time is >= cooldown. So, if the key was never accepted before, then it's accepted. But if it was accepted before, then we need to check if the current ts is at least cooldown after the last accepted time.\n\nSo, for each event, check if the key has been accepted before. If not, accept it. Otherwise, check if the current ts is at least cooldown after the last accepted time.\n\nBut how to handle the case where the key was accepted before, but the current ts is not enough? Then, it's not accepted.\n\nSo, the code would look something like this:\n\ndef accepted_timestamps(events, cooldown):\n    if cooldown < 0:\n        raise ValueError(\"cooldown must be non-negative\")\n    last_accepted = {}\n    result = []\n    for key, ts in events:\n        if key not in last_accepted or ts - last_accepted[key] >= cooldown:\n            result.append(ts)\n            last_accepted[key] = ts\n    return result\n\nWait, but the condition is: if the key was never accepted before OR the current ts minus the last accepted time is >= cooldown. So, in the first case, if the key hasn't been accepted before, then it's accepted. But if it has been accepted before, then we need to check if the current ts is at least cooldown after the last accepted time.\n\nBut in the code above, the 'if key not in last_accepted or ...' is correct. So, for the first case, if the key is not in last_accepted, then the condition is true, and the event is accepted. Otherwise, check if the current ts is >= cooldown after the last accepted time.\n\nBut wait, the 'or' here is important. Let me think: the condition is that the event is accepted if either the key was never accepted before OR the current ts is at least cooldown after the last accepted time.\n\nSo, for the first case, if the key hasn",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: hidden_abduction] ===\nLet's approach this step-by-step:\n\n1. **Define the Function**: We need a function `accepted_timestamps` that takes `events` (a list of tuples `(key, ts)`), `cooldown`, and returns a list of accepted timestamps.\n\n2. **Handle Cooldown**: If `cooldown` is less than zero, we should raise a `ValueError`.\n\n3. **Track Last Accepted Time**: We'll use a dictionary to keep track of the last accepted timestamp for each key.\n\n4. **Iterate Through Events**: For each event, check if the key is in the dictionary. If not, accept the timestamp. If the key is in the dictionary, check if the current timestamp minus the last accepted time is greater than or equal to the cooldown.\n\n5. **Return Result**: Collect the accepted timestamps in order.\n\n6. **Error Handling**: Ensure we handle the cooldown condition properly.\n\nHere's the structured approach:\n\nThis structured approach ensures we handle the cooldown condition correctly and avoid the naive pitfall.\n\n--- [Way 4 KV-Harness Prompt-Baked (125w)] ---\nInvariants & Constraints: - `cooldown >= 0` (validated via `ValueError`)  \n- Events are processed in input order  \n- `last_accepted_ts` is a dictionary mapping `key` to its last accepted timestamp  \n- Only the first event per key or events with `ts - last_accepted_ts[key] >= cooldown` are accepted\nStep-by-Step Derivation: 1. Initialize `last_accepted_ts = {}` and `accepted = []`  \n2. For each `(key, ts)` in `events`:  \n   a. If `key not in last_accepted_ts` → accept  \n   b. Else if `ts - last_accepted_ts[key] >= cooldown` → accept  \n   c. Else → skip  \n   d. On accept: append `ts` to `accepted` and update `last_accepted_ts[key] = ts`\nEdge-Case Guard: - Naively overwriting `last_accepted_ts[key]` without checking if the event was accepted would corrupt state. The solution only updates `last_accepted_ts` when the event is actually accepted.\n\n--- [Way 2 Post-Hoc Abduction (147w)] ---\nLet's approach this step-by-step:\n\n1. **Define the Function**: We need a function `accepted_timestamps` that takes `events` (a list of tuples `(key, ts)`), `cooldown`, and returns a list of accepted timestamps.\n\n2. **Handle Cooldown**: If `cooldown` is less than zero, we should raise a `ValueError`.\n\n3. **Track Last Accepted Time**: We'll use a dictionary to keep track of the last accepted timestamp for each key.\n\n4. **Iterate Through Events**: For each event, check if the key is in the dictionary. If not, accept the timestamp. If the key is in the dictionary, check if the current timestamp minus the last accepted time is greater than or equal to the cooldown.\n\n5. **Return Result**: Collect the accepted timestamps in order.\n\n6. **Error Handling**: Ensure we handle the cooldown condition properly.\n\nHere's the structured approach:\n\nThis structured approach ensures we handle the cooldown condition correctly and avoid the naive pitfall.\n\n--- [Way 3 Raw Teacher CoT (498w)] ---\nOkay, I need to write a Python function called accepted_timestamps that takes a list of events and a cooldown period. Each event is a tuple with a key (string) and a timestamp (integer). The function should return a list of timestamps in the order they were accepted based on the given condition. The condition is that an event is accepted if either the key hasn't been accepted before or the current timestamp minus the last accepted timestamp for that key is at least the cooldown. Also, if the cooldown is negative, raise a ValueError.\n\nFirst, I should check if the cooldown is less than zero. If ",
+          "teacher_winning_action": "```python\ndef accepted_timestamps(events: list[tuple[str, int]], cooldown: int) -> list[int]:\n    if cooldown < 0:\n        raise ValueError(\"Cooldown cannot be negative\")\n    last_accepted = {}\n    result = []\n    for key, ts in events:\n        if key not in last_accepted or ts - last_accepted[key] >= cooldown:\n            result.append(ts)\n            last_accepted[key] = ts\n    return result\n```\n\n```python\n# Example usage:\n# print(accepted_timestamps([(\"a\", 10), (\"a\", 20), (\"a\", 30)], 10))  # [10, 20, 30]\n# print(accepted_timestamps([(\"a\", 10), (\"a\", 15), (\"a\", 25)], 6))   # [10, 15, 25]\n# print(accepted_timestamps([(\"a\", 1), (\"b\", 2), (\"a\", 3)], 0))      # [1, 2, 3]\n# print(accepted_timestamps([], 5))                                 # []\n# print(accepted_timestamps([(\"x\", 100)], -1))                      # Raises ValueError\n```"
+        },
+        {
+          "record_id": "v03_v3tr_code_04_bounded_stack_ops",
+          "task_id": "v3tr_code_04_bounded_stack_ops",
+          "domain": "code",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 0.6935,
+          "margin_gain_nats_per_tok": 0.4807,
+          "prompt": "Write `run_bounded_stack(ops: list[tuple[str, int]], cap: int) -> int`: raise `ValueError` if `cap <= 0`. Start with empty stack. `'push', x`: push `x` only if `len(stack) < cap` (else ignore). `'pop', k`: pop up to `k` top items (ignore if `k <= 0`). `'add_bottom', d`: add `d` to bottom-most element if non-empty. Return `sum(stack)` at end.",
+          "student_failed_attempt": "<think>\nOkay, let's see. I need to implement the run_bounded_stack function. Let me break down the problem.\n\nFirst, the function takes a list of operations and a capacity. The first thing is to check if the capacity is <= 0. If so, raise a ValueError. That's straightforward.\n\nThen, the stack starts empty. So I need to initialize a stack structure. Let's think about how to represent the stack. Maybe a list would work, since appending and popping from the end is efficient.\n\nNow, the operations. Let's go through each one:\n\n- 'push', x: push x if the stack's length is less than cap. So, check len(stack) < cap. If yes, append x to the stack.\n\n- 'pop', k: pop up to k elements. But wait, the problem says \"up to k top items\". So if k is 2, and the stack has 5 elements, we pop the last two. But how does this work? For example, if the stack has 3 elements and k is 2, we pop the last two. But if the stack has 1 element and k is 2, we pop 1. But the function says \"up to k\", so if k is larger than the current length, we just pop all. But the code needs to handle that. So, for 'pop', the number of elements to pop is min(k, len(stack)). But the problem says \"pop up to k top items (ignore if k <= 0)\". So if k is 0, ignore. So in code, for 'pop', the number of elements to pop is min(k, len(stack)), but if k is 0, do nothing. So in code, for 'pop', we take the minimum between k and the current stack length, and pop that many elements.\n\nWait, but the problem says \"pop up to k top items\". So if the stack has 3 elements and k is 2, pop the last two. But if the stack has 1 element and k is 2, pop 1. But if the stack is empty, then k is 0, so ignore. So the code for 'pop' would be: if k is 0, do nothing. Else, pop min(k, len(stack)) elements. But how to implement that? For example, if the stack is [1,2,3], and k is 2, then pop 2 elements (3 and 2?), or 2 elements (3 and 1? Wait, the top elements. So when you pop, you remove the last elements. So for a stack, the top is the last element. So 'pop' with k=2 would remove the last two elements. So in the stack [1,2,3], popping 2 would give [1], and the elements 2 and 3 are removed.\n\nSo in code, for 'pop', the number of elements to pop is min(k, len(stack)). So for example, if the stack is [1,2,3], and k is 2, then we pop 2 elements (3 and 2), leaving [1]. But if the stack is [1,2], and k is 2, then pop 2 elements, which would leave empty.\n\nBut how to implement this in Python? For a list, popping from the end. So for 'pop', the code would be something like:\n\nfor _ in range(min(k, len(stack))):\n    stack.pop()\n\nBut wait, if the stack is [1,2,3], and we pop 2 elements, then the stack becomes [1,2], and then we pop again? Wait, no. Wait, the 'pop' operation is to remove the top elements. So if the stack is [1,2,3], and we do a pop with k=2, then we remove 3 and 2, leaving [1]. But if the stack is [1,2], and we do a pop with k=2, then we remove 2 and 1, leaving empty.\n\nBut in code, for 'pop', the code would be:\n\nfor _ in range(k):\n    stack.pop()\n\nBut that's not correct. Because if the stack has 3 elements and k is 2, then popping 2 elements would leave",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: cap > 0; stack size never exceeds cap; pop k must be > 0; add_bottom only applies to non-empty stack\nStep-by-Step Derivation: 1. Validate `cap <= 0` → raise `ValueError`  \n2. Initialize `stack = []`  \n3. For each `(op, val)` in `ops`:  \n   - `'push'`: if `len(stack) < cap`, append `val`  \n   - `'pop'`: if `val > 0`, pop `min(val, len(stack))` times  \n   - `'add_bottom'`: if `len(stack) > 0`, `stack[0] += val`  \n4. Return `sum(stack)`\nEdge-Case Guard: Forgetting to cap the stack size during push — guarded by explicit `len(stack) < cap` check before appending\n\n--- [Way 4 KV-Harness Prompt-Baked (95w)] ---\nInvariants & Constraints: cap > 0; stack size never exceeds cap; pop k must be > 0; add_bottom only applies to non-empty stack\nStep-by-Step Derivation: 1. Validate `cap <= 0` → raise `ValueError`  \n2. Initialize `stack = []`  \n3. For each `(op, val)` in `ops`:  \n   - `'push'`: if `len(stack) < cap`, append `val`  \n   - `'pop'`: if `val > 0`, pop `min(val, len(stack))` times  \n   - `'add_bottom'`: if `len(stack) > 0`, `stack[0] += val`  \n4. Return `sum(stack)`\nEdge-Case Guard: Forgetting to cap the stack size during push — guarded by explicit `len(stack) < cap` check before appending\n\n--- [Way 2 Post-Hoc Abduction (122w)] ---\nLet's start by implementing the `run_bounded_stack` function. We need to handle the constraints and operations as specified:\n\n1. **Check Capacity**: If the capacity `cap` is less than or equal to 0, raise a `ValueError`.\n2. **Initialize Stack**: Start with an empty stack.\n3. **Push Operation**: If the stack's length is less than the capacity, push the value `x` onto the stack.\n4. **Pop Operation**: If `k` is greater than 0, pop the top `k` elements from the stack.\n5. **Add Bottom Operation**: If the stack is non-empty, add `d` to the bottom-most element.\n\nHere's the implementation:\n\nThis implementation handles the constraints and operations as specified, ensuring the stack is managed correctly and the sum of the stack is returned at the end.\n\n--- [Way 3 Raw Teacher CoT (922w)] ---\nOkay, I need to write a Python function called run_bounded_stack that takes a list of operations and a capacity. The function should handle three types of operations: push, pop, and add_bottom. Let me think through each step.\n\nFirst, the function needs to raise a ValueError if the cap is less than or equal to zero. That's straightforward. So at the start, check if cap <=0, then raise the error.\n\nNow, starting with an empty stack. Let's use a list to represent the stack. Stack operations are usually append for push and pop from the end for pop.\n\nFor each operation in the ops list:\n\nIf the opera",
+          "teacher_winning_action": "```python\ndef run_bounded_stack(ops: list[tuple[str, int]], cap: int) -> int:\n    if cap <= 0:\n        raise ValueError(\"Capacity must be positive\")\n    stack = []\n    for op, val in ops:\n        if op == 'push':\n            if len(stack) < cap:\n                stack.append(val)\n        elif op == 'pop':\n            if val > 0:\n                for _ in range(min(val, len(stack))):\n                    stack.pop()\n        elif op == 'add_bottom':\n            if stack:\n                stack[0] += val\n    return sum(stack)\n```"
+        },
+        {
+          "record_id": "v03_v3tr_sql_01_net_settled_vip",
+          "task_id": "v3tr_sql_01_net_settled_vip",
+          "domain": "sql_data",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 0.5531,
+          "margin_gain_nats_per_tok": 0.3834,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(cust_id, name, net_settled)` for ALL `customers(cust_id, name, tier)` where `tier = 'vip'`, left-joining `txns(tx_id, cust_id, settled, kind, amt)` and summing `+amt` when `settled=1 AND kind='charge'` and `-amt` when `settled=1 AND kind='refund'` (`0` if none), ordered by `cust_id ASC`.",
+          "student_failed_attempt": "<think>\nOkay, let's see. The user wants a SQLite SELECT query that returns cust_id, name, net_settled for customers with tier 'vip'. They need to left join txns on cust_id, and sum the amounts with adjustments for settled transactions.\n\nFirst, the main table is customers with cust_id, name, tier. The txns table has tx_id, cust_id, settled, kind, amt. We need to left join these on cust_id.\n\nSo the query needs to join customers and txns on cust_id. Then, for each customer, we need to sum the amounts based on settled and kind. When settled is 1, if kind is 'charge', add amt. If kind is 'refund', subtract amt (but if there's no refund, it's 0). Otherwise, if settled is 0, maybe not considered? But the problem says to sum only when settled=1. So for each customer, we need to calculate their net settled amount.\n\nBut how to handle the sum? For each transaction where settled is 1, if kind is 'charge', add amt. If kind is 'refund', subtract amt. But if there are multiple transactions, we need to sum all those.\n\nSo for each customer, the net_settled is the sum of (amt if kind is charge, -amt if refund, else 0) for all settled=1 transactions.\n\nBut how to structure this in SQL? Let's think.\n\nWe can use a CASE statement in the SUM function. For each transaction where settled is 1, if kind is 'charge', add amt, else if 'refund', subtract amt. But if it's neither, maybe 0.\n\nBut since the problem says to sum +amt when settled=1 and kind='charge' and -amt when settled=1 and kind='refund', and 0 otherwise. So for each transaction, if settled is 1, then:\n\nif kind is 'charge' → add amt\n\nif kind is 'refund' → subtract amt\n\nelse, 0.\n\nSo the sum for each customer would be the sum of (if settled=1 and kind is charge, add amt; else if settled=1 and kind is refund, subtract amt; else 0).\n\nBut how to write that in SQL?\n\nAn alternative is to calculate for each transaction:\n\nif settled=1 and kind='charge', then amt\n\nif settled=1 and kind='refund', then -amt\n\nelse 0\n\nSo the total for the customer is sum of those values.\n\nSo in SQL, for each transaction in txns where settled=1, we can calculate that.\n\nBut how to do that in a query?\n\nWe can use a CASE statement in the SUM function.\n\nSo for each customer, the net_settled is sum( CASE WHEN settled=1 AND kind='charge' THEN amt ELSE 0 END + CASE WHEN settled=1 AND kind='refund' THEN -amt ELSE 0 END )\n\nBut that might be complicated. Alternatively, we can calculate for each transaction:\n\nif settled=1, then:\n\nif kind is charge: add amt\n\nif kind is refund: subtract amt\n\nelse: 0\n\nSo the total for the customer is sum of (if settled=1 and kind is charge, then amt else 0) minus sum of (if settled=1 and kind is refund, then amt else 0).\n\nBut that's equivalent to sum( (settled=1 and kind='charge') * amt - (settled=1 and kind='refund') * amt )\n\nBut how to write that in SQL?\n\nAlternatively, for each transaction in txns where settled=1, we can calculate the net contribution for that transaction, and sum all of them.\n\nSo for each transaction in txns where settled=1:\n\nif kind is 'charge', add amt\n\nif kind is 'refund', subtract amt\n\nelse, 0\n\nSo the total for the customer is sum of those values.\n\nSo the query would be:\n\nSELECT c.cust_id, c.name, \n       (SELECT SUM( CASE WHEN t.settled = 1 AND t.kind = 'charge' THEN t.amt ELSE 0 END - CASE WHEN t.settled = 1 AND t.kind = 'refund' THEN t.amt ELSE 0 END ) \n        FROM txns t \n        WHERE t.cust_id = c.cust_id)",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: `LEFT JOIN` ensures all VIP customers are included even with no transactions; `SUM(CASE...)` handles conditional aggregation; `GROUP BY cust_id` ensures per-customer aggregation.\nStep-by-Step Derivation: 1. Filter `customers` to `tier = 'vip'`.  \n2. Left-join `txns` on `customers.cust_id = txns.cust_id`.  \n3. For each joined row, compute:  \n   - `+amt` if `settled = 1 AND kind = 'charge'`  \n   - `-amt` if `settled = 1 AND kind = 'refund'`  \n   - `0` otherwise  \n4. Sum these values per `cust_id` using `SUM(CASE...)`.  \n5. Order final result by `cust_id ASC`.\nEdge-Case Guard: Forgetting to include `LEFT JOIN` would exclude VIP customers with no transactions; using `IFNULL(SUM(...), 0)` ensures `net_settled` defaults to 0 for such cases.\n\n--- [Way 4 KV-Harness Prompt-Baked (110w)] ---\nInvariants & Constraints: `LEFT JOIN` ensures all VIP customers are included even with no transactions; `SUM(CASE...)` handles conditional aggregation; `GROUP BY cust_id` ensures per-customer aggregation.\nStep-by-Step Derivation: 1. Filter `customers` to `tier = 'vip'`.  \n2. Left-join `txns` on `customers.cust_id = txns.cust_id`.  \n3. For each joined row, compute:  \n   - `+amt` if `settled = 1 AND kind = 'charge'`  \n   - `-amt` if `settled = 1 AND kind = 'refund'`  \n   - `0` otherwise  \n4. Sum these values per `cust_id` using `SUM(CASE...)`.  \n5. Order final result by `cust_id ASC`.\nEdge-Case Guard: Forgetting to include `LEFT JOIN` would exclude VIP customers with no transactions; using `IFNULL(SUM(...), 0)` ensures `net_settled` defaults to 0 for such cases.\n\n--- [Way 2 Post-Hoc Abduction (114w)] ---\nLet's break down the query into steps to ensure we cover all conditions correctly.\n\n1. **LEFT JOIN**: We need to join `customers` with `txns` on `cust_id`.\n2. **SUM Calculation**: For each customer, sum the amounts based on `settled` and `kind`.\n3. **Adjustments**: \n   - Sum `+amt` for `charge` transactions.\n   - Sum `-amt` for `refund` transactions.\n   - Sum `0` for `non-settled` transactions.\n\n4. **Final Calculation**: \n   - For `settled=1` transactions, sum `+amt` for `charge` and `-amt` for `refund`.\n   - For `settled=0` transactions, sum `0` to avoid double counting.\n\n5. **Ordering**: Finally, order the results by `cust_id` in ascending order.\n\nHere's the structured query:\n\nThis query should cover all the requirements and avoid the naive pitfall by struct\n\n--- [Way 3 Raw Teacher CoT (311w)] ---\nOkay, let's see. The user wants a SQLite SELECT query that returns cust_id, name, and net_settled for all VIP customers. They need to left-join with the txns table and calculate the sum of charges and refunds.\n\nFirst, I need to select from customers where tier is 'vip'. Then left join with txns on cust_id. The net_settled is the sum of amt where settled=1 and kind is charge, minus the sum of amt where settled=1 and kind is refund. But since it's a single column, maybe use a CASE statement to handle the positive and negative.\n\nWait, for each transaction, if it's a charge and settled, add amt, i",
+          "teacher_winning_action": "```sql\nSELECT customers.cust_id, customers.name, \n       SUM(CASE \n             WHEN txns.settled = 1 AND txns.kind = 'charge' THEN txns.amt \n             WHEN txns.settled = 1 AND txns.kind = 'refund' THEN -txns.amt \n             ELSE 0 \n           END) AS net_settled\nFROM customers\nLEFT JOIN txns ON customers.cust_id = txns.cust_id\nWHERE customers.tier = 'vip'\nGROUP BY customers.cust_id, customers.name\nORDER BY customers.cust_id ASC;\n```"
+        },
+        {
+          "record_id": "v03_v3tr_sql_02_service_slo_ratio",
+          "task_id": "v3tr_sql_02_service_slo_ratio",
+          "domain": "sql_data",
+          "synthesis_mode": "winner:raw_teacher_cot",
+          "info_gain_bits_per_tok": 0.9316,
+          "margin_gain_nats_per_tok": 0.6457,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(svc_id, svc_name, bad_prod_reqs)` for ALL `services(svc_id, svc_name)` joined with `requests(req_id, svc_id, env, status, latency_ms)` counting ONLY rows where `env = 'prod' AND (status >= 500 OR latency_ms > 1000)` (`0` otherwise), ordered by `svc_id ASC`.",
+          "student_failed_attempt": "```sql\nSELECT svc_id, svc_name, SUM(CASE WHEN status >= 500 OR latency_ms > 1000 THEN 1 ELSE 0 END) AS bad_prod_reqs\nFROM services\nJOIN requests ON services.svc_id = requests.svc_id\nWHERE requests.env = 'prod'\nORDER BY svc_id ASC;\n```",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: raw_teacher_cot] ===\nOkay, let's see. The user wants a SQLite SELECT query that returns svc_id, svc_name, and a count of bad_prod_reqs. The bad_prod_reqs should be the count of requests where env is 'prod' and either status is 500 or higher, or latency_ms exceeds 1000. Otherwise, it's zero. They want this for all services joined with requests, ordered by svc_id ascending.\n\nFirst, I need to join the services and requests tables on svc_id. Then, for each service, count the number of requests meeting the condition. The count should be zero if no such requests exist.\n\nThe condition for bad requests is env = 'prod' AND (status >= 500 OR latency_ms > 1000). So in the WHERE clause, I need to apply that. But since it's a count, maybe use a CASE statement or filter in the COUNT function.\n\nWait, SQLite's COUNT() function can take a condition inside. Like COUNT(CASE WHEN condition THEN 1 ELSE NULL END). Or maybe use a filtered aggregate. Oh right, in SQLite, you can do COUNT(*) WHERE ...? No, that's not the syntax. So perhaps use a subquery or a conditional count.\n\nSo the main query would select svc_id, svc_name, and then a conditional count. Let me structure the SELECT part:\n\nSELECT \n    s.svc_id, \n    s.svc_name, \n    COUNT(CASE WHEN r.env = 'prod' AND (r.status >= 500 OR r.latency_ms > 1000) THEN 1 ELSE NULL END) AS bad_prod_reqs\nFROM services s\nLEFT JOIN requests r ON s.svc_id = r.svc_id\nGROUP BY s.svc_id, s.svc_name\nORDER BY s.svc_id ASC;\n\nWait, but the user says \"count ONLY rows where ...\", so maybe using COUNT(*) with a WHERE clause would be better. But when using GROUP BY, the WHERE applies to all rows. However, if I use a CASE inside COUNT, it will count only those that meet the condition. Let me think: the WHERE clause would filter the rows before aggregating. But if I use a LEFT JOIN, then even services with no requests would have NULL. But the problem says to count 0 otherwise. So using a LEFT JOIN ensures that services without any requests are included with 0. \n\nBut if I put the condition in the WHERE clause, it would filter out all rows that don't meet the condition, leading to undercounting. Because the WHERE applies to the entire joined table. So instead, the condition should be part of the COUNT expression. Because if I put it in WHERE, then for the count, it would only count those that meet the condition, but the problem is that the count should be zero if there are no such rows. However, using a CASE inside the COUNT would allow counting only those rows that meet the condition. \n\nYes, the correct approach is to include all requests in the join, then in the COUNT, use a CASE to count only those that meet the condition. That way, even if there are no matching rows, the COUNT returns 0. \n\nSo the query would be as I wrote above. Let me check if I need to use SUM instead of COUNT. Because if the condition is met, then 1 is added. For example, SUM(CASE WHEN condition THEN 1 ELSE 0 END). But COUNT(CASE WHEN condition THEN 1 ELSE NULL END) would do the same. Since COUNT counts non-null values. So both SUM and COUNT can work here. But since each row that meets the condition contributes 1, SUM would add them up. COUNT would count how many 1s there are. Either way, the result is the same. \n\nSo the correct query would be using COUNT with the CASE. Also, need to group by svc_id and svc_name. And order by svc_id ASC. \n\nI think that's the right approach. Let me write the SQL accordingly.\n\n--- [Way 4 KV-Harness Prompt-Baked (108w)] ---\nInvariants & Constraints: `services.svc_id = requests.svc_id`, `env = 'prod'`, `status >= 500 OR latency_ms > 1000`, `bad_prod_reqs` is an aggregate count per `svc_id`\nStep-by-Step Derivation: 1. Join `services` and `requests` on `svc_id`.  \n2. Filter `requests.env = 'prod'`.  \n3. For each row, evaluate `status >= 500 OR latency_ms > 1000`.  \n4. Count the number of such rows per `svc_id` using `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`.  \n5. Group by `svc_id` and `svc_name`.  \n6. Order by `svc_id ASC`.\nEdge-Case Guard: Naively omitting `GROUP BY svc_id, svc_name` would collapse all rows into a single aggregate, losing per-service granularity. This is avoided by explicitly grouping by both `svc_id` and `svc_name`.\n\n--- [Way 2 Post-Hoc Abduction (80w)] ---\nLet's refine the query to ensure we correctly count the rows where the environment is 'prod' and either the status is >=500 or the latency_ms > 1000. We'll use a LEFT JOIN to retain unmatched parent rows and a COUNT to sum the conditions.\n\nHere's the revised query:\n\nThis query should correctly count the rows where the environment is 'prod' and either the status is >=500 or the latency_ms > 1000, returning the svc_id, svc_name, and the count of bad_prod_reqs.\n\n--- [Way 3 Raw Teacher CoT (614w)] ---\nOkay, let's see. The user wants a SQLite SELECT query that returns svc_id, svc_name, and a count of bad_prod_reqs. The bad_prod_reqs should be the count of requests where env is 'prod' and either status is 500 or higher, or latency_ms exceeds 1000. Otherwise, it's zero. They want this for all services joined with requests, ordered by svc_id ascending.\n\nFirst, I need to join the services and requests tables on svc_id. Then, for each service, count the number of requests meeting the condition. The count should be zero if no such requests exist.\n\nThe condition for bad requests is env = 'prod' AND",
+          "teacher_winning_action": "```sql\nSELECT \n    s.svc_id, \n    s.svc_name, \n    COUNT(CASE WHEN r.env = 'prod' AND (r.status >= 500 OR r.latency_ms > 1000) THEN 1 END) AS bad_prod_reqs\nFROM services s\nLEFT JOIN requests r ON s.svc_id = r.svc_id\nGROUP BY s.svc_id, s.svc_name\nORDER BY s.svc_id ASC;\n```"
+        },
+        {
+          "record_id": "v03_v3tr_sql_03_team_billable_overtime",
+          "task_id": "v3tr_sql_03_team_billable_overtime",
+          "domain": "sql_data",
+          "synthesis_mode": "winner:raw_teacher_cot",
+          "info_gain_bits_per_tok": 0.4933,
+          "margin_gain_nats_per_tok": 0.342,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(team_id, team_name, overtime_hrs)` for ALL `teams(team_id, team_name)` joined with `shifts(shift_id, team_id, approved, hrs)` summing `(hrs - 8)` ONLY for rows where `approved = 1 AND hrs > 8` (`0` otherwise), ordered by `team_id ASC`.",
+          "student_failed_attempt": "<think>\nOkay, let's break down the problem. The user wants a SQLite SELECT query that returns team_id, team_name, and overtime_hrs for all teams. The overtime_hrs is calculated as (hrs - 8) but only when approved is 1 and hrs is greater than 8. Otherwise, it's 0. And the results need to be ordered by team_id ascending.\n\nFirst, I need to join the teams and shifts tables. The team_id is common, so a JOIN on that. The shifts table has team_id, approved, and hrs. So the main query will join teams and shifts on team_id.\n\nNext, the calculation. For each team, we need to sum (hrs - 8) only if approved is 1 and hrs > 8. But if approved is 0 or hrs is not greater than 8, then it's 0. So the condition is: approved = 1 AND hrs > 8. Then, the value is hrs - 8. Otherwise, 0.\n\nSo the query would be: select team_id, team_name, sum( case when approved = 1 and hrs > 8 then hrs -8 else 0 end ) as overtime_hrs from shifts inner join teams on teams.team_id = shifts.team_id group by team_id order by team_id asc.\n\nWait, but the problem says to sum (hrs -8) only for rows where approved is 1 and hrs >8. So for each team, we need to calculate the sum of (hrs -8) for those shifts where approved is 1 and hrs >8. But how to handle that?\n\nAlternatively, maybe for each team, sum (hrs -8) where approved is 1 and hrs >8. So the query would be:\n\nSELECT teams.team_id, teams.team_name, SUM( CASE WHEN shifts.approved = 1 AND shifts.hrs > 8 THEN shifts.hrs - 8 ELSE 0 END ) AS overtime_hrs\nFROM teams\nJOIN shifts ON teams.team_id = shifts.team_id\nGROUP BY teams.team_id, teams.team_name\nORDER BY teams.team_id ASC;\n\nBut wait, the problem says \"summing (hrs - 8) ONLY for rows where approved = 1 AND hrs > 8\". So for each team, the overtime_hrs is the sum of (hrs -8) for each shift where approved is 1 and hrs >8. So the query would need to sum those values.\n\nBut in the JOIN, we need to make sure that the shifts are filtered where approved is 1 and hrs >8. So the CASE statement in the SUM would be correct.\n\nBut the problem is that the SUM is over the (hrs -8) for those rows. So the query would be:\n\nSELECT team_id, team_name, SUM( CASE WHEN approved = 1 AND hrs > 8 THEN hrs - 8 ELSE 0 END ) AS overtime_hrs\nFROM teams\nJOIN shifts ON teams.team_id = shifts.team_id\nGROUP BY team_id, team_name\nORDER BY team_id ASC;\n\nBut the problem says \"summing (hrs -8) ONLY for rows where approved = 1 AND hrs > 8\". So the SUM is over those cases. So that's correct.\n\nBut the user wants the overtime_hrs for each team. So the SUM would be the total for that team. So the query should group by team_id and team_name, but since the team_name is in the SELECT, maybe we need to group by team_id and team_name. But in the JOIN, the team_id is already in both tables.\n\nBut in the SELECT, the team_name is from the teams table, and the team_id is from the shifts table. So the GROUP BY should be on team_id and team_name. But in the query, the SUM is on the CASE. So the GROUP BY is on team_id and team_name.\n\nBut maybe the team_name is not needed in the GROUP BY, since the team_id is the key. But the problem says to return team_id, team_name, and overtime_hrs. So the GROUP BY should be on team_id and team_name. But in the query, the team_name is in the SELECT, so it's okay.\n\nBut in the JOIN, the team_id is from shifts and teams. So the GROUP BY should be on team_id and team_name",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: raw_teacher_cot] ===\nOkay, let's see. The user wants a SQLite SELECT query that joins teams and shifts tables. The output should be team_id, team_name, and overtime_hrs. Overtime hours are calculated as (hrs - 8) only when approved is 1 and hrs exceeds 8, otherwise 0. And they want it ordered by team_id ascending.\n\nFirst, I need to join teams and shifts on team_id. Then, for each team, sum the overtime hours. The key part is calculating the overtime correctly. For each row in shifts, if approved is 1 and hrs >8, subtract 8 from hrs, else 0. Then sum those values per team.\n\nSo, in SQLite, I can use a CASE statement inside the SUM function. The CASE checks if approved = 1 and hrs > 8, then takes hrs - 8, else 0. Then group by team_id and team_name to aggregate the sum. Order by team_id ASC.\n\nWait, need to make sure that the CASE is written correctly. SQLite uses CASE WHEN condition THEN value... END. So:\n\nSUM(CASE WHEN shifts.approved = 1 AND shifts.hrs > 8 THEN shifts.hrs - 8 ELSE 0 END)\n\nYes, that should work. Then join teams and shifts on teams.team_id = shifts.team_id. Select teams.team_id, teams.team_name, and that sum as overtime_hrs. Group by teams.team_id, teams.team_name. Order by teams.team_id ASC.\n\nI need to make sure that the grouping is correct. Since team_name is part of the select in the group by, but since team_id is unique, grouping by team_id and team_name is okay. Alternatively, just group by team_id since team_name is functionally dependent. But in SQLite, it's safer to include both if they are in the select.\n\nSo putting it all together:\n\nSELECT teams.team_id, teams.team_name, \nSUM(CASE WHEN shifts.approved = 1 AND shifts.hrs > 8 \n         THEN shifts.hrs - 8 ELSE 0 END) AS overtime_hrs\nFROM teams\nJOIN shifts ON teams.team_id = shifts.team_id\nGROUP BY teams.team_id, teams.team_name\nORDER BY teams.team_id ASC;\n\nThat should do it. Let me check for syntax errors. The CASE is inside SUM, and the conditions are correct. The JOIN is properly specified. Yes, this should work.\n\n--- [Way 4 KV-Harness Prompt-Baked (72w)] ---\nInvariants & Constraints: teams(team_id) is primary key; shifts(team_id) is foreign key; approved is 0/1 flag; hrs is numeric >=0\nStep-by-Step Derivation: 1. Join teams and shifts on team_id  \n2. Compute CASE WHEN shifts.approved = 1 AND shifts.hrs > 8 THEN shifts.hrs - 8 ELSE 0 END  \n3. Group by team_id, team_name to aggregate  \n4. Order by team_id ASC\nEdge-Case Guard: Forgetting to include team_name in GROUP BY clause when using aggregate functions\n\n--- [Way 2 Post-Hoc Abduction (94w)] ---\nLet's break down the query again for clarity. We need to sum (hrs - 8) for rows where `approved = 1` and `hrs > 8`. If `approved = 0` or `hrs <= 8`, then it's `0`. So the query should be:\n\nThis query joins `teams` and `shifts` on `team_id`, calculates the sum of `(hrs - 8)` for rows where `approved = 1` and `hrs > 8`, and handles NULL values by using `COALESCE` to ensure the sum is `0` when `approved = 0` or `hrs <= 8`. This should give us the desired result.\n\n--- [Way 3 Raw Teacher CoT (339w)] ---\nOkay, let's see. The user wants a SQLite SELECT query that joins teams and shifts tables. The output should be team_id, team_name, and overtime_hrs. Overtime hours are calculated as (hrs - 8) only when approved is 1 and hrs exceeds 8, otherwise 0. And they want it ordered by team_id ascending.\n\nFirst, I need to join teams and shifts on team_id. Then, for each team, sum the overtime hours. The key part is calculating the overtime correctly. For each row in shifts, if approved is 1 and hrs >8, subtract 8 from hrs, else 0. Then sum those values per team.\n\nSo, in SQLite, I can use a CASE statement",
+          "teacher_winning_action": "```sql\nSELECT t.team_id, t.team_name, COALESCE(SUM(CASE WHEN s.approved = 1 AND s.hrs > 8 THEN s.hrs - 8 ELSE 0 END), 0) AS overtime_hrs FROM teams t LEFT JOIN shifts s ON t.team_id = s.team_id GROUP BY t.team_id, t.team_name ORDER BY t.team_id ASC;\n```"
+        },
+        {
+          "record_id": "v03_v3tr_sql_04_product_net_margin",
+          "task_id": "v3tr_sql_04_product_net_margin",
+          "domain": "sql_data",
+          "synthesis_mode": "winner:raw_teacher_cot",
+          "info_gain_bits_per_tok": 0.8677,
+          "margin_gain_nats_per_tok": 0.6014,
+          "prompt": "Write ONLY a SQLite `SELECT` query in ```sql returning `(prod_id, sku, profit)` for ALL `products(prod_id, sku, unit_cost)` joined with `orders(ord_id, prod_id, cancelled, qty, unit_price)` summing `qty * (unit_price - unit_cost)` ONLY where `cancelled = 0` (`0` if no non-cancelled orders), ordered by `prod_id ASC`.",
+          "student_failed_attempt": "<think>\nOkay, let's break down the user's request. They want a SQLite SELECT query that returns three columns: prod_id, sku, and profit. The data is from the products table and orders table. The key points here are joining them on prod_id, summing the profit for each product, and only including those where the order is not cancelled (cancelled=0). Also, the profit is calculated as qty * (unit_price - unit_cost). \n\nFirst, I need to make sure the tables are joined correctly. The products table has prod_id, sku, and unit_cost. The orders table has ord_id, prod_id, cancelled, qty, unit_price. The profit is calculated per order, but since they want the sum for each product, I need to aggregate the orders for each prod_id where cancelled is 0.\n\nWait, but the user says \"summing qty * (unit_price - unit_cost) ONLY where cancelled = 0\". So, for each product, sum the profit from all non-cancelled orders. So the query needs to join products and orders on prod_id, filter where cancelled is 0, and then calculate the sum of qty*(unit_price - unit_cost).\n\nBut how to structure the query. Let's think. The main tables are products and orders. The profit for each product is the sum of (qty * (unit_price - unit_cost)) for all orders where cancelled is 0.\n\nSo, the query would need to join products and orders on prod_id, filter orders where cancelled is 0, then sum the qty*(unit_price - unit_cost) for each prod_id.\n\nBut how to handle the sum. Let's think about the columns. The profit is calculated per order, but since they want the sum for each product, we need to group by prod_id and sum the profit for each.\n\nSo the query would be:\n\nSELECT p.prod_id, p.sku, SUM(o.qty * (o.unit_price - p.unit_cost)) AS profit\nFROM products p\nJOIN orders o ON p.prod_id = o.prod_id\nWHERE o.cancelled = 0\nGROUP BY p.prod_id, p.sku\nORDER BY p.prod_id ASC;\n\nWait, but the profit is calculated as qty * (unit_price - unit_cost). So for each order, it's qty multiplied by (unit_price - unit_cost). But the user wants the sum for each product. So for each product, sum all the (qty * (unit_price - unit_cost)) from non-cancelled orders.\n\nBut in the JOIN, we have to make sure that the orders are filtered where cancelled is 0. So the query would be:\n\nSELECT p.prod_id, p.sku, SUM(o.qty * (o.unit_price - p.unit_cost)) AS profit\nFROM products p\nJOIN orders o ON p.prod_id = o.prod_id\nWHERE o.cancelled = 0\nGROUP BY p.prod_id, p.sku\nORDER BY p.prod_id ASC;\n\nBut wait, the profit is calculated per order, but the user wants the sum for each product. So for each product, sum all the (qty * (unit_price - unit_cost)) from non-cancelled orders.\n\nBut in the JOIN, the orders are joined on prod_id, and the WHERE clause filters for cancelled=0. So the SUM would be over all those orders for each product.\n\nBut what about the unit_cost? The products table has unit_cost, but in the orders, there's unit_price. So the profit is (unit_price - unit_cost) multiplied by qty.\n\nSo the query should be correct. But need to check the order by prod_id ASC.\n\nBut the user also wants the profit column. So the SUM is correct.\n\nBut wait, in the JOIN, are we joining on prod_id, and then in the SUM, we have o.qty * (o.unit_price - p.unit_cost). But that would be for each order. But since we are grouping by prod_id, the SUM would be for each product.\n\nBut maybe the query is correct. Let me test the logic.\n\nFor each product, sum over all non-cancelled orders: (qty * (unit_price - unit_cost)).\n\nYes. So the query should work.\n\nBut the problem is that in the JOIN, the orders are joined on prod_id, and the WHERE clause is on cancelled=0. So the SUM is over all those orders for",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: raw_teacher_cot] ===\nOkay, let's see. The user wants a SQLite SELECT query that returns prod_id, sku, and profit. The profit is calculated as the sum of qty multiplied by (unit_price minus unit_cost), but only for orders where cancelled is 0. And if there are no non-cancelled orders, it should return 0. Also, the results should be ordered by prod_id in ascending order.\n\nFirst, I need to join the products and orders tables on prod_id. Then filter out the cancelled orders by adding WHERE cancelled = 0. For each product, sum the quantity times the difference between unit_price and unit_cost. But what if there are no matching orders? Then the sum would be NULL, so I should use COALESCE to turn that into 0.\n\nSo the basic structure is SELECT products.prod_id, sku, COALESCE(SUM(...), 0) as profit FROM products LEFT JOIN orders ON products.prod_id = orders.prod_id. Then group by products.prod_id and sku, since those are in the select list. And order by prod_id ASC.\n\nWait, in SQLite, when using aggregate functions, all columns in the SELECT that aren't aggregated must be in the GROUP BY. So grouping by prod_id and sku should be okay. Let me check: products.prod_id and sku are from the products table. So GROUP BY products.prod_id, products.sku. But since prod_id is the primary key, maybe just grouping by prod_id is sufficient. But to be safe, include both.\n\nSo the SUM part is SUM(orders.qty * (orders.unit_price - products.unit_cost)). Then COALESCE that sum to 0. Also, using a LEFT JOIN ensures that products without any orders (even non-cancelled) will have NULL in the orders columns, so the SUM would be NULL, and COALESCE makes it 0.\n\nPutting it all together:\n\nSELECT products.prod_id, products.sku, COALESCE(SUM(orders.qty * (orders.unit_price - products.unit_cost)), 0) AS profit\nFROM products\nLEFT JOIN orders ON products.prod_id = orders.prod_id\nWHERE orders.cancelled = 0 OR orders.cancelled IS NULL\nGROUP BY products.prod_id, products.sku\nORDER BY products.prod_id ASC;\n\nWait, but the WHERE clause. If we use LEFT JOIN, then for products with no orders, orders.cancelled would be NULL. So to include those, the WHERE condition should be WHERE orders.cancelled = 0 OR orders.cancelled IS NULL. Alternatively, move the condition to the JOIN's ON clause to avoid filtering out rows where there are no orders. Because if we have a LEFT JOIN, but then a WHERE clause that requires orders.cancelled = 0, that would turn the LEFT JOIN into an INNER JOIN because NULLs would not satisfy the condition. So maybe better to include the cancelled = 0 in the ON clause.\n\nSo rewrite the query as:\n\nLEFT JOIN orders ON products.prod_id = orders.prod_id AND orders.cancelled = 0\n\nThen no need for the WHERE clause. Because LEFT JOIN would include products without matching orders (with NULLs), and the SUM would be NULL, which COALESCE handles.\n\nSo the corrected query would be:\n\nSELECT products.prod_id, products.sku, COALESCE(SUM(orders.qty * (orders.unit_price - products.unit_cost)), 0) AS profit\nFROM products\nLEFT JOIN orders ON products.prod_id = orders.prod_id AND orders.cancelled = 0\nGROUP BY products.prod_id, products.sku\nORDER BY products.prod_id ASC;\n\nYes, this way, the LEFT JOIN ensures all products are included, and only orders with cancelled=0 are considered in the join. Then SUM will aggregate those, and COALESCE handles cases where there are no such orders. That should work.\n\n--- [Way 4 KV-Harness Prompt-Baked (115w)] ---\nInvariants & Constraints: - `products.prod_id` is the primary key.  \n- `orders.prod_id` is a foreign key referencing `products.prod_id`.  \n- `cancelled` is a boolean flag (0 = active, 1 = cancelled).  \n- Profit is computed as `qty * (unit_price - unit_cost)`.  \n- Aggregation must group by `prod_id` and `sku`.\nStep-by-Step Derivation: 1. Join `products` and `orders` on `products.prod_id = orders.prod_id`.  \n2. Filter `orders.cancelled = 0`.  \n3. Compute profit per row: `orders.qty * (orders.unit_price - products.unit_cost)`.  \n4. Group by `products.prod_id` and `products.sku`.  \n5. Sum the profit per group.  \n6. Order by `products.prod_id ASC`.\nEdge-Case Guard: - Naively omitting `cancelled = 0` would include cancelled orders, leading to incorrect profit calculations. The WHERE clause explicitly filters out cancelled orders.\n\n--- [Way 2 Post-Hoc Abduction (116w)] ---\nLet's break down the query into smaller steps to ensure we cover all requirements:\n\n1. **Join the `products` and `orders` tables**: We need to join these tables on `prod_id` to get the `unit_cost` for each product.\n2. **Filter non-cancelled orders**: We'll filter the `orders` table to include only those where `cancelled = 0`.\n3. **Calculate the profit**: For each product, we'll sum the `qty * (unit_price - unit_cost)` where `cancelled = 0`.\n4. **Order by `prod_id`**: Finally, we'll order the results by `prod_id` to ensure the products are listed in the correct order.\n\nHere's the query:\n\nThis query should give us the desired result, summing the profit for each product where the order is not cancelled.\n\n--- [Way 3 Raw Teacher CoT (536w)] ---\nOkay, let's see. The user wants a SQLite SELECT query that returns prod_id, sku, and profit. The profit is calculated as the sum of qty multiplied by (unit_price minus unit_cost), but only for orders where cancelled is 0. And if there are no non-cancelled orders, it should return 0. Also, the results should be ordered by prod_id in ascending order.\n\nFirst, I need to join the products and orders tables on prod_id. Then filter out the cancelled orders by adding WHERE cancelled = 0. For each product, sum the quantity times the difference between unit_price and unit_cost. But what if there are no ",
+          "teacher_winning_action": "```sql\nSELECT \n    products.prod_id, \n    products.sku, \n    COALESCE(SUM(orders.qty * (orders.unit_price - products.unit_cost)), 0) AS profit\nFROM \n    products\nLEFT JOIN \n    orders \nON \n    products.prod_id = orders.prod_id AND orders.cancelled = 0\nGROUP BY \n    products.prod_id, products.sku\nORDER BY \n    products.prod_id ASC;\n```"
+        },
+        {
+          "record_id": "v03_v3tr_mcp_01_shard_calc",
+          "task_id": "v3tr_mcp_01_shard_calc",
+          "domain": "tool_mcp",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 1.1722,
+          "margin_gain_nats_per_tok": 0.0,
+          "prompt": "A cluster has 18 nodes, each with 64 GB RAM. Reserve 25% of each node's RAM for OS overhead, and divide total usable cluster RAM into 48 GB shards. Output ONLY raw JSON `{\"name\": \"allocate_cache_shards\", \"arguments\": {...}}` with integer `usable_gb_per_node`, integer `total_shards`, and boolean `ha_enabled` (`true` iff `total_shards >= 16`). No extra keys.",
+          "student_failed_attempt": "(passed on base)",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: - Each node has 64 GB RAM.  \n- 25% of each node's RAM is reserved for OS overhead.  \n- Usable RAM per node is 75% of 64 GB.  \n- Total usable RAM is the sum of usable RAM across all 18 nodes.  \n- Each shard is 48 GB.  \n- `ha_enabled` is `true` if `total_shards >= 16`.\nStep-by-Step Derivation: - Usable RAM per node = 64 * 0.75 = 48 GB  \n- Total usable RAM = 18 * 48 = 864 GB  \n- Total shards = 864 / 48 = 18  \n- `ha_enabled` = 18 >= 16 → `true`\nEdge-Case Guard: - Naively using total RAM without accounting for OS overhead would overestimate usable RAM. The solution explicitly calculates 75% of 64 GB per node.\n\n--- [Way 4 KV-Harness Prompt-Baked (127w)] ---\nInvariants & Constraints: - Each node has 64 GB RAM.  \n- 25% of each node's RAM is reserved for OS overhead.  \n- Usable RAM per node is 75% of 64 GB.  \n- Total usable RAM is the sum of usable RAM across all 18 nodes.  \n- Each shard is 48 GB.  \n- `ha_enabled` is `true` if `total_shards >= 16`.\nStep-by-Step Derivation: - Usable RAM per node = 64 * 0.75 = 48 GB  \n- Total usable RAM = 18 * 48 = 864 GB  \n- Total shards = 864 / 48 = 18  \n- `ha_enabled` = 18 >= 16 → `true`\nEdge-Case Guard: - Naively using total RAM without accounting for OS overhead would overestimate usable RAM. The solution explicitly calculates 75% of 64 GB per node.\n\n--- [Way 2 Post-Hoc Abduction (15w)] ---\n```json\n{\n  \"name\": \"allocate_cache_shards\",\n  \"arguments\": {\n    \"usable_gb_per_node\": 32,\n    \"total_shards\": 48,\n    \"ha_enabled\": false\n  }\n}\n```\n\n--- [Way 3 Raw Teacher CoT (215w)] ---\nOkay, let's see. The problem is about calculating the usable RAM per node and the total number of shards in a cluster. The cluster has 18 nodes, each with 64 GB RAM. First, I need to reserve 25% of each node's RAM for OS overhead. So, 25% of 64 GB is 16 GB. That means the usable RAM per node is 64 - 16 = 48 GB. Wait, that's 48 GB per node. So the usable_gb_per_node should be 48.\n\nNext, the total usable cluster RAM would be 18 nodes multiplied by 48 GB each. Let me calculate that: 18 * 48 = 864 GB. Then, each shard is 48 GB. So total_shards is 864 divided by 48. Let me do that division: 864 / 4",
+          "teacher_winning_action": "{\"name\": \"allocate_cache_shards\", \"arguments\": {\"usable_gb_per_node\": 48, \"total_shards\": 18, \"ha_enabled\": true}}"
+        },
+        {
+          "record_id": "v03_v3tr_mcp_02_canary_concurrency",
+          "task_id": "v3tr_mcp_02_canary_concurrency",
+          "domain": "tool_mcp",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 1.3478,
+          "margin_gain_nats_per_tok": 0.0,
+          "prompt": "Peak traffic is 2,400 RPS. Route 15% of peak traffic to canary pods, where each canary pod handles at most 45 RPS (round pod count UP to nearest integer). Output ONLY raw JSON `{\"name\": \"scale_canary_fleet\", \"arguments\": {...}}` with integer `canary_rps`, integer `min_pods`, and boolean `require_approval` (`true` iff `min_pods > 10`). No extra keys.",
+          "student_failed_attempt": "(passed on base)",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: Peak traffic is 2,400 RPS; canary traffic is 15% of peak; each canary pod handles at most 45 RPS; pod count must be rounded up to nearest integer.\nStep-by-Step Derivation: - Canary RPS = 2400 * 0.15 = 360  \n- Min pods = ceil(360 / 45) = ceil(8.0) = 8  \n- Require approval = false (since 8 <= 10)\nEdge-Case Guard: Rounding down instead of up could under-allocate pods, leading to overload. Using `ceil()` ensures sufficient capacity.\n\n--- [Way 4 KV-Harness Prompt-Baked (80w)] ---\nInvariants & Constraints: Peak traffic is 2,400 RPS; canary traffic is 15% of peak; each canary pod handles at most 45 RPS; pod count must be rounded up to nearest integer.\nStep-by-Step Derivation: - Canary RPS = 2400 * 0.15 = 360  \n- Min pods = ceil(360 / 45) = ceil(8.0) = 8  \n- Require approval = false (since 8 <= 10)\nEdge-Case Guard: Rounding down instead of up could under-allocate pods, leading to overload. Using `ceil()` ensures sufficient capacity.\n\n--- [Way 2 Post-Hoc Abduction (15w)] ---\n```json\n{\n  \"name\": \"scale_canary_fleet\",\n  \"arguments\": {\n    \"canary_rps\": 180,\n    \"min_pods\": 2,\n    \"require_approval\": false\n  }\n}\n```\n\n--- [Way 3 Raw Teacher CoT (167w)] ---\nOkay, let's tackle this problem step by step. The user wants to route 15% of the peak traffic to canary pods. The peak traffic is 2,400 RPS. So first, I need to calculate 15% of that.\n\n15% of 2,400 is 0.15 * 2400 = 360 RPS. That's the canary_rps value. Now, each canary pod can handle up to 45 RPS. To find the minimum number of pods needed, I divide 360 by 45. 360 / 45 equals 8. But since the problem says to round up to the nearest integer, even if it divides exactly, I still get 8 pods. \n\nNow, check if min_pods is greater than 10. Since 8 is not, require_approval should be false. So the JSON s",
+          "teacher_winning_action": "{\"name\": \"scale_canary_fleet\", \"arguments\": {\"canary_rps\": 360, \"min_pods\": 8, \"require_approval\": false}}"
+        },
+        {
+          "record_id": "v03_v3tr_mcp_03_backup_storage",
+          "task_id": "v3tr_mcp_03_backup_storage",
+          "domain": "tool_mcp",
+          "synthesis_mode": "winner:raw_teacher_cot",
+          "info_gain_bits_per_tok": 1.676,
+          "margin_gain_nats_per_tok": 1.1617,
+          "prompt": "A 400 GB database takes 1 full backup per week (compressed to 50% size) plus 6 daily incremental backups per week (each 10% of raw DB size). Compute storage in GB for 4 weeks. Output ONLY raw JSON `{\"name\": \"provision_backup_bucket\", \"arguments\": {...}}` with integer `weekly_gb`, integer `four_week_gb`, and `tier` (`\"glacier\"` if `four_week_gb >= 1500` else `\"standard\"`). No extra keys.",
+          "student_failed_attempt": "<think>\nOkay, let's break this down. The user wants to calculate the total storage needed for 4 weeks of backups. \n\nFirst, the weekly backup. It says a 400 GB database is backed up weekly, compressed to 50% size. So the weekly backup is 400 * 0.5 = 200 GB.\n\nThen there are 6 daily incremental backups each day being 10% of the raw DB size. Wait, the raw DB size is 400 GB. So each daily incremental is 400 * 0.1 = 40 GB. But over 6 days, that's 6 * 40 = 240 GB. But wait, the problem says \"6 daily incremental backups per week\". So each day's incremental is 40 GB, and over 6 days, that's 240 GB. But wait, the weekly backup is 200 GB, and the daily ones are 240 GB. But the question is about 4 weeks. So for 4 weeks, the weekly backup is 200 GB per week, so 4 weeks would be 200 * 4 = 800 GB. Then the daily backups: 6 days per week, so 6*4=24 days in 4 weeks. Wait, no, the problem says 6 daily incremental backups per week. So each week, there are 6 days of incremental backups. So for 4 weeks, that's 6*4=24 days. Each day's incremental is 40 GB, so 24*40 = 960 GB. But wait, the initial weekly backup is 200 GB, and the daily ones are 240 GB per week. So for 4 weeks, the total would be 200*4 + 240*4 = 800 + 960 = 1760 GB. But wait, the user might be confused between weekly and daily. Let me recheck.\n\nOriginal problem: \"A 400 GB database takes 1 full backup per week (compressed to 50% size) plus 6 daily incremental backups per week (each 10% of raw DB size). Compute storage in GB for 4 weeks.\"\n\nSo, the weekly backup is 400 * 0.5 = 200 GB. Then the daily incremental backups: each day is 10% of raw DB size, which is 400 * 0.1 = 40 GB. So per day, the incremental is 40 GB. So 6 days per week would be 6 * 40 = 240 GB per week. So for 4 weeks, that's 240 * 4 = 960 GB. Then the weekly backup is 200 * 4 = 800 GB. Total storage is 800 + 960 = 1760 GB. \n\nBut wait, the problem says \"6 daily incremental backups per week (each 10% of raw DB size)\". So each daily incremental is 10% of the raw DB size. So the raw DB size is 400 GB. So each day's incremental is 40 GB. So 6 days per week would be 6 * 40 = 240 GB per week. So for 4 weeks, that's 240 * 4 = 960 GB. Then the weekly backup is 200 GB per week, so 200 * 4 = 800 GB. Total is 1760 GB. \n\nNow, the user wants the storage for 4 weeks, which is 1760 GB. Then, the tier is determined by whether four_week_gb >= 1500. 1760 is more than 1500, so tier is \"glacier\". \n\nSo the JSON should be: {\"name\": \"provision_backup_bucket\", \"arguments\": {\"weekly_gb\": 200, \"four_week_gb\": 1760, \"tier\": \"glacier",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: raw_teacher_cot] ===\nOkay, let's see. The user wants to calculate the storage needed for backups over four weeks and determine the storage tier based on the total.\n\nFirst, the database is 400 GB. Full backups are done weekly, compressed to 50% size. So each full backup is 400 * 0.5 = 200 GB. For four weeks, that's 4 full backups, so 4 * 200 = 800 GB.\n\nThen there are 6 daily incremental backups each week. Each incremental is 10% of the raw DB size. The raw size is 400 GB, so each incremental is 40 GB. For one week, 6 increments would be 6 * 40 = 240 GB. Over four weeks, that's 4 * 240 = 960 GB.\n\nAdding full and incremental backups: 800 + 960 = 1760 GB for four weeks. \n\nNow, check the tier. If four_week_gb is >= 1500, use \"glacier\", else \"standard\". Since 1760 is over 1500, tier is glacier.\n\nWeekly storage would be (1 full + 6 increments) per week: 200 + 240 = 440 GB per week. So weekly_gb is 440, four_week_gb is 1760. All integers. That should fit into the JSON structure.\n\n--- [Way 4 KV-Harness Prompt-Baked (93w)] ---\nInvariants & Constraints: All backups are additive; compression applies only to full backups; incremental backups are 10% of raw DB size (400 GB) per day.\nStep-by-Step Derivation: - Weekly full backup: 400 * 0.5 = 200 GB  \n- Daily incremental backups: 6 * (400 * 0.1) = 240 GB/week  \n- Weekly total: 200 + 240 = 440 GB  \n- Four weeks: 440 * 4 = 1760 GB  \n- Tier: 1760 >= 1500 → \"glacier\"\nEdge-Case Guard: Forgetting that incremental backups are 10% of raw DB size (not compressed) and misapplying compression to them.\n\n--- [Way 2 Post-Hoc Abduction (154w)] ---\nLet's break down the problem step-by-step to compute the storage needed for 4 weeks of backups.\n\n1. **Weekly Backup**: \n   - Initial size: 400 GB\n   - Compression factor: 50%\n   - Weekly storage: \\(400 \\times 0.5 = 200\\) GB\n\n2. **Daily Incremental Backups**:\n   - Raw database size: 400 GB\n   - Daily incremental size: \\(400 \\times 0.1 = 40\\) GB\n   - Number of days per week: 6\n   - Total incremental storage per week: \\(6 \\times 40 = 240\\) GB\n   - Number of weeks: 4\n   - Total incremental storage for 4 weeks: \\(4 \\times 240 = 960\\) GB\n\n3. **Total Storage**:\n   - Weekly storage: 200 GB\n   - Total incremental storage for 4 weeks: 960 GB\n   - Total storage for 4 weeks: \\(200 + 960 = 1160\\) GB\n\n4. **Tier Selection**:\n   - If total storage exceeds 1500 GB, tier is \"glacier\".\n   - Otherwise, tier is \"standard\".\n   - For 1160 GB, the tier is \"standard\".\n\nSo, the final output is:\n\n--- [Way 3 Raw Teacher CoT (188w)] ---\nOkay, let's see. The user wants to calculate the storage needed for backups over four weeks and determine the storage tier based on the total.\n\nFirst, the database is 400 GB. Full backups are done weekly, compressed to 50% size. So each full backup is 400 * 0.5 = 200 GB. For four weeks, that's 4 full backups, so 4 * 200 = 800 GB.\n\nThen there are 6 daily incremental backups each week. Each incremental is 10% of the raw DB size. The raw size is 400 GB, so each incremental is 40 GB. For one week, 6 increments would be 6 * 40 = 240 GB. Over four weeks, that's 4 * 240 = 960 GB.\n\nAdding full and inc",
+          "teacher_winning_action": "{\"name\": \"provision_backup_bucket\", \"arguments\": {\"weekly_gb\": 440, \"four_week_gb\": 1760, \"tier\": \"glacier\"}}"
+        },
+        {
+          "record_id": "v03_v3tr_mcp_04_token_budget",
+          "task_id": "v3tr_mcp_04_token_budget",
+          "domain": "tool_mcp",
+          "synthesis_mode": "winner:raw_teacher_cot",
+          "info_gain_bits_per_tok": 1.5771,
+          "margin_gain_nats_per_tok": 1.0931,
+          "prompt": "Context window is 32,768 tokens. System prompt uses 2,768 tokens, 4 retrieved docs use 3,500 tokens each, and we reserve 4,000 tokens for output. Output ONLY raw JSON `{\"name\": \"set_turn_budget\", \"arguments\": {...}}` with integer `used_input_tokens`, integer `remaining_history_tokens`, and boolean `truncate_needed` (`true` iff `remaining_history_tokens < 10000`). No extra keys.",
+          "student_failed_attempt": "<think>\nOkay, let's break down the user's query. They provided a context window of 32,768 tokens. The system prompt uses 2,768 tokens. Then there are four retrieved documents, each using 3,500 tokens. So, 4 times 3,500 is 14,000. Adding the system prompt's 2,768 gives 16,768 total used input tokens. \n\nThe user mentions reserving 4,000 tokens for output. So, the total used input tokens would be 16,768 plus the reserved 4,000, which is 20,768. But wait, the context window is 32,768. Maybe the reserved 4,000 is part of that? Hmm, maybe I need to check the calculation again.\n\nWait, the user says the context window is 32,768 tokens. The system prompt uses 2,768. Then four documents each at 3,500. So 4*3,500 is 14,000. Adding the system prompt's 2,768 gives 16,768. Then the reserved 4,000. So total used input tokens would be 16,768 + 4,000 = 20,768. But the context window is 32,768, so maybe the reserved is part of that? Not sure. But the user wants the used input tokens as 16,768 plus the reserved 4,000? Or is the reserved 4,000 part of the context window?\n\nWait, the problem says the context window is 32,768 tokens. The system prompt uses 2,768. Then four documents each 3,500. So total used input tokens would be 2,768 + 4*3,500 = 2,768 + 14,000 = 16,768. Then the reserved is 4,000. So total used input tokens is 16,768 + 4,000 = 20,768. But the context window is 32,768. So the remaining history tokens would be 32,768 - 20,768 = 12,000. But the user says to reserve 4,000 for output. So the remaining history tokens would be 32,768 - (2,768 + 14,000) = 32,768 - 16,768 = 16,000. Then the truncate needed is if remaining history tokens < 10,000. So 16,000 is not less than 10,000, so truncate needed is false. \n\nBut the user's final answer needs to be in JSON format with used_input_tokens, remaining_history_tokens, and truncate_needed. So the JSON would be:\n\n{\n  \"used_input_tokens\": 20768,\n  \"remaining_history_tokens\": 16000,\n  \"truncate_needed\": false\n}\n\nWait, but the initial calculation might be different. Let me check again. The system prompt uses 2,768. Four documents at 3,500 each: 4*3,500 = 14,000. So total used input tokens is 2,768 + 14,000 = 16,768. Then the reserved is 4,000. So total used input tokens is 16,768 + 4,000 = 20,768. The context window is 32,768. So remaining history tokens would be 32,768 - 20,768 = 12,000. But the user says to",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: raw_teacher_cot] ===\nOkay, let's see. The user wants me to calculate the token usage and determine if truncation is needed. The context window is 32,768 tokens. The system prompt uses 2,768 tokens. There are 4 retrieved docs, each using 3,500 tokens. So, 4 times 3,500 is 14,000. Then, we add the system prompt's 2,768. That gives a total input of 14,000 + 2,768 = 16,768 tokens.\n\nNow, the output is reserved for 4,000 tokens. The total used input tokens would be 16,768. The remaining history tokens would be the context window minus the input and output. So 32,768 - 16,768 - 4,000 = 12,000. Wait, that's 32,768 minus 16,768 is 16,000, then minus 4,000 gives 12,000. So remaining is 12,000. Since 12,000 is more than 10,000, truncate_needed is false. So the JSON should have used_input_tokens as 16,768, remaining_history_tokens as 12,000, and truncate_needed as false. Let me double-check the math to be sure. Yeah, that seems right. No need to truncate here.\n\n--- [Way 4 KV-Harness Prompt-Baked (108w)] ---\nInvariants & Constraints: Context window size is fixed at 32768 tokens; retrieved docs are 4 in number with fixed size of 3500 tokens each; system prompt is fixed at 2768 tokens; output reservation is fixed at 4000 tokens.\nStep-by-Step Derivation: - Total used input tokens = system_prompt_tokens + (4 * retrieved_doc_tokens) = 2768 + (4 * 3500) = 2768 + 14000 = 16768  \n- Remaining history tokens = context_window_size - used_input_tokens = 32768 - 16768 = 16000  \n- Truncate needed = (remaining_history_tokens < 10000) → false\nEdge-Case Guard: Forgetting to multiply the number of retrieved docs by their individual token count, leading to underestimation of used input tokens.\n\n--- [Way 2 Post-Hoc Abduction (10w)] ---\nVerify schema constraints and compute each parameter step by step.\n\n--- [Way 3 Raw Teacher CoT (159w)] ---\nOkay, let's see. The user wants me to calculate the token usage and determine if truncation is needed. The context window is 32,768 tokens. The system prompt uses 2,768 tokens. There are 4 retrieved docs, each using 3,500 tokens. So, 4 times 3,500 is 14,000. Then, we add the system prompt's 2,768. That gives a total input of 14,000 + 2,768 = 16,768 tokens.\n\nNow, the output is reserved for 4,000 tokens. The total used input tokens would be 16,768. The remaining history tokens would be the context window minus the input and output. So 32,768 - 16,768 - 4,000 = 12,000. Wait, that's 32,768 minus 1",
+          "teacher_winning_action": "{\"name\": \"set_turn_budget\", \"arguments\": {\"used_input_tokens\": 16768, \"remaining_history_tokens\": 12000, \"truncate_needed\": false}}"
+        },
+        {
+          "record_id": "v03_v3tr_math_01_three_stage_pipe",
+          "task_id": "v3tr_math_01_three_stage_pipe",
+          "domain": "math_logic",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 6.8007,
+          "margin_gain_nats_per_tok": -0.7643,
+          "prompt": "A dataset has 2,000 rows. Stage 1 drops 15% as malformed. Stage 2 deduplicates 20% of the remaining rows. Stage 3 splits the surviving rows 85% train / 15% eval. How many rows land in the train split? End with `Final Answer: <integer>`.",
+          "student_failed_attempt": "Final Answer: <integer>1156",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: - Total rows = 2000  \n- Stage 1 drops 15% of total rows  \n- Stage 2 deduplicates 20% of the remaining rows  \n- Stage 3 splits the surviving rows into 85% train and 15% eval\nStep-by-Step Derivation: 1. Stage 1:  \n   - Rows dropped = 2000 × 0.15 = 300  \n   - Remaining rows = 2000 - 300 = 1700  \n\n2. Stage 2:  \n   - Rows deduplicated = 1700 × 0.20 = 340  \n   - Remaining rows = 1700 - 340 = 1360  \n\n3. Stage 3:  \n   - Train rows = 1360 × 0.85 = 1156\nEdge-Case Guard: - A common mistake is to apply percentages cumulatively without recalculating the base after each stage. This solution avoids that by explicitly computing the remaining rows after each stage before proceeding.\n\n--- [Way 4 KV-Harness Prompt-Baked (127w)] ---\nInvariants & Constraints: - Total rows = 2000  \n- Stage 1 drops 15% of total rows  \n- Stage 2 deduplicates 20% of the remaining rows  \n- Stage 3 splits the surviving rows into 85% train and 15% eval\nStep-by-Step Derivation: 1. Stage 1:  \n   - Rows dropped = 2000 × 0.15 = 300  \n   - Remaining rows = 2000 - 300 = 1700  \n\n2. Stage 2:  \n   - Rows deduplicated = 1700 × 0.20 = 340  \n   - Remaining rows = 1700 - 340 = 1360  \n\n3. Stage 3:  \n   - Train rows = 1360 × 0.85 = 1156\nEdge-Case Guard: - A common mistake is to apply percentages cumulatively without recalculating the base after each stage. This solution avoids that by explicitly computing the remaining rows after each stage before proceeding.\n\n--- [Way 2 Post-Hoc Abduction (144w)] ---\nLet's break down the problem step by step to ensure we correctly calculate the number of rows in the train split.\n\n1. **Stage 1**: Drops 15% of the rows. This means 15% of 2000 rows are dropped.\n   \\[\n   0.15 \\times 2000 = 300 \\text{ rows}\n   \\]\n   So, the remaining rows are:\n   \\[\n   2000 - 300 = 1700 \\text{ rows}\n   \\]\n\n2. **Stage 2**: Deduplicates 20% of the remaining rows. Deduplicating 20% of 1700 rows means:\n   \\[\n   0.20 \\times 1700 = 340 \\text{ rows}\n   \\]\n   So, the remaining rows after deduplication are:\n   \\[\n   1700 - 340 = 1360 \\text{ rows}\n   \\]\n\n3. **Stage 3**: Splits the remaining rows 85% train / 15% eval. This means 85% of the 1360 rows go to the train split:\n   \\[\n   0.85 \\times 1360 = 1156 \\text{ rows}\n   \\]\n\nSo, the number of rows in the train split is **1156**.\n\n--- [Way 3 Raw Teacher CoT (224w)] ---\nOkay, let's see. The dataset starts with 2000 rows. Stage 1 drops 15% as malformed. So first, I need to calculate how many rows are left after Stage 1.\n\n15% of 2000 is 0.15 * 2000 = 300 rows. So after dropping those, we have 2000 - 300 = 1700 rows left.\n\nNext is Stage 2, which deduplicates 20% of the remaining rows. Wait, deduplicating 20% means removing duplicates that make up 20% of the current rows. So the number of duplicates removed would be 20% of 1700. Let me calculate that: 0.20 * 1700 = 340 rows. So after deduplication, the remaining rows are 1700 - 340 = 1360.\n\nNow Stage 3 splits the",
+          "teacher_winning_action": "Final Answer: 1156"
+        },
+        {
+          "record_id": "v03_v3tr_math_02_Bayes_defect",
+          "task_id": "v3tr_math_02_Bayes_defect",
+          "domain": "math_logic",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 3.6609,
+          "margin_gain_nats_per_tok": 2.5375,
+          "prompt": "Factory Line A makes 600 chips (3% defective) and Line B makes 400 chips (8% defective). All defective chips are reworked at $15 each, and 10% of reworked chips still fail and incur an extra $50 scrap fee. What is the total rework + scrap cost in dollars? End with `Final Answer: <integer>`.",
+          "student_failed_attempt": "<think>\nOkay, let's break this down step by step. So, there are two manufacturing lines: A and B. Line A makes 600 chips with 3% defective, and Line B makes 400 chips with 8% defective. All defective chips are reworked, but there's a 10% failure rate after rework, leading to an extra $50 scrap fee. I need to find the total rework + scrap cost in dollars.\n\nFirst, let's handle the defective chips from each line. For Line A: 3% of 600 is defective. So, 0.03 * 600 = 18 defective chips. For Line B: 8% of 400 is defective. That's 0.08 * 400 = 32 defective chips. So total defective chips are 18 + 32 = 50.\n\nNow, all these defective chips are reworked. But 10% of the reworked chips fail and incur an extra $50 fee. Wait, so when they rework, 10% of the reworked chips fail. But what's the total rework cost? Let me think.\n\nFirst, the rework cost for each defective chip. But the problem says all defective chips are reworked. So each defective chip is reworked, but then 10% of the reworked chips fail. So, the total rework cost would be the number of defective chips multiplied by the cost per rework. But wait, the problem says \"all defective chips are reworked at $15 each\". So, each defective chip is reworked at $15. But then, 10% of the reworked chips fail. So, 10% of the reworked chips (which are the defective ones) incur an extra $50 fee. Wait, but the problem says \"10% of reworked chips still fail and incur an extra $50 scrap fee.\" So, after rework, 10% of the reworked chips fail, and each of those fails incurs an extra $50. But wait, the initial rework cost is $15 per defective. But then, the 10% of the reworked chips (which are the defective ones) incur an extra $50. Wait, maybe I need to parse this carefully.\n\nLet me rephrase. The defective chips are reworked at $15 each. Then, 10% of the reworked chips (i.e., 10% of the defective chips) fail and incur an extra $50 each. Wait, but the problem says \"10% of reworked chips still fail and incur an extra $50 scrap fee.\" So, after rework, 10% of the reworked chips (which are the defective ones) fail, and each of those fails incurs an extra $50. But how does that work? Let me think.\n\nFirst, the total rework cost for defective chips: each defective chip is reworked at $15. So, for 50 defective chips, that's 50 * $15 = $750. But then, 10% of the reworked chips (which are the defective ones) fail. So, 10% of 50 is 5 defective chips. So, those 5 defective chips are now failing, and each incurs an extra $50. So, 5 * $50 = $250. But wait, the problem says \"10% of reworked chips still fail and incur an extra $50 scrap fee.\" So, does that mean that for each reworked chip, 10% of them fail, and each of those fails incurs $50? Or is it that 10% of the reworked chips (which are the defective ones) incur an extra $50 each?\n\nWait, maybe the problem is that after rework, 10% of the reworked chips (i.e., 10% of the defective chips) fail, and each of those fails incurs an extra $50. So, the total rework cost is $15 per defective, but then 10% of the",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: - Line A: 600 chips, 3% defective → 600 * 0.03 = 18 defective  \n- Line B: 400 chips, 8% defective → 400 * 0.03 = 32 defective  \n- Rework cost: $15 per defective chip  \n- 10% of reworked chips still fail → 10% of total reworked chips incur $50 scrap fee\nStep-by-Step Derivation: 1. Total defective chips = 18 (Line A) + 32 (Line B) = 50  \n2. Rework cost = 50 chips * $15 = $750  \n3. Scrap failures = 10% of 50 = 5 chips  \n4. Scrap cost = 5 chips * $50 = $250  \n5. Total cost = $750 + $250 = $1000\nEdge-Case Guard: - Naively assuming all reworked chips succeed (ignoring 10% failure rate). This solution explicitly accounts for the 10% failure rate by isolating the number of scrap failures from the total reworked chips.\n\n--- [Way 4 KV-Harness Prompt-Baked (144w)] ---\nInvariants & Constraints: - Line A: 600 chips, 3% defective → 600 * 0.03 = 18 defective  \n- Line B: 400 chips, 8% defective → 400 * 0.03 = 32 defective  \n- Rework cost: $15 per defective chip  \n- 10% of reworked chips still fail → 10% of total reworked chips incur $50 scrap fee\nStep-by-Step Derivation: 1. Total defective chips = 18 (Line A) + 32 (Line B) = 50  \n2. Rework cost = 50 chips * $15 = $750  \n3. Scrap failures = 10% of 50 = 5 chips  \n4. Scrap cost = 5 chips * $50 = $250  \n5. Total cost = $750 + $250 = $1000\nEdge-Case Guard: - Naively assuming all reworked chips succeed (ignoring 10% failure rate). This solution explicitly accounts for the 10% failure rate by isolating the number of scrap failures from the total reworked chips.\n\n--- [Way 2 Post-Hoc Abduction (148w)] ---\nLet's break this down step by step. First, calculate the number of defective chips from each line:\n\n- Line A: \\(600 \\times 0.03 = 18\\) defective chips\n- Line B: \\(400 \\times 0.08 = 32\\) defective chips\n\nTotal defective chips: \\(18 + 32 = 50\\)\n\nNext, calculate the rework cost for these defective chips:\n\n- Each defective chip is reworked at $15, so the rework cost is \\(50 \\times 15 = 750\\)\n\nNow, consider the rework after the chips fail:\n\n- 10% of the reworked chips fail, so \\(50 \\times 0.10 = 5\\) reworked chips fail.\n\nEach failed chip incurs an extra $50 scrap fee, so the total scrap cost is \\(5 \\times 50 = 250\\)\n\nFinally, add the rework cost and the scrap cost:\n\n- Total rework cost: \\(750\\)\n- Total scrap cost: \\(250\\)\n\nTotal rework + scrap cost: \\(750 + 250 = 1000\\)\n\nFinal Answer: 1000\n\n--- [Way 3 Raw Teacher CoT (189w)] ---\nOkay, let's see. I need to calculate the total cost for rework and scrap for both factory lines. Let me start by figuring out how many defective chips each line produces.\n\nFor Line A, they make 600 chips with 3% defective. So 3% of 600 is 0.03 * 600 = 18 defective chips. Line B makes 400 chips with 8% defective, so 0.08 * 400 = 32 defective. Total defective chips are 18 + 32 = 50.\n\nEach defective chip is reworked at $15 each. So the rework cost is 50 * 15 = $750. But then, 10% of the reworked chips still fail. So how many of those are there? 10% of 50 is 5 chips. Each of these incurs an extra ",
+          "teacher_winning_action": "Final Answer: 1000"
+        },
+        {
+          "record_id": "v03_v3tr_math_03_collab_pause",
+          "task_id": "v3tr_math_03_collab_pause",
+          "domain": "math_logic",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 3.8805,
+          "margin_gain_nats_per_tok": 2.6898,
+          "prompt": "Node A can index a corpus in 10 hours alone; Node B can index it in 15 hours alone. Both run together for 3 hours, then Node A goes offline and Node B finishes the rest alone. How many TOTAL hours did the indexing take from start to finish? End with `Final Answer: <number>`.",
+          "student_failed_attempt": "<think>\nOkay, let's see. The problem is about two nodes, A and B, indexing a corpus. \n\nFirst, Node A can do it alone in 10 hours, and Node B in 15 hours. They work together for 3 hours. Then Node A goes offline, and Node B finishes the rest. We need to find the total time from start to finish.\n\nHmm, so first, I need to figure out how much work each node does in the first 3 hours they're working together. \n\nLet me think. The total work is 1 unit, right? So, the rate of Node A is 1/10 per hour, and Node B is 1/15 per hour. When they work together, their rates add up. So combined rate is 1/10 + 1/15. Let me calculate that. \n\n1/10 is 0.1, 1/15 is about 0.0667. Adding them gives 0.1667 per hour. So in 3 hours, they complete 3 * 0.1667, which is 0.5. So 0.5 of the work is done in those 3 hours.\n\nThen, the remaining work is 1 - 0.5 = 0.5. Now, only Node B is left. Since Node B's rate is 1/15 per hour, the time needed is 0.5 divided by (1/15). That's 0.5 * 15 = 7.5 hours.\n\nSo total time is 3 hours plus 7.5 hours, which is 10.5 hours. So the answer should be 10.5, which is 21/2. But I need to check if I did that right.\n\nWait, let me redo the calculation step by step to be sure. \n\nFirst, the combined rate of A and B: 1/10 + 1/15. To add these, find a common denominator. 10 and 15 have a common denominator of 30. So 1/10 is 3/30, 1/15 is 2/30. Adding them gives 5/30, which is 1/6 per hour. So combined rate is 1/6 per hour. \n\nIn 3 hours, they do 3 * 1/6 = 1/2. So 0.5 of the work. Then, the remaining is 0.5, which is 1/2. Node B's rate is 1/15 per hour. So time needed is (1/2) / (1/15) = (1/2) * 15 = 7.5 hours. \n\nTotal time is 3 + 7.5 = 10.5 hours. So the answer is 10.5. But the problem says \"total hours\" from start to finish. So yes, 10.5 hours. \n\nBut maybe I should write it as a fraction. 10.5 is equal to 21/2, but the question probably expects a decimal or a fraction. Since 10.5 is exact, but in the answer, they might want it in hours, so 10.5 hours. But maybe they want it in fractions? Let me check the problem again. The problem says \"how many TOTAL hours did the indexing take from start to finish?\" So 10.5 hours is correct. \n\nBut let me think if there's another way. Let me check the calculation again. \n\nTotal work is 1. \n\nFirst 3 hours, A and B work together. So work done: 3*(1/10 + 1/15) = 3*(3/30) = 9/30 = 3/10. Wait, wait, that's different from before. Wait, 1/10 + 1/15 is 3/30 + 2/30 = 5/30 = 1/6. So 3 hours at 1/6 per hour is 3*(1/6)",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: Total work = 1 unit; rates are additive during parallel work; time must be non-negative.\nStep-by-Step Derivation: - Node A's rate = 1/10 units/hour  \n- Node B's rate = 1/15 units/hour  \n- Combined rate = (1/10 + 1/15) = (3/30 + 2/30) = 5/30 = 1/6 units/hour  \n- Work done in 3 hours together = 3 * (1/6) = 1/2 unit  \n- Remaining work = 1 - 1/2 = 1/2 unit  \n- Time for Node B to finish remaining work = (1/2) / (1/15) = (1/2) * 15 = 7.5 hours  \n- Total time = 3 + 7.5 = 10.5 hours\nEdge-Case Guard: Assuming the remaining work is split evenly instead of calculating based on actual rates. This solution uses precise rate-based calculations.\n\n--- [Way 4 KV-Harness Prompt-Baked (126w)] ---\nInvariants & Constraints: Total work = 1 unit; rates are additive during parallel work; time must be non-negative.\nStep-by-Step Derivation: - Node A's rate = 1/10 units/hour  \n- Node B's rate = 1/15 units/hour  \n- Combined rate = (1/10 + 1/15) = (3/30 + 2/30) = 5/30 = 1/6 units/hour  \n- Work done in 3 hours together = 3 * (1/6) = 1/2 unit  \n- Remaining work = 1 - 1/2 = 1/2 unit  \n- Time for Node B to finish remaining work = (1/2) / (1/15) = (1/2) * 15 = 7.5 hours  \n- Total time = 3 + 7.5 = 10.5 hours\nEdge-Case Guard: Assuming the remaining work is split evenly instead of calculating based on actual rates. This solution uses precise rate-based calculations.\n\n--- [Way 2 Post-Hoc Abduction (160w)] ---\nLet's break it down step by step:\n\n1. **Combined Work Rate**: When both nodes work together, their combined rate is \\( \\frac{1}{10} + \\frac{1}{15} = \\frac{3}{30} + \\frac{2}{30} = \\frac{5}{30} = \\frac{1}{6} \\) units per hour.\n\n2. **Time Working Together**: They work together for 3 hours, so the work done is \\( 3 \\times \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2} \\) units.\n\n3. **Remaining Work**: The total work is 1 unit, so the remaining work is \\( 1 - \\frac{1}{2} = \\frac{1}{2} \\) units.\n\n4. **Time for Node B to Finish Alone**: Since Node B's rate is \\( \\frac{1}{15} \\) units per hour, the time needed to complete the remaining \\( \\frac{1}{2} \\) units is \\( \\frac{1/2}{1/15} = 15 \\) hours.\n\n5. **Total Time**: The total time is the sum of the time working together and the time working alone, which is \\( 3 + 15 = 18 \\) hours.\n\nSo, the total time from start to finish is **18 hours**.\n\n--- [Way 3 Raw Teacher CoT (302w)] ---\nOkay, let's see. So the problem is about two nodes, A and B, indexing a corpus. Node A can do it alone in 10 hours, and Node B in 15 hours. They work together for 3 hours, then A stops, and B finishes the rest alone. I need to find the total time taken from start to finish.\n\nFirst, I should figure out their individual rates. Rate is usually work per time. Let's assume the total work is 1 corpus. So Node A's rate is 1/10 per hour, and Node B's rate is 1/15 per hour. When they work together, their combined rate is 1/10 + 1/15. Let me calculate that. The common denominator is 30, so 3/30 + 2/30 e",
+          "teacher_winning_action": "Final Answer: 10.5"
+        },
+        {
+          "record_id": "v03_v3tr_math_04_committee_excl",
+          "task_id": "v3tr_math_04_committee_excl",
+          "domain": "math_logic",
+          "synthesis_mode": "winner:kv_harness_baked",
+          "info_gain_bits_per_tok": 4.9271,
+          "margin_gain_nats_per_tok": -1.9737,
+          "prompt": "From 6 backend engineers and 4 ML engineers, how many ways can we form a 4-person on-call squad containing AT LEAST 2 ML engineers? End with `Final Answer: <integer>`.",
+          "student_failed_attempt": "Final Answer: <integer>115",
+          "reconstructed_thought": "=== [WAY 5 TOURNAMENT WINNER: kv_harness_baked] ===\nInvariants & Constraints: - Total engineers: 10 (6 backend + 4 ML)  \n- Squad size: 4  \n- Must include at least 2 ML engineers  \n- Combinatorics: Use combinations (unordered selection)  \n- Valid ML engineer counts in the squad: 2, 3, or 4\nStep-by-Step Derivation: 1. **Case 1: 2 ML engineers and 2 backend engineers**  \n   - Ways to choose 2 ML engineers from 4: $ \\binom{4}{2} = 6 $  \n   - Ways to choose 2 backend engineers from 6: $ \\binom{6}{2} = 15 $  \n   - Total for this case: $ 6 \\times 15 = 90 $  \n\n2. **Case 2: 3 ML engineers and 1 backend engineer**  \n   - Ways to choose 3 ML engineers from 4: $ \\binom{4}{3} = 4 $  \n   - Ways to choose 1 backend engineer from 6: $ \\binom{6}{1} = 6 $  \n   - Total for this case: $ 4 \\times 6 = 24 $  \n\n3. **Case 3: 4 ML engineers and 0 backend engineers**  \n   - Ways to choose 4 ML engineers from 4: $ \\binom{4}{4} = 1 $  \n   - Ways to choose 0 backend engineers from 6: $ \\binom{6}{0} = 1 $  \n   - Total for this case: $ 1 \\times 1 = 1 $  \n\n4. **Total valid combinations**:  \n   - $ 90 + 24 + 1 = 115 $\nEdge-Case Guard: - Naive mistake: Forgetting to account for the constraint \"at least 2 ML engineers\" and including cases with fewer than 2 ML engineers.  \n- Solution avoids this by explicitly calculating only the valid cases (2, 3, and 4 ML engineers) and summing them.\n\n--- [Way 4 KV-Harness Prompt-Baked (253w)] ---\nInvariants & Constraints: - Total engineers: 10 (6 backend + 4 ML)  \n- Squad size: 4  \n- Must include at least 2 ML engineers  \n- Combinatorics: Use combinations (unordered selection)  \n- Valid ML engineer counts in the squad: 2, 3, or 4\nStep-by-Step Derivation: 1. **Case 1: 2 ML engineers and 2 backend engineers**  \n   - Ways to choose 2 ML engineers from 4: $ \\binom{4}{2} = 6 $  \n   - Ways to choose 2 backend engineers from 6: $ \\binom{6}{2} = 15 $  \n   - Total for this case: $ 6 \\times 15 = 90 $  \n\n2. **Case 2: 3 ML engineers and 1 backend engineer**  \n   - Ways to choose 3 ML engineers from 4: $ \\binom{4}{3} = 4 $  \n   - Ways to choose 1 backend engineer from 6: $ \\binom{6}{1} = 6 $  \n   - Total for this case: $ 4 \\times 6 = 24 $  \n\n3. **Case 3: 4 ML engineers and 0 backend engineers**  \n   - Ways to choose 4 ML engineers from 4: $ \\binom{4}{4} = 1 $  \n   - Ways to choose 0 backend engineers from 6: $ \\binom{6}{0} = 1 $  \n   - Total for this case: $ 1 \\times 1 = 1 $  \n\n4. **Total valid combinations**:  \n   - $ 90 + 24 + 1 = 115 $\nEdge-Case Guard: - Naive mistake: Forgetting to account for the constraint \"at least 2 ML engineers\" and including cases with fewer than 2 ML engineers.  \n- Solution avoids this by explicitly calculating only the valid cases (2, 3, and 4 ML engineers) and summing them.\n\n--- [Way 2 Post-Hoc Abduction (156w)] ---\nLet's break down the problem into manageable parts:\n\n1. **Case 1**: Exactly 2 ML engineers. Then, the remaining 2 are backend engineers. The number of ways to choose 2 ML from 4 and 2 backend from 6 is $\\binom{4}{2} \\cdot \\binom{6}{2}$.\n2. **Case 2**: Exactly 3 ML engineers. Then, the remaining 1 is a backend. The number of ways to choose 3 ML from 4 and 1 backend from 6 is $\\binom{4}{3} \\cdot \\binom{6}{1}$.\n3. **Case 3**: Exactly 4 ML engineers. All 4 are ML, so the number of ways to choose 4 ML from 4 is $\\binom{4}{4} \\cdot \\binom{6}{0}$.\n\nNow, let's calculate each part:\n\n- **Case 1**: $\\binom{4}{2} \\cdot \\binom{6}{2} = 6 \\cdot 15 = 90$\n- **Case 2**: $\\binom{4}{3} \\cdot \\binom{6}{1} = 4 \\cdot 6 = 24$\n- **Case 3**: $\\binom{4}{4} \\cdot \\binom{6}{0} = 1 \\cdot 1 = 1$\n\nAdding them up:\n\n- **Total**: $90 + 24 + 1 = 115$\n\nFinal Answer: **115**\n\n--- [Way 3 Raw Teacher CoT (298w)] ---\nOkay, let's see. The problem is about forming a 4-person on-call squad with at least 2 ML engineers from a group of 6 backend and 4 ML engineers. Hmm, so I need to calculate the number of possible combinations that satisfy this condition.\n\nFirst, I remember that when dealing with combinations and \"at least\" conditions, it's often helpful to break it down into cases. Since we need at least 2 ML engineers, the possible cases are having exactly 2 ML engineers and 2 backend engineers, or exactly 3 ML engineers and 1 backend engineer, or even exactly 4 ML engineers and 0 backend engineers. Wait, bu",
+          "teacher_winning_action": "We need to form a 4-person squad with **at least 2 ML engineers** from 6 backend and 4 ML engineers. We calculate valid combinations by considering cases:\n\n- **Case 1**: 2 ML, 2 backend:  \n  $\\binom{4}{2} \\cdot \\binom{6}{2} = 6 \\cdot 15 = 90$\n\n- **Case 2**: 3 ML, 1 backend:  \n  $\\binom{4}{3} \\cdot \\binom{6}{1} = 4 \\cdot 6 = 24$\n\n- **Case 3**: 4 ML, 0 backend:  \n  $\\binom{4}{4} \\cdot \\binom{6}{0} = 1 \\cdot 1 = 1$\n\n**Total**: $90 + 24 + 1 = 115$\n\nFinal Answer: 115"
         }
       ]
     },

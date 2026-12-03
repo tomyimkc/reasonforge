@@ -103,8 +103,8 @@ class OpenAICompatibleClient:
         for choice in choices:
             msg = choice.get("message", {})
             content = msg.get("content") or ""
-            # If an open-weight server exposes reasoning_content separately, preserve only if present
-            reasoning = msg.get("reasoning_content")
+            # Capture native streaming/non-streaming reasoning field across vLLM (`reasoning_content`) and Ollama (`reasoning`)
+            reasoning = msg.get("reasoning_content") or msg.get("reasoning")
             if reasoning and "<think>" not in content:
                 outputs.append(f"<think>\n{reasoning.strip()}\n</think>\n{content.strip()}")
             else:
@@ -345,13 +345,18 @@ class MLXModelBackend:
         if isinstance(raw_out, tuple):
             raw_out = raw_out[0]
         logits = raw_out[0]  # [seq_len, vocab]
-        log_probs = nn.log_softmax(logits, axis=-1)
-        mx.eval(log_probs)
 
         start = len(ctx_ids)
         target_positions = mx.arange(start - 1, len(full_ids) - 1, dtype=mx.int32)
         target_ids = mx.array(full_ids[start:], dtype=mx.int32)
-        gathered = log_probs[target_positions, target_ids]
+        # Slice to completion positions BEFORE log_softmax to avoid allocating [full_seq, 152K] buffers!
+        target_logits = logits[target_positions]
+        target_log_probs = nn.log_softmax(target_logits, axis=-1)
+        gathered = target_log_probs[mx.arange(len(full_ids) - start, dtype=mx.int32), target_ids]
         total_lp = float(mx.sum(gathered).item())
+        del tokens, raw_out, logits, target_logits, target_log_probs
+        clear_fn = getattr(mx, "clear_cache", None) or getattr(getattr(mx, "metal", None), "clear_cache", None)
+        if clear_fn:
+            clear_fn()
         return total_lp, len(full_ids) - start
 

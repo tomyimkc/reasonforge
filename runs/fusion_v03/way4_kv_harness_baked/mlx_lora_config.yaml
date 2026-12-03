@@ -1,0 +1,31 @@
+# ReasonForge 'LoRA Without Regret' Config — v0.3 6-Way Study: way4_kv_harness_baked
+# Controlled 6-Way Qwen3 study with ANSI-parsed best-val checkpointing.
+model: "mlx-community/Qwen3-1.7B-4bit"
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: "./runs/fusion_v03/way4_kv_harness_baked/mlx_data"
+adapter_path: "./runs/fusion_v03/way4_kv_harness_baked/adapters"
+num_layers: -1
+batch_size: 1
+iters: 45
+val_batches: -1
+learning_rate: 3e-05
+max_seq_length: 4096
+mask_prompt: true
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 15
+save_every: 15
+lora_parameters:
+  rank: 32
+  scale: 2.0
+  dropout: 0.0
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"

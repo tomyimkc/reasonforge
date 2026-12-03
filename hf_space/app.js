@@ -1,4 +1,4 @@
-/* Bilingual (English / 繁體中文) ICML-2026 Multi-Experiment & 4-Arm Ablation Viewer */
+/* Bilingual (English / 繁體中文) ICML-2026 Multi-Experiment, 4-Arm & 6-Way Fusion Viewer */
 
 let currentLang = "en";
 let activeTab = "results";
@@ -6,115 +6,125 @@ let activeTab = "results";
 const I18N = {
   en: {
     venueTag: "ICML-2026 Reproducibility Protocol · Open Lab Log",
-    mainTitle: "ReasonForge: Contrastive Behavioral Abduction",
+    mainTitle: "ReasonForge: Causal Reasoning Capture, KV-Harness Baking & Fusion",
     mainSubtitle:
-      "Capturing, 4-Gate neural-verifying, and distilling latent <think> chains from non-streaming 32.8B Teacher moves into compact Apple Silicon MLX Students.",
-    tabResults: "1. Ablation Leaderboard & 95% CIs",
-    tabTraces: "2. 4-Gate <think> Trace Inspector",
+      "Comparing Post-Hoc Abduction, Raw Teacher CoT, Left-to-Right KV-Cache Input/Output Harness Baking, and 4-Gate Neural Tournament Fusion into Apple Silicon MLX Students.",
+    tabResults: "1. Multi-Arm Leaderboard & 95% CIs",
+    tabTraces: "2. 4-Gate & KV-Harness Trace Inspector",
     tabMethod: "3. Method & Competitive Strategy",
     tabRepro: "4. ICML Reproducibility Manifest",
     kpiHeldout: "Unseen Held-Out Pass@1",
-    kpiLift: "Paired Lift vs. Action-Only / Base",
+    kpiLift: "Paired Lift vs. Base",
     kpiGates: "4-Gate Verified Traces",
     kpiModel: "Teacher -> Student Scale",
-    ablationTableTitle: "Controlled 4-Arm ICML Ablation Study (Identical LoRA Rank, LR & Best-Val Checkpointing)",
+    ablationTableTitle: "Controlled ICML Ablation Study (Identical LoRA Rank, LR & Best-Val Checkpointing)",
     ciChartTitle: "Greedy Pass@1 with Exact 95% Wilson Confidence Intervals",
     lossChartTitle: "Apple Silicon MLX All-Linear LoRA Loss Curve (rank=32, scale=2.0)",
     heldoutTableTitle: "Unseen Out-of-Sample Generalization Tasks (Zero Training Overlap)",
     indomainTableTitle: "Multi-Domain Apprenticeship Suite Breakdown",
     thTask: "Task ID",
     thDomain: "Domain",
-    thBase: "Arm 0: Base",
-    thActSft: "Arm 1: Action-Only SFT",
-    thNaiveCot: "Arm 2: Naive CoT",
-    thTuned: "Arm 3: ReasonForge (Ours)",
+    thBase: "Base",
+    thActSft: "Action-Only",
+    thNaiveCot: "Naive CoT",
+    thPostHoc: "Post-Hoc Abduct",
+    thRawCot: "Raw CoT",
+    thKvBaked: "KV-Baked",
+    thFusion: "All-In Fusion",
+    thTuned: "ReasonForge",
     thThink: "Emergent <think>",
-    traceSelectLabel: "Inspect Verified Abduction Trace:",
+    traceSelectLabel: "Inspect Verified Abduction & KV-Harness Trace:",
     lblPrompt: "Task State Prompt (s_t)",
-    lblStudentFail: "Student Failed Rollout (a_S — 0/2 Pass)",
-    lblReconstructedThink: "Reconstructed & 4-Gate Verified <think> Bridge (z*)",
-    lblTeacherWin: "32.8B Teacher Action (a_T — Zero Streaming CoT Exposed)",
+    lblStudentFail: "Student Base Attempt (a_S)",
+    lblReconstructedThink: "4-Gate Tournament Winner & Multi-Paradigm <think> Comparison (z*)",
+    lblTeacherWin: "32.8B Teacher Verified Action (a_T)",
     yamlTitle: "Exact MLX 'LoRA Without Regret' Configuration YAML",
     methodHtml: `
-      <h2>How Contrastive Behavioral Abduction Works</h2>
-      <p>Instead of jailbreaking encrypted API blocks or doing naive backward guessing (which causes <em>hindsight leakage</em>), ReasonForge treats observable actions as behavioral footprints:</p>
+      <h2>Three Complementary Reasoning Capture Paradigms + 4-Gate Fusion</h2>
+      <p>Without jailbreaking or decrypting hidden API blocks, ReasonForge unifies three principled ways to extract and align reasoning chains:</p>
       <ol>
-        <li><strong>On-Policy Triage:</strong> Student attempts <code>k</code> rollouts first. Mastered tasks (<code>k/k</code>) skip Teacher calls (+replay retention); boundary tasks (<code>1..k-1</code>) route to <strong>Self-GRPO</strong>.</li>
-        <li><strong>Contrastive Diffing (<code>0/k</code> Blind Spots):</strong> Queries the stronger Teacher at failure state <code>s_t</code>, masks unseen identifiers, and diffs <code>a_S</code> vs. <code>a_T</code> across Python ASTs, SQL clauses, MCP JSON schemas, and rubric criteria.</li>
-        <li><strong>4-Gate Neural Verification:</strong>
+        <li><strong>KV-Cache Input/Output Harness + Prompt Baking (Way 4):</strong> Because causal Transformer attention runs strictly left-to-right, wrapping any Teacher in a prefix-cacheable schema (<code>[MODE] &rarr; [INVARIANTS] &rarr; [TRACE_CALC] &rarr; [PITFALL_GUARD] &rarr; [ACTION]</code>) forces intermediate computation into the visible KV cache <em>before</em> action emission. During Student training, we strip the harness prompt (<em>Context Distillation / Prompt Baking</em>) so the Student internalizes native <code>&lt;think&gt;</code> chains with zero runtime prompt overhead.</li>
+        <li><strong>Contrastive Behavioral Abduction (Way 2):</strong> When only final Teacher actions <code>a_T</code> are logged offline, ReasonForge diffs <code>a_S</code> vs. <code>a_T</code> across Python ASTs, SQL clauses, and MCP schemas to reconstruct compact causal bridges.</li>
+        <li><strong>4-Gate Neural Tournament Fusion (Way 5):</strong> Evaluates candidates across <code>{Raw Teacher CoT, Post-Hoc Abduction, KV-Harness Readout, Capacity-Compressed Fusion}</code> directly on the Student's own weights:
           <ul>
-            <li><strong>Gate 1 (Provenance):</strong> Blocks meta-hindsight, code fences in <code>&lt;think&gt;</code>, &gt;28% 5-gram copy, and ungrounded symbols.</li>
-            <li><strong>Gate 2 (Student &Delta;log P &amp; Margin Lift):</strong> Verifies positive preference shift toward <code>a_T</code> over <code>a_S</code> directly on the Student's own weights.</li>
-            <li><strong>Gate 3 (Sandbox Replay):</strong> Subprocess <code>pytest</code>, in-memory SQLite, or JSON schema validation.</li>
+            <li><strong>Gate 1 (Provenance):</strong> Blocks meta-hindsight, code fences in <code>&lt;think&gt;</code>, &gt;28% 5-gram copy, and ungrounded identifiers.</li>
+            <li><strong>Gate 2 (Student &Delta;log P &amp; Margin Lift):</strong> Selects the reasoning chain maximizing conditional probability lift toward <code>a_T</code> over <code>a_S</code> per token budget.</li>
+            <li><strong>Gate 3 (Sandbox Replay):</strong> Subprocess Python tests, in-memory SQLite execution, MCP JSON schema, and exact math verification.</li>
             <li><strong>Gate 4 (Counterfactual Drop):</strong> Corrupts deduced invariants to verify causal faithfulness.</li>
           </ul>
         </li>
       </ol>`,
     roadmapHtml: `
-      <h2>Roadmap to Compete with 70B+ Models</h2>
+      <h2>Experimental Progression & Scaling Roadmap</h2>
       <table>
         <thead><tr><th>Stage</th><th>Target Scale</th><th>Key Deliverable</th><th>Status</th></tr></thead>
         <tbody>
           <tr><td><strong>Pilot v0.1</strong></td><td><code>1.5B</code> &larr; <code>32.8B</code></td><td>End-to-end 4-Gate + MLX LoRA validation (<code>25% &rarr; 75%</code> unseen, N=4)</td><td><span class="badge badge-pass">COMPLETED</span></td></tr>
-          <tr><td><strong>Ablation v0.2</strong></td><td><code>3.1B</code> &larr; <code>32.8B</code></td><td>4-arm controlled ablation across N=40 unseen Python, SQL, MCP, Math tasks</td><td><span class="badge badge-pass">COMPLETED</span></td></tr>
+          <tr><td><strong>Ablation v0.2</strong></td><td><code>3.1B</code> &larr; <code>32.8B</code></td><td>4-arm controlled ablation across N=40 unseen tasks (exposing 1-hop over-thinking tax vs. SQL lift)</td><td><span class="badge badge-pass">COMPLETED</span></td></tr>
+          <tr><td><strong>Fusion v0.3</strong></td><td><code>Qwen3-1.7B</code> &larr; <code>Qwen3-32B</code></td><td>6-Way modern Qwen3 study adding KV-Cache Harness Prompt-Baking &amp; All-In Tournament Fusion (N=32 multi-hop)</td><td><span class="badge badge-pass">COMPLETED</span></td></tr>
           <tr><td><strong>Flagship v1.0</strong></td><td><code>Qwen3-14B</code> &amp; <code>30B-A3B</code></td><td>1,000 verified traces (<em>LIMO/s1K</em> law) + RTX PRO 6000 GRPO + Best-of-4 Verifier on <code>LiveCodeBench</code>, <code>BFCL v4</code>, <code>MATH-500</code></td><td><span class="badge badge-warn">NEXT</span></td></tr>
         </tbody>
       </table>`
   },
   zh_tw: {
     venueTag: "ICML-2026 可重現性實驗規範 · 開放研究紀錄",
-    mainTitle: "ReasonForge：對比行為歸因與自主演進實驗室",
+    mainTitle: "ReasonForge：因果推理擷取、KV-Cache 提示烘烤與多路融合",
     mainSubtitle:
-      "不破解加密區塊，純粹由無串流思維鏈之 32.8B 教師模型行動軌跡逆向重構、四重神經網路因果驗證，並蒸餾至輕量 Apple Silicon MLX 學生模型。",
-    tabResults: "1. 四組控制消融排行榜與信賴區間",
-    tabTraces: "2. 四重驗證 <think> 軌跡檢視器",
+      "不破解加密區塊，系統化對照事後行為歸因、原生教師 CoT、由左至右 KV-Cache 輸入/輸出提示烘烤（Prompt Baking）與四重神經網路錦標賽融合。",
+    tabResults: "1. 多組控制排行榜與信賴區間",
+    tabTraces: "2. 四重驗證與 KV-Harness 軌跡檢視器",
     tabMethod: "3. 核心方法與公開榜單競爭策略",
     tabRepro: "4. ICML 2026 可重現性雜湊清單",
     kpiHeldout: "未見外部測試集 Pass@1",
     kpiLift: "成對提升幅度（對比基線）",
     kpiGates: "四重驗證收錄軌跡數",
     kpiModel: "教師 -> 學生模型規模",
-    ablationTableTitle: "ICML 四組嚴格控制消融實驗（相同題庫、LoRA 秩、學習率與最佳驗證損失選點）",
+    ablationTableTitle: "ICML 嚴格控制消融實驗（相同題庫、LoRA 秩、學習率與最佳驗證損失選點）",
     ciChartTitle: "Greedy Pass@1 與精確 95% Wilson 信賴區間",
     lossChartTitle: "Apple Silicon MLX 全線性層 LoRA 損失曲線 (rank=32, scale=2.0)",
     heldoutTableTitle: "完全未見之外部泛化測試集逐題對照（零訓練重疊）",
     indomainTableTitle: "多領域學徒訓練基準集逐題表現",
     thTask: "任務編號",
     thDomain: "領域",
-    thBase: "組別 0：原始模型",
-    thActSft: "組別 1：純行動 SFT",
-    thNaiveCot: "組別 2：未過濾 CoT",
-    thTuned: "組別 3：ReasonForge",
+    thBase: "原始模型",
+    thActSft: "純行動",
+    thNaiveCot: "未過濾 CoT",
+    thPostHoc: "事後歸因",
+    thRawCot: "原生 CoT",
+    thKvBaked: "KV 烘烤",
+    thFusion: "全融合",
+    thTuned: "ReasonForge",
     thThink: "自發 <think>",
-    traceSelectLabel: "選擇通過四重驗證之逆向推理軌跡：",
+    traceSelectLabel: "選擇通過四重驗證與 KV-Harness 對照之推理軌跡：",
     lblPrompt: "任務當下狀態提示詞 (s_t)",
-    lblStudentFail: "學生模型失敗嘗試 (a_S — 0/2 通過)",
-    lblReconstructedThink: "逆向重構且通過四重驗證之 <think> 橋接推理鏈 (z*)",
-    lblTeacherWin: "32.8B 教師模型正確行動 (a_T — 原生無串流 CoT)",
+    lblStudentFail: "學生模型基礎嘗試 (a_S)",
+    lblReconstructedThink: "四重驗證錦標賽勝出推理鏈與多範式對照 (z*)",
+    lblTeacherWin: "32.8B 教師模型已驗證正確行動 (a_T)",
     yamlTitle: "精確 MLX「無憾 LoRA (LoRA Without Regret)」設定檔",
     methodHtml: `
-      <h2>對比行為歸因（Contrastive Behavioral Abduction）運作機制</h2>
-      <p>傳統「看答案編理由」會產生嚴重的<em>事後諸葛洩漏（Hindsight Leakage）</em>。ReasonForge 將可觀測行動視為底層決策之結構足跡：</p>
+      <h2>三大推理鏈擷取範式與四重神經網路錦標賽融合</h2>
+      <p>在不破解封閉 API 加密區塊的前提下，ReasonForge 整合三種互補的因果推理擷取機制：</p>
       <ol>
-        <li><strong>在策分流（On-Policy Triage）：</strong> 由學生模型先行抽樣 <code>k</code> 次。已掌握任務（<code>k/k</code>）跳過教師呼叫並保留防遺忘樣本；邊界任務（<code>1..k-1</code>）送入 <strong>Self-GRPO</strong>。</li>
-        <li><strong>對比結構差分（<code>0/k</code> 盲點任務）：</strong> 僅在失敗狀態 <code>s_t</code> 查詢大型教師模型，自動遮蔽未見符號，並針對 Python AST、SQL 子句、MCP JSON Schema 計算 <code>a_S</code> 對比 <code>a_T</code> 之結構差異。</li>
-        <li><strong>四重神經網路驗證閘門：</strong>
+        <li><strong>KV-Cache 輸入/輸出提示支架與提示烘烤（Way 4）：</strong> 利用因果 Transformer 由左至右單向注意力特性，透過結構化輸入支架強制教師在輸出 <code>[ACTION]</code> 前先依序寫出 <code>[MODE] &rarr; [INVARIANTS] &rarr; [TRACE_CALC] &rarr; [PITFALL_GUARD]</code> 至可見 KV 快取；微調學生時則完全移除支架提示詞（<em>Prompt Baking / Context Distillation</em>），達成推論零額外 Token 負擔。</li>
+        <li><strong>對比行為歸因（Way 2）：</strong> 當僅有離線最終行動紀錄時，比對 <code>a_S</code> 與 <code>a_T</code> 之 Python AST、SQL 子句與 MCP Schema 差異以逆向重構橋接推理。</li>
+        <li><strong>四重神經網路錦標賽融合（Way 5）：</strong> 直接在學生模型自身權重上對 <code>{原生教師 CoT, 事後歸因, KV-Harness 輸出, 容量對齊壓縮融合}</code> 進行評選：
           <ul>
             <li><strong>閘門一（來源防洩漏）：</strong> 阻擋事後諸葛語句、程式碼混入 <code>&lt;think&gt;</code>、超過 28% 五連詞照抄與未見符號偷渡。</li>
-            <li><strong>閘門二（學生 &Delta;log P 與對比邊際提升）：</strong> 直接以學生模型自身權重計算對數機率，確認推理鏈真實拉升 <code>a_T</code> 相對於 <code>a_S</code> 之偏好。</li>
-            <li><strong>閘門三（沙盒盲測重播）：</strong> 隔離執行 <code>pytest</code>、記憶體內 SQLite 比對或 JSON Schema 驗證。</li>
-            <li><strong>閘門四（反事實擾動檢驗）：</strong> 以等長反事實結論替換推導步驟，驗證行動對數機率顯著下降。</li>
+            <li><strong>閘門二（學生 &Delta;log P 與對比邊際提升）：</strong> 選出單位 Token 最能拉升學生對正確行動 <code>a_T</code> 條件機率之推理鏈。</li>
+            <li><strong>閘門三（沙盒盲測重播）：</strong> 隔離執行 Python 測試、記憶體內 SQLite 比對與 MCP JSON Schema 驗證。</li>
+            <li><strong>閘門四（反事實擾動檢驗）：</strong> 以反事實結論替換推導步驟，驗證因果忠實度。</li>
           </ul>
         </li>
       </ol>`,
     roadmapHtml: `
-      <h2>挑戰 70B+ 大型模型之三階段競爭路線圖</h2>
+      <h2>實驗演進與挑戰 70B+ 模型路線圖</h2>
       <table>
         <thead><tr><th>階段</th><th>模型規模</th><th>核心驗證指標</th><th>狀態</th></tr></thead>
         <tbody>
-          <tr><td><strong>Pilot v0.1</strong></td><td><code>1.5B</code> &larr; <code>32.8B</code></td><td>跨設備端到端四重驗證 + MLX LoRA 機制實證（未見集 <code>25% &rarr; 75%</code>, N=4）</td><td><span class="badge badge-pass">已完成</span></td></tr>
-          <tr><td><strong>Ablation v0.2</strong></td><td><code>3.1B</code> &larr; <code>32.8B</code></td><td>四組嚴格控制消融實驗（N=40 未見 Python、SQL、MCP、數學題庫）</td><td><span class="badge badge-pass">已完成</span></td></tr>
-          <tr><td><strong>Flagship v1.0</strong></td><td><code>Qwen3-14B</code> &amp; <code>30B-A3B</code></td><td>1,000 筆嚴選軌跡（<em>LIMO/s1K</em> 定律）+ RTX PRO 6000 GRPO + Best-of-4 驗證器挑戰公開權威榜單</td><td><span class="badge badge-warn">下一階段</span></td></tr>
+          <tr><td><strong>Pilot v0.1</strong></td><td><code>1.5B</code> &larr; <code>32.8B</code></td><td>跨設備端到端四重驗證 + MLX LoRA 實證（未見集 <code>25% &rarr; 75%</code>, N=4）</td><td><span class="badge badge-pass">已完成</span></td></tr>
+          <tr><td><strong>Ablation v0.2</strong></td><td><code>3.1B</code> &larr; <code>32.8B</code></td><td>四組嚴格控制消融實驗（N=40 未見題庫，揭示單步任務過度思考稅與 SQL 提升）</td><td><span class="badge badge-pass">已完成</span></td></tr>
+          <tr><td><strong>Fusion v0.3</strong></td><td><code>Qwen3-1.7B</code> &larr; <code>Qwen3-32B</code></td><td>六路現代 Qwen3 對照：新增 KV-Cache 提示烘烤與全融合錦標賽（N=32 多步推理）</td><td><span class="badge badge-pass">已完成</span></td></tr>
+          <tr><td><strong>Flagship v1.0</strong></td><td><code>Qwen3-14B</code> &amp; <code>30B-A3B</code></td><td>1,000 筆嚴選軌跡（<em>LIMO/s1K</em> 定律）+ RTX PRO 6000 GRPO + Best-of-4 驗證器挑戰公開榜單</td><td><span class="badge badge-warn">下一階段</span></td></tr>
         </tbody>
       </table>`
   }
@@ -122,7 +132,6 @@ const I18N = {
 
 function getExperimentsList() {
   const payload = window.REASONFORGE_DATA || { experiments: [] };
-  // Put newest/highest-version experiments first
   return [...payload.experiments].reverse();
 }
 
@@ -167,7 +176,26 @@ function switchTab(tab) {
 function renderCiSvg(exp) {
   const t = I18N[currentLang];
   let rows = [];
-  if (exp.four_arm_ablation) {
+  if (exp.six_way_fusion) {
+    const w = exp.six_way_fusion.ways;
+    rows = [
+      { label: currentLang === "en" ? "Way 0: Base Qwen3-1.7B" : "路徑 0：原始 Qwen3-1.7B", rate: w.way0_base.pass_rate, ci: w.way0_base.wilson_95_ci, color: "#94a3b8" },
+      { label: currentLang === "en" ? "Way 1: Action-Only (/no_think)" : "路徑 1：純行動無思考", rate: w.way1_action_only.pass_rate, ci: w.way1_action_only.wilson_95_ci, color: "#64748b" },
+      { label: currentLang === "en" ? "Way 2: Post-Hoc Abduction" : "路徑 2：事後行為歸因", rate: w.way2_hidden_cot_abduction.pass_rate, ci: w.way2_hidden_cot_abduction.wilson_95_ci, color: "#2563eb" },
+      { label: currentLang === "en" ? "Way 3: Raw Teacher CoT" : "路徑 3：原生教師 CoT", rate: w.way3_raw_teacher_cot.pass_rate, ci: w.way3_raw_teacher_cot.wilson_95_ci, color: "#7c3aed" },
+      { label: currentLang === "en" ? "Way 4: KV-Harness Baked" : "路徑 4：KV-Harness 烘烤", rate: w.way4_kv_harness_baked.pass_rate, ci: w.way4_kv_harness_baked.wilson_95_ci, color: "#0d9488" },
+      { label: currentLang === "en" ? "Way 5: Combined All-In Fusion" : "路徑 5：全融合錦標賽", rate: w.way5_combined_all_fusion.pass_rate, ci: w.way5_combined_all_fusion.wilson_95_ci, color: "#15803d" }
+    ];
+  } else if (exp.five_way_fusion) {
+    const w = exp.five_way_fusion.ways;
+    rows = [
+      { label: currentLang === "en" ? "Way 0: Base Qwen3-1.7B" : "路徑 0：原始 Qwen3-1.7B", rate: w.way0_base.pass_rate, ci: w.way0_base.wilson_95_ci, color: "#94a3b8" },
+      { label: currentLang === "en" ? "Way 1: Action-Only (/no_think)" : "路徑 1：純行動無思考", rate: w.way1_action_only.pass_rate, ci: w.way1_action_only.wilson_95_ci, color: "#64748b" },
+      { label: currentLang === "en" ? "Way 2: Hidden-CoT Abduction" : "路徑 2：隱藏 CoT 逆向歸因", rate: w.way2_hidden_cot_abduction.pass_rate, ci: w.way2_hidden_cot_abduction.wilson_95_ci, color: "#2563eb" },
+      { label: currentLang === "en" ? "Way 3: Raw Teacher CoT" : "路徑 3：原生教師 CoT", rate: w.way3_raw_teacher_cot.pass_rate, ci: w.way3_raw_teacher_cot.wilson_95_ci, color: "#7c3aed" },
+      { label: currentLang === "en" ? "Way 4: Combined Fusion" : "路徑 4：混合錦標賽融合", rate: w.way4_combined_fusion.pass_rate, ci: w.way4_combined_fusion.wilson_95_ci, color: "#15803d" }
+    ];
+  } else if (exp.four_arm_ablation) {
     const a = exp.four_arm_ablation.arms;
     rows = [
       { label: currentLang === "en" ? "Arm 0: Base Student" : "組別 0：原始模型", rate: a.arm0_base.pass_rate, ci: a.arm0_base.wilson_95_ci, color: "#94a3b8" },
@@ -185,16 +213,16 @@ function renderCiSvg(exp) {
       { label: currentLang === "en" ? "8-Task Suite (Tuned)" : "多領域集 (微調後)", rate: inDom.tuned.pass_rate, ci: inDom.tuned.wilson_95_ci, color: "#1d4ed8" }
     ];
   }
-  const w = 480, h = 215, left = 175, right = 450;
+  const w = 500, h = 48 + rows.length * 38, left = 200, right = 470;
   const scaleX = (v) => left + v * (right - left);
-  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="215" role="img" aria-label="${t.ciChartTitle}">`;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${t.ciChartTitle}">`;
   [0, 0.25, 0.5, 0.75, 1.0].forEach((tick) => {
     const x = scaleX(tick);
-    svg += `<line x1="${x}" y1="18" x2="${x}" y2="182" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${x}" y="200" text-anchor="middle" font-size="11" fill="#64748b">${Math.round(tick * 100)}%</text>`;
+    svg += `<line x1="${x}" y1="18" x2="${x}" y2="${h - 28}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${x}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#64748b">${Math.round(tick * 100)}%</text>`;
   });
   rows.forEach((r, idx) => {
-    const y = 38 + idx * 38;
+    const y = 36 + idx * 38;
     const bx = scaleX(r.rate);
     const x1 = scaleX(r.ci[0]);
     const x2 = scaleX(r.ci[1]);
@@ -246,52 +274,129 @@ function renderLossSvg(curve) {
 
 function renderAblationTable(exp, t) {
   const abCard = document.getElementById("ablationCard");
-  if (!exp.four_arm_ablation) {
-    abCard.style.display = "none";
+  if (exp.six_way_fusion) {
+    abCard.style.display = "block";
+    document.getElementById("ablationTableTitle").textContent =
+      currentLang === "en"
+        ? "6-Way Unified Qwen3 Study: Abduction vs. Raw Teacher CoT vs. KV-Harness Baking vs. All-In Fusion (N=32 Multi-Hop)"
+        : "六路統一 Qwen3 對照實驗：事後歸因 vs. 原生教師 CoT vs. KV-Harness 提示烘烤 vs. 全融合錦標賽（N=32 多步推理）";
+    const w = exp.six_way_fusion.ways;
+    const maxRate = Math.max(
+      w.way0_base.pass_rate,
+      w.way1_action_only.pass_rate,
+      w.way2_hidden_cot_abduction.pass_rate,
+      w.way3_raw_teacher_cot.pass_rate,
+      w.way4_kv_harness_baked.pass_rate,
+      w.way5_combined_all_fusion.pass_rate
+    );
+    const rows = [
+      ["Way 0: Base Student (Qwen3-1.7B)", "路徑 0：原始學生模型 (Qwen3-1.7B)", w.way0_base],
+      ["Way 1: Action-Only (/no_think)", "路徑 1：純行動 SFT（無思考模式）", w.way1_action_only],
+      ["Way 2: Post-Hoc Behavioral Abduction (Hidden CoT)", "路徑 2：隱藏 CoT 事後對比行為歸因", w.way2_hidden_cot_abduction],
+      ["Way 3: Direct Raw Teacher CoT (Exposed <think>)", "路徑 3：直接蒸餾原生教師 CoT", w.way3_raw_teacher_cot],
+      ["Way 4: KV-Harness Prompt-Baked (Left-to-Right KV)", "路徑 4：KV-Harness 結構提示烘烤（新方法）", w.way4_kv_harness_baked],
+      ["Way 5: Combined All-In 4-Gate Fusion", "路徑 5：四重驗證全融合錦標賽", w.way5_combined_all_fusion]
+    ];
+    let html = `<thead><tr>
+      <th>${currentLang === "en" ? "Training Workflow" : "訓練工作流"}</th>
+      <th>Pass@1 (N=${w.way5_combined_all_fusion.total})</th>
+      <th>95% Wilson CI</th>
+      <th>Code</th><th>SQL</th><th>MCP</th><th>Math</th>
+      <th>Avg &lt;think&gt;</th>
+    </tr></thead><tbody>`;
+    rows.forEach(([enN, zhN, arm]) => {
+      const d = arm.domain_breakdown || {};
+      const hi = arm.pass_rate === maxRate;
+      const style = hi ? `style="background:#f0fdf4; font-weight:700;"` : "";
+      const pct = (arm.pass_rate * 100).toFixed(1) + "%";
+      const ci = `[${(arm.wilson_95_ci[0] * 100).toFixed(1)}%, ${(arm.wilson_95_ci[1] * 100).toFixed(1)}%]`;
+      const fmtDom = (k) => (d[k] ? `${d[k].passed}/${d[k].total}` : "-");
+      html += `<tr ${style}>
+        <td>${currentLang === "en" ? enN : zhN}</td>
+        <td>${arm.passed}/${arm.total} (<strong>${pct}</strong>)</td>
+        <td><code>${ci}</code></td>
+        <td>${fmtDom("code")}</td><td>${fmtDom("sql_data")}</td><td>${fmtDom("tool_mcp")}</td><td>${fmtDom("math_logic")}</td>
+        <td>${arm.avg_thought_words || 0}w (${arm.explicit_think_count}/${arm.total})</td>
+      </tr>`;
+    });
+    html += `</tbody>`;
+    document.getElementById("ablationTable").innerHTML = html;
     return;
   }
-  abCard.style.display = "block";
-  document.getElementById("ablationTableTitle").textContent = t.ablationTableTitle;
-  const arms = exp.four_arm_ablation.arms;
-  const sig = exp.four_arm_ablation.paired_significance_vs_reasonforge;
-  const rows = [
-    ["Arm 0: Base Student", "組別 0：原始學生模型", arms.arm0_base, null],
-    ["Arm 1: Action-Only SFT (No <think>)", "組別 1：純行動 SFT（無推理鏈）", arms.arm1_action_only_sft, sig.vs_action_only_sft],
-    ["Arm 2: Unfiltered Naive CoT", "組別 2：未過濾事後諸葛 CoT", arms.arm2_naive_unfiltered_cot, sig.vs_naive_unfiltered_cot],
-    ["Arm 3: ReasonForge 4-Gate (Ours)", "組別 3：ReasonForge 四重驗證（本方法）", arms.arm3_reasonforge_4gate, "OURS"]
-  ];
-
-  let html = `<thead><tr>
-    <th>${currentLang === "en" ? "Experimental Arm" : "控制實驗組別"}</th>
-    <th>Pass@1 (N=${arms.arm3_reasonforge_4gate.total})</th>
-    <th>95% Wilson CI</th>
-    <th>Code</th><th>SQL</th><th>MCP Tool</th><th>Math</th>
-    <th>&lt;think&gt; Rate</th>
-  </tr></thead><tbody>`;
-
-  rows.forEach(([enName, zhName, arm, sigInfo]) => {
-    const d = arm.domain_breakdown || {};
-    const isOurs = sigInfo === "OURS";
-    const style = isOurs ? `style="background:#f0fdf4; font-weight:700;"` : "";
-    const pct = (arm.pass_rate * 100).toFixed(1) + "%";
-    const ci = `[${(arm.wilson_95_ci[0] * 100).toFixed(1)}%, ${(arm.wilson_95_ci[1] * 100).toFixed(1)}%]`;
-    const fmtDom = (k) => d[k] ? `${d[k].passed}/${d[k].total}` : "-";
-    html += `<tr ${style}>
-      <td>${currentLang === "en" ? enName : zhName}</td>
-      <td>${arm.passed}/${arm.total} (<strong>${pct}</strong>)</td>
-      <td><code>${ci}</code></td>
-      <td>${fmtDom("code")}</td>
-      <td>${fmtDom("sql_data")}</td>
-      <td>${fmtDom("tool_mcp")}</td>
-      <td>${fmtDom("math_logic")}</td>
-      <td>${arm.explicit_think_count}/${arm.total}</td>
-    </tr>`;
-  });
-  html += `</tbody>`;
-  document.getElementById("ablationTable").innerHTML = html;
+  if (exp.four_arm_ablation) {
+    abCard.style.display = "block";
+    document.getElementById("ablationTableTitle").textContent = t.ablationTableTitle;
+    const arms = exp.four_arm_ablation.arms;
+    const rows = [
+      ["Arm 0: Base Student", "組別 0：原始學生模型", arms.arm0_base, false],
+      ["Arm 1: Action-Only SFT (No <think>)", "組別 1：純行動 SFT（無推理鏈）", arms.arm1_action_only_sft, false],
+      ["Arm 2: Unfiltered Naive CoT", "組別 2：未過濾事後諸葛 CoT", arms.arm2_naive_unfiltered_cot, false],
+      ["Arm 3: ReasonForge 4-Gate (Ours)", "組別 3：ReasonForge 四重驗證（本方法）", arms.arm3_reasonforge_4gate, true]
+    ];
+    let html = `<thead><tr>
+      <th>${currentLang === "en" ? "Experimental Arm" : "控制實驗組別"}</th>
+      <th>Pass@1 (N=${arms.arm3_reasonforge_4gate.total})</th>
+      <th>95% Wilson CI</th>
+      <th>Code</th><th>SQL</th><th>MCP Tool</th><th>Math</th>
+      <th>&lt;think&gt; Rate</th>
+    </tr></thead><tbody>`;
+    rows.forEach(([enName, zhName, arm, isOurs]) => {
+      const d = arm.domain_breakdown || {};
+      const style = isOurs ? `style="background:#f0fdf4; font-weight:700;"` : "";
+      const pct = (arm.pass_rate * 100).toFixed(1) + "%";
+      const ci = `[${(arm.wilson_95_ci[0] * 100).toFixed(1)}%, ${(arm.wilson_95_ci[1] * 100).toFixed(1)}%]`;
+      const fmtDom = (k) => (d[k] ? `${d[k].passed}/${d[k].total}` : "-");
+      html += `<tr ${style}>
+        <td>${currentLang === "en" ? enName : zhName}</td>
+        <td>${arm.passed}/${arm.total} (<strong>${pct}</strong>)</td>
+        <td><code>${ci}</code></td>
+        <td>${fmtDom("code")}</td><td>${fmtDom("sql_data")}</td><td>${fmtDom("tool_mcp")}</td><td>${fmtDom("math_logic")}</td>
+        <td>${arm.explicit_think_count}/${arm.total}</td>
+      </tr>`;
+    });
+    html += `</tbody>`;
+    document.getElementById("ablationTable").innerHTML = html;
+    return;
+  }
+  abCard.style.display = "none";
 }
 
-function renderTaskTable(tableEl, tasks, t, isFourArm) {
+function renderTaskTable(tableEl, tasks, t, mode) {
+  const badge = (ok) =>
+    ok ? `<span class="badge badge-pass">PASS</span>` : `<span class="badge badge-fail">FAIL</span>`;
+  if (mode === "six_way") {
+    let html = `<thead><tr>
+      <th>${t.thTask}</th>
+      <th>${t.thDomain}</th>
+      <th>${t.thBase}</th>
+      <th>${t.thActSft}</th>
+      <th>${t.thPostHoc}</th>
+      <th>${t.thRawCot}</th>
+      <th>${t.thKvBaked}</th>
+      <th>${t.thFusion}</th>
+      <th>${t.thThink}</th>
+    </tr></thead><tbody>`;
+    tasks.forEach((row) => {
+      const thinkInfo = row.tuned_think
+        ? `<span class="badge badge-pass">&lt;think&gt; ${row.tuned_thought_words}w</span>`
+        : `<span style="color:#94a3b8;">0w</span>`;
+      html += `<tr>
+        <td><code>${row.task_id}</code></td>
+        <td>${row.domain}</td>
+        <td>${badge(row.base_passed)}</td>
+        <td>${badge(row.action_sft_passed)}</td>
+        <td>${badge(row.hidden_abduct_passed)}</td>
+        <td>${badge(row.raw_teacher_passed)}</td>
+        <td>${badge(row.kv_harness_passed)}</td>
+        <td>${badge(row.fusion_passed)}</td>
+        <td>${thinkInfo}</td>
+      </tr>`;
+    });
+    html += `</tbody>`;
+    tableEl.innerHTML = html;
+    return;
+  }
+  const isFourArm = mode === "four_arm";
   let html = `<thead><tr>
     <th>${t.thTask}</th>
     <th>${t.thDomain}</th>
@@ -300,7 +405,6 @@ function renderTaskTable(tableEl, tasks, t, isFourArm) {
     <th>${t.thTuned}</th>
     <th>${t.thThink}</th>
   </tr></thead><tbody>`;
-  const badge = (ok) => ok ? `<span class="badge badge-pass">PASS</span>` : `<span class="badge badge-fail">FAIL</span>`;
   tasks.forEach((row) => {
     const thinkInfo = row.tuned_think
       ? `<span class="badge badge-pass">&lt;think&gt; ${row.tuned_thought_words}w</span>`
@@ -328,7 +432,7 @@ function renderSelectedTrace() {
   document.getElementById("traceThought").textContent = tr.reconstructed_thought;
   document.getElementById("traceTeacherWin").textContent = tr.teacher_winning_action;
   document.getElementById("traceGateBadges").innerHTML =
-    `<span class="badge badge-pass">4/4 GATES VERIFIED</span> ` +
+    `<span class="badge badge-pass">4/4 GATES VERIFIED (${tr.synthesis_mode || "verified"})</span> ` +
     `<span class="badge badge-pass">IG/Lift: +${tr.info_gain_bits_per_tok} bits/tok</span> ` +
     `<span class="badge badge-pass">Margin: ${tr.margin_gain_nats_per_tok >= 0 ? "+" : ""}${tr.margin_gain_nats_per_tok} nats/tok</span>`;
 }
@@ -359,13 +463,16 @@ function renderAll() {
   if (exp.four_arm_ablation) {
     const sftLift = (exp.four_arm_ablation.paired_significance_vs_reasonforge.vs_action_only_sft.mean_lift * 100).toFixed(1);
     secondSub = `vs Base (${sftLift >= 0 ? "+" : ""}${sftLift}% vs Action-Only SFT)`;
+  } else if (exp.six_way_fusion) {
+    const w = exp.six_way_fusion.ways;
+    secondSub = `KV-Baked: ${(w.way4_kv_harness_baked.pass_rate * 100).toFixed(1)}% · Fusion: ${(w.way5_combined_all_fusion.pass_rate * 100).toFixed(1)}%`;
   }
 
   document.getElementById("kpiGrid").innerHTML = `
     <div class="card">
       <div class="kpi-label">${t.kpiHeldout} (N=${held.total_tasks})</div>
       <div class="kpi-value">${basePct} &rarr; ${tunedPct}</div>
-      <div class="kpi-sub">95% Wilson CI: [${(held.tuned.wilson_95_ci[0]*100).toFixed(1)}%, ${(held.tuned.wilson_95_ci[1]*100).toFixed(1)}%]</div>
+      <div class="kpi-sub">95% Wilson CI: [${(held.tuned.wilson_95_ci[0] * 100).toFixed(1)}%, ${(held.tuned.wilson_95_ci[1] * 100).toFixed(1)}%]</div>
     </div>
     <div class="card">
       <div class="kpi-label">${t.kpiLift}</div>
@@ -392,18 +499,18 @@ function renderAll() {
   document.getElementById("lossSvgContainer").innerHTML = renderLossSvg(exp.training_curve);
 
   document.getElementById("heldoutTableTitle").textContent = `${t.heldoutTableTitle} (N=${held.total_tasks})`;
-  renderTaskTable(document.getElementById("heldoutTable"), held.tasks, t, Boolean(exp.four_arm_ablation));
+  const tableMode = exp.six_way_fusion ? "six_way" : exp.four_arm_ablation ? "four_arm" : "two_arm";
+  renderTaskTable(document.getElementById("heldoutTable"), held.tasks, t, tableMode);
 
   const indomCard = document.getElementById("indomainCard");
   if (exp.evaluations.in_domain_suite) {
     indomCard.style.display = "block";
     document.getElementById("indomainTableTitle").textContent = t.indomainTableTitle;
-    renderTaskTable(document.getElementById("indomainTable"), exp.evaluations.in_domain_suite.tasks, t, false);
+    renderTaskTable(document.getElementById("indomainTable"), exp.evaluations.in_domain_suite.tasks, t, "two_arm");
   } else {
     indomCard.style.display = "none";
   }
 
-  // Traces selector
   document.getElementById("traceSelectLabel").textContent = t.traceSelectLabel;
   document.getElementById("lblPrompt").textContent = t.lblPrompt;
   document.getElementById("lblStudentFail").textContent = t.lblStudentFail;
@@ -429,7 +536,7 @@ function renderAll() {
       <tbody>
         <tr><th>Experiment ID</th><td><code>${exp.experiment_id}</code> (${exp.stage_badge})</td></tr>
         <tr><th>Recorded UTC</th><td>${exp.recorded_utc}</td></tr>
-        <tr><th>Teacher Node</th><td>${exp.hardware_and_runtime.teacher_node}<br/><code>${exp.models.teacher_checkpoint}</code> (Streams CoT: <code>false</code>)</td></tr>
+        <tr><th>Teacher Node</th><td>${exp.hardware_and_runtime.teacher_node}<br/><code>${exp.models.teacher_checkpoint}</code> (Streams CoT: <code>${Boolean(exp.models.teacher_streams_cot)}</code>)</td></tr>
         <tr><th>Student Node</th><td>${exp.hardware_and_runtime.student_node}<br/><code>${exp.models.student_checkpoint}</code></td></tr>
         <tr><th>Runtime</th><td>${exp.hardware_and_runtime.host_os} · Python ${exp.hardware_and_runtime.python_version}</td></tr>
       </tbody>

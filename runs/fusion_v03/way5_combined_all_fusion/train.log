@@ -1,0 +1,31 @@
+Loading configuration file ./runs/fusion_v03/way5_combined_all_fusion/mlx_lora_config.yaml
+Loading pretrained model
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-1.7B-4bit[0m                                                                     [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · -1 layers · rank 32[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m./runs/fusion_v03/way5_combined_all_fusion/mlx_data[0m                                               [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madamw · lr 3.0e-05[0m                                                                                [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 45[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m4,096[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 2.026% (34.865M/1720.575M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.145[0m    [38;5;244m1.75s[0m
+  [38;5;244m  10[0m    [1;32m0.962 ▼[0m    [1m  231[0m    [38;5;244m  4.5k[0m
+  [38;5;244m  15[0m    [1;35mval[0m [1m0.551[0m    [38;5;244m1.61s[0m
+  [1;32msave[0m  [38;5;244m0000015_adapters.safetensors[0m
+  [38;5;244m  20[0m    [1;32m0.517 ▼[0m    [1m  314[0m    [38;5;244m  8.8k[0m
+  [38;5;244m  30[0m    [1;35mval[0m [1m0.464[0m    [38;5;244m1.12s[0m
+  [38;5;244m  30[0m    [1;32m0.266 ▼[0m    [1m  401[0m    [38;5;244m 12.7k[0m
+  [1;32msave[0m  [38;5;244m0000030_adapters.safetensors[0m
+  [38;5;244m  40[0m    [1;33m0.269 ▲[0m    [1m  429[0m    [38;5;244m 18.9k[0m
+  [38;5;244m  45[0m    [1;35mval[0m [1m0.561[0m    [38;5;244m1.01s[0m
+  [38;5;244m  45[0m    [1;32m0.068 ▼[0m    [1m  374[0m    [38;5;244m 20.6k[0m
+  [1;32msave[0m  [38;5;244m0000045_adapters.safetensors[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m   45[0m[38;5;244m/45[0m
+
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1524.09it/s]

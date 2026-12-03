@@ -7,6 +7,7 @@ import os
 import tempfile
 import unittest
 
+from reasonforge.abduction.kv_harness import parse_kv_harness_output
 from reasonforge.abduction.synthesizer import CandidateThought, ContrastiveReasoningSynthesizer
 from reasonforge.cli import build_demo_tasks, main as cli_main
 from reasonforge.core.llm_client import LexicalBridgeLogProbScorer
@@ -176,6 +177,23 @@ class ReasonForgeEndToEndTests(unittest.TestCase):
         self.assertAlmostEqual(mean_diff, 0.50, places=2)
         self.assertGreaterEqual(d_lo, 0.0)
         self.assertLessEqual(d_hi, 1.0)
+
+    def test_kv_harness_parser_and_prompt_baking(self) -> None:
+        raw = (
+            "[MODE]: deliberate\n"
+            "[INVARIANTS]: Left join preserves zero-order customers; wrap SUM in COALESCE.\n"
+            "[TRACE_CALC]: Group by customer_id and order ascending.\n"
+            "[PITFALL_GUARD]: Avoid WHERE on right table which converts LEFT JOIN to INNER JOIN.\n"
+            "[ACTION]:\n```sql\nSELECT c.id, COALESCE(SUM(o.amt), 0) FROM c LEFT JOIN o ON c.id=o.cid GROUP BY 1;\n```"
+        )
+        cap = parse_kv_harness_output(raw)
+        self.assertEqual(cap.mode, "deliberate")
+        self.assertIn("COALESCE", cap.clean_action)
+        self.assertIn("Invariants & Constraints:", cap.compiled_thought)
+        baked = cap.to_prompt_baked_student_messages("Write query.", "System prompt")
+        self.assertEqual(len(baked), 3)
+        self.assertIn("<think>", baked[2]["content"])
+        self.assertNotIn("[INVARIANTS]", baked[2]["content"])
 
 
 if __name__ == "__main__":
