@@ -1,0 +1,31 @@
+# ReasonForge 'LoRA Without Regret' Config — v1.0 Pre-Registered: armD_hybrid_4gate_fusion
+# Pre-registered v1.0 scale-up.
+model: "mlx-community/Qwen3-1.7B-4bit"
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: "./runs/flagship_v10/armD_hybrid_4gate_fusion/mlx_data"
+adapter_path: "./runs/flagship_v10/armD_hybrid_4gate_fusion/adapters"
+num_layers: -1
+batch_size: 1
+iters: 75
+val_batches: -1
+learning_rate: 3e-05
+max_seq_length: 4096
+mask_prompt: true
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 25
+save_every: 25
+lora_parameters:
+  rank: 32
+  scale: 2.0
+  dropout: 0.0
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"

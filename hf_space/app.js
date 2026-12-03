@@ -176,7 +176,17 @@ function switchTab(tab) {
 function renderCiSvg(exp) {
   const t = I18N[currentLang];
   let rows = [];
-  if (exp.six_way_fusion) {
+  if (exp.flagship_v10) {
+    const a = exp.flagship_v10.external_200_arms;
+    rows = [
+      { label: currentLang === "en" ? "Arm 0: Base Qwen3-1.7B" : "組別 0：原始 Qwen3-1.7B", rate: a.arm0_base.pass_rate, ci: a.arm0_base.wilson_95_ci, color: "#94a3b8" },
+      { label: currentLang === "en" ? "Arm 1: Action-Only (/no_think)" : "組別 1：純行動無思考", rate: a.arm1_action_only.pass_rate, ci: a.arm1_action_only.wilson_95_ci, color: "#64748b" },
+      { label: currentLang === "en" ? "Arm A: Orca-2 Generic" : "組別 A：通用 Orca-2 抹除", rate: a.armA_orca2_generic.pass_rate, ci: a.armA_orca2_generic.wilson_95_ci, color: "#2563eb" },
+      { label: currentLang === "en" ? "Arm B: Backward Trace Inv" : "組別 B：逆向軌跡反演", rate: a.armB_backward_trace_inv.pass_rate, ci: a.armB_backward_trace_inv.wilson_95_ci, color: "#d97706" },
+      { label: currentLang === "en" ? "Arm C: KV-Inoculated (Ours)" : "組別 C：失敗免疫 KV 烘烤", rate: a.armC_kv_inoculated.pass_rate, ci: a.armC_kv_inoculated.wilson_95_ci, color: "#0d9488" },
+      { label: currentLang === "en" ? "Arm D: Hybrid 4-Gate Fusion" : "組別 D：混合四重驗證融合", rate: a.armD_hybrid_4gate_fusion.pass_rate, ci: a.armD_hybrid_4gate_fusion.wilson_95_ci, color: "#15803d" }
+    ];
+  } else if (exp.six_way_fusion) {
     const w = exp.six_way_fusion.ways;
     rows = [
       { label: currentLang === "en" ? "Way 0: Base Qwen3-1.7B" : "路徑 0：原始 Qwen3-1.7B", rate: w.way0_base.pass_rate, ci: w.way0_base.wilson_95_ci, color: "#94a3b8" },
@@ -274,6 +284,65 @@ function renderLossSvg(curve) {
 
 function renderAblationTable(exp, t) {
   const abCard = document.getElementById("ablationCard");
+  if (exp.flagship_v10) {
+    abCard.style.display = "block";
+    document.getElementById("ablationTableTitle").textContent =
+      currentLang === "en"
+        ? "Flagship v1.0 (Pre-Registered): External Benchmark Suite (N=200: 100 MATH-500, 50 MBPP, 50 SQL) & P1-P4 Ledger"
+        : "旗艦預註冊實驗 v1.0：外部權威基準集（N=200：100 MATH-500、50 MBPP、50 SQL）與 P1-P4 檢驗帳本";
+    const a = exp.flagship_v10.external_200_arms;
+    const led = exp.flagship_v10.preregistration_ledger;
+    const maxR = Math.max(
+      a.arm0_base.pass_rate,
+      a.arm1_action_only.pass_rate,
+      a.armA_orca2_generic.pass_rate,
+      a.armB_backward_trace_inv.pass_rate,
+      a.armC_kv_inoculated.pass_rate,
+      a.armD_hybrid_4gate_fusion.pass_rate
+    );
+    const rows = [
+      ["Arm 0: Base Qwen3-1.7B", "組別 0：原始 Qwen3-1.7B", a.arm0_base],
+      ["Arm 1: Action-Only (/no_think)", "組別 1：純行動 SFT（無思考）", a.arm1_action_only],
+      ["Arm A: Generic Orca-2 Prompt Erasure (P1 Baseline)", "組別 A：通用 Orca-2 提示抹除（P1 基線）", a.armA_orca2_generic],
+      ["Arm B: Backward Answer-Leaked Trace Inversion (P2 Baseline)", "組別 B：逆向看答案軌跡反演（P2 基線）", a.armB_backward_trace_inv],
+      ["Arm C: Failure-Inoculated Forward KV-Harness (Ours)", "組別 C：失敗免疫前向 KV-Harness（本方法）", a.armC_kv_inoculated],
+      ["Arm D: Hybrid 4-Gate Tournament + Mode Routing (Ours Full)", "組別 D：四重驗證錦標賽與自動模式路由（完整方法）", a.armD_hybrid_4gate_fusion]
+    ];
+    let html = `<thead><tr>
+      <th>${currentLang === "en" ? "Controlled Arm" : "控制實驗組別"}</th>
+      <th>Pass@1 (N=200)</th>
+      <th>95% Wilson CI</th>
+      <th>MATH-500 (100)</th><th>MBPP (50)</th><th>SQL (50)</th>
+      <th>Unclosed &lt;think&gt;</th>
+    </tr></thead><tbody>`;
+    rows.forEach(([enN, zhN, arm]) => {
+      const d = arm.domain_breakdown || {};
+      const hi = arm.pass_rate === maxR;
+      const style = hi ? `style="background:#f0fdf4; font-weight:700;"` : "";
+      const pct = (arm.pass_rate * 100).toFixed(1) + "%";
+      const ci = `[${(arm.wilson_95_ci[0] * 100).toFixed(1)}%, ${(arm.wilson_95_ci[1] * 100).toFixed(1)}%]`;
+      const fmtDom = (k) => (d[k] ? `${d[k].passed}/${d[k].total}` : "-");
+      html += `<tr ${style}>
+        <td>${currentLang === "en" ? enN : zhN}</td>
+        <td>${arm.passed}/${arm.total} (<strong>${pct}</strong>)</td>
+        <td><code>${ci}</code></td>
+        <td>${fmtDom("math_logic")}</td><td>${fmtDom("code")}</td><td>${fmtDom("sql_data")}</td>
+        <td>${arm.unclosed_think_count || 0}/${arm.total}</td>
+      </tr>`;
+    });
+    const sc = led.P4_capacity_scaling_law.raw_cot_shares;
+    html += `</tbody>`;
+    document.getElementById("ablationTable").innerHTML =
+      html +
+      `<caption style="caption-side:bottom; text-align:left; padding-top:10px; font-size:12.5px; color:#334155;">
+        <strong>Pre-Registered Ledger (commit 59f79ce):</strong>
+        P1=${led.P1_inoculation_vs_orca2.verdict} ·
+        P2=${led.P2_forward_kv_vs_backward_inv.verdict} (AFR: Inv=${(led.P2_forward_kv_vs_backward_inv.afr_rates.backward_trace_inversion*100).toFixed(1)}% vs KV=${(led.P2_forward_kv_vs_backward_inv.afr_rates.kv_inoculated_forward*100).toFixed(1)}%) ·
+        P3=${led.P3_hybrid_mode_routing.verdict} ·
+        P4=${led.P4_capacity_scaling_law.verdict} (Raw Teacher CoT share across scales: 1.7B=${(sc["1.7B"]*100).toFixed(1)}%, 4B=${(sc["4B"]*100).toFixed(1)}%, 8B=${(sc["8B"]*100).toFixed(1)}%, 14B=${(sc["14B"]*100).toFixed(1)}%)
+      </caption>`;
+    return;
+  }
   if (exp.six_way_fusion) {
     abCard.style.display = "block";
     document.getElementById("ablationTableTitle").textContent =

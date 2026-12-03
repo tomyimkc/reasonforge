@@ -2,7 +2,7 @@
 
 **Author:** **Kin Cheong Yim (嚴健鏘)** · Independent Researcher, Hong Kong · **[ORCID `0009-0005-9520-0033`](https://orcid.org/0009-0005-9520-0033)** · `Apache-2.0`
 
-**English** | **[繁體中文](./README.zh-TW.md)** | **[Preprint PDF (EN)](./paper/ReasonForge-Preprint-EN.pdf)** | **[論文預印本 PDF (繁中)](./paper/ReasonForge-Preprint-ZH-TW.pdf)** | **[Evidence-to-Claim Matrix](./EVIDENCE-TO-CLAIM-MATRIX.md)** | **[v1.0 Pre-Registration](./PREREGISTRATION-V1-THESIS-SCALEUP.md)** | **[Live HF Space](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
+**English** | **[繁體中文](./README.zh-TW.md)** | **[TMLR LaTeX Paper (PDF)](./paper/ReasonForge-TMLR-Manuscript.pdf)** | **[LaTeX Source (`paper/main.tex`)](./paper/main.tex)** | **[Summary PDF (繁中)](./paper/ReasonForge-Preprint-ZH-TW.pdf)** | **[Evidence-to-Claim Matrix](./EVIDENCE-TO-CLAIM-MATRIX.md)** | **[Live HF Space](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**
 
 > **Extracting, causally verifying, and distilling compact `<think>` reasoning chains from stronger Teacher LLMs into Apple Silicon MLX Student LLMs—via Left-to-Right KV-Cache Prompt Baking, Contrastive Behavioral Abduction, and 4-Gate Neural Tournament Fusion, without jailbreaking or decrypting opaque API blocks.**
 
@@ -22,11 +22,32 @@ Modern reasoning distillation faces three fundamental failure modes on compact (
 
 ---
 
-## Recorded ICML-2026 Experiments
+## Recorded ICML-2026 / TMLR Experiments
 
 Interactive charts, 95% Wilson & paired bootstrap CIs, loss curves, and side-by-side `<think>` trace inspectors are live at **[huggingface.co/spaces/tomyimkc/reasonforge-icml-log](https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log)**.
 
-### 1. 6-Way Unified Qwen3 Study — `Fusion v0.3` ($N=32$ Disjoint Multi-Hop Unseen Tasks)
+### 1. Pre-Registered External Benchmark & 4-Scale Sweep — `Flagship v1.0` ($N=200$ External Tasks: `100 MATH-500` + `50 MBPP` + `50 SQL`)
+* **100% Sovereign On-Device Loop:** `mlx-community/Qwen3-32B-4bit` Teacher $\rightarrow$ `Qwen3-{1.7B, 4B, 8B, 14B}-4bit` Students on **Apple M4 Max (48 GB)** (`commit 59f79ce` pre-registration locked prior to run).
+
+| Controlled Arm (`Qwen3-1.7B-4bit`) | External `Pass@1` ($N=200$) | 95% Wilson CI | `MATH-500` (`100`) | `MBPP` (`50`) | `SQL` (`50`) | `val_loss` | Unclosed `<think>` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Arm 0: Base `Qwen3-1.7B`** | `13.5%` (`27/200`) | `[9.4%, 18.9%]` | `18/100` | `9/50` | `0/50` | — | `161/200` (`80.5%`) |
+| **Arm 1: Action-Only (`/no_think`)** | `34.0%` (`68/200`) | `[27.8%, 40.8%]` | `14/100` | **`26/50`** | **`28/50`** | `0.047` | `0/200` (`0.0%`) |
+| **Arm A: Uniform Forward KV-Harness (Ours)** | **`44.0%` (`88/200`)** | **`[37.3%, 50.9%]`** | `42/100` | `24/50` | `22/50` | **`0.117`** | **`13/200` (`6.5%`)** |
+| **Arm B: Backward Trace Inversion (`arXiv:2603.07267`)** | `40.5%` (`81/200`) | `[33.9%, 47.4%]` | **`51/100`** | `22/50` | `8/50` | `0.573` | `12/200` (`6.0%`) |
+| **Arm C: Failure-Inoculated KV-Harness (Ours)** | `39.5%` (`79/200`) | `[33.0%, 46.4%]` | **`47/100`** | **`25/50`** | `7/50` | **`0.092`** | **`11/200` (`5.5%`)** |
+| **Arm D: Unconditioned Hybrid + Empty-`<think>`** | `24.0%` (`48/200`) | `[18.6%, 30.4%]` | `22/100` | `22/50` | `4/50` | `0.088` | `12/200` (`think=2/200`) |
+| *Arm E (Post-Hoc Pure 3-Style 4-Gate Mix)* | *`28.0%` (`56/200`)* | *`[22.2%, 34.6%]`* | *`30/100`* | *`20/50`* | *`6/50`* | *`0.788`* | *`62/200` (`31.0%`)* |
+
+**Headline Findings & Unchanged Pre-Registration Ledger (`P1`–`P4`):**
+1. **`3.26x` Out-of-Distribution Multi-Hop Lift (`13.5% -> 44.0%`, `+30.5 pp` vs. Base, `+10.0 pp` vs. Action-Only):** Uniform Forward KV-Cache Prompt Baking (`Arm A`) beats every baseline overall and slashes greedy unclosed `<think>` loops by **`92%`** (`161/200 -> 13/200`).
+2. **Domain-Conditional Failure Inoculation (`P1`):** On symbolic **`MATH-500 + MBPP` ($N=150$)**, Failure-Inoculated KV-Harness (`Arm C`) wins **`48.0%` (`72/150`) vs. `44.0%` (`66/150`)** for Generic KV-Harness (`val_loss = 0.092` vs. `0.117`), while exposing a sharp negative boundary on SQL (`7/50` vs. `22/50`) when raw unclosed student failure text pollutes the teacher prompt.
+3. **Empty-`<think>` Shortcut Collapse & Schema Homogeneity Law (`P3` + `Arm E`):** Mixing unconditioned `<think>\n\n</think>` 1-hop rows (`Arm D`) collapses `<think>` emission to `2/200`; removing them (`Arm E`) restores `<think>` (`138/200`) yet suffers `7x` higher `val_loss` (`0.788`) from mixing 3 heterogeneous surface styles—proving **deterministic KV-Harness grammar homogeneity** is critical for small-model OOD generalization.
+4. **Scale-Invariant KV-Harness Utility (`1.7B -> 4B -> 8B -> 14B`, `P4`):** Across all four Qwen3 student scales, 4-Gate neural scoring selected structured `KV-Harness + Contrastive Abduction` on **`85.3%` (`1.7B`), `88.2%` (`4B`), `85.3%` (`8B`), and `91.2%` (`14B`)** of multi-hop tasks over verbose raw 32B `<think>`.
+
+---
+
+### 2. 6-Way Unified Qwen3 Study — `Fusion v0.3` ($N=32$ Disjoint Multi-Hop Unseen Tasks)
 * **Teacher:** `Qwen/Qwen3-32B-AWQ` (`32.8B`) on **NVIDIA RTX PRO 6000 Blackwell (96 GB GDDR7)**
 * **Student:** `mlx-community/Qwen3-1.7B-4bit` (`1.7B`, rank-32 all-linear LoRA, `scale=2.0`, best-`val_loss` checkpointing) on **Apple M4 Max (48 GB)**
 

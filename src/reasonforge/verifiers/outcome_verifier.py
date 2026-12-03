@@ -33,14 +33,32 @@ def _extract_fenced_content(text: str) -> str:
     return match.group(1).strip() if match else body.strip()
 
 
+def _extract_balanced_boxed(body: str) -> str | None:
+    idx = body.rfind(r"\boxed{")
+    if idx == -1:
+        return None
+    start = idx + len(r"\boxed{")
+    depth = 1
+    pos = start
+    while pos < len(body) and depth > 0:
+        if body[pos] == "{":
+            depth += 1
+        elif body[pos] == "}":
+            depth -= 1
+        pos += 1
+    return body[start : pos - 1].strip() if depth == 0 else None
+
+
 def _extract_final_boxed_or_answer(text: str) -> str:
     _, body = strip_think_blocks(text)
-    boxed = re.findall(r"\\boxed\{([^{}]+)\}", body)
-    if boxed:
-        return boxed[-1].strip()
+    boxed_val = _extract_balanced_boxed(body)
+    if boxed_val is not None:
+        return boxed_val
     ans_match = re.search(r"(?:final answer|answer)\s*[:=]\s*([^\n]+)", body, flags=re.IGNORECASE)
     if ans_match:
-        return ans_match.group(1).strip().rstrip(".")
+        cand = ans_match.group(1).strip().rstrip(".")
+        inner_b = _extract_balanced_boxed(cand)
+        return inner_b if inner_b is not None else cand
     lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
     return lines[-1] if lines else ""
 
@@ -221,17 +239,31 @@ class DualModeOutcomeVerifier:
         )
 
     def _verify_math_answer(self, expected: str, candidate: str) -> OutcomeVerificationResult:
+        from fractions import Fraction
+
         extracted = _extract_final_boxed_or_answer(candidate)
 
-        def _norm(val: str) -> str:
-            return re.sub(r"[\s,$%]", "", val.strip().lower())
+        def _norm_latex(val: str) -> str:
+            s = val.strip()
+            s = re.sub(r"^\$+|\$+$", "", s).strip()
+            s = s.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac")
+            s = s.replace(r"\left", "").replace(r"\right", "").replace(r"\,", "").replace(" ", "")
+            # Convert simple \frac{a}{b} -> a/b
+            s = re.sub(r"\\frac\{([+-]?\d+)\}\{([+-]?\d+)\}", r"\1/\2", s)
+            s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
+            return re.sub(r"[\s,$%]", "", s.lower()).rstrip(".")
 
-        passed = _norm(extracted) == _norm(expected)
+        ne = _norm_latex(extracted)
+        nx = _norm_latex(expected)
+        passed = ne == nx
         if not passed:
             try:
-                passed = abs(float(_norm(extracted)) - float(_norm(expected))) <= 1e-6
-            except ValueError:
-                passed = False
+                passed = Fraction(ne) == Fraction(nx)
+            except (ValueError, ZeroDivisionError):
+                try:
+                    passed = abs(float(ne) - float(nx)) <= 1e-5
+                except ValueError:
+                    passed = False
         return OutcomeVerificationResult(
             passed=passed,
             score=1.0 if passed else 0.0,

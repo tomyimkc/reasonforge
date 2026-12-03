@@ -1,0 +1,1834 @@
+{
+  "arm": "ext200_armA_orca2_generic",
+  "passed": 88,
+  "total": 200,
+  "pass_rate": 0.44,
+  "wilson_95_ci": [
+    0.373,
+    0.5093
+  ],
+  "explicit_think_count": 187,
+  "unclosed_think_count": 13,
+  "avg_thought_words": 96.6,
+  "domain_breakdown": {
+    "code": {
+      "passed": 24,
+      "total": 50,
+      "pass_rate": 0.48
+    },
+    "math_logic": {
+      "passed": 42,
+      "total": 100,
+      "pass_rate": 0.42
+    },
+    "sql_data": {
+      "passed": 22,
+      "total": 50,
+      "pass_rate": 0.44
+    }
+  },
+  "passed_flags": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+  ],
+  "tasks": [
+    {
+      "task_id": "v10ev_math500_001_st_algebra_1842_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 106
+    },
+    {
+      "task_id": "v10ev_math500_002_st_geometry_178_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 120
+    },
+    {
+      "task_id": "v10ev_math500_003_precalculus_927_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_004_prealgebra_1787_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 37
+    },
+    {
+      "task_id": "v10ev_math500_005_est_algebra_246_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 233
+    },
+    {
+      "task_id": "v10ev_math500_006_mber_theory_149_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 99
+    },
+    {
+      "task_id": "v10ev_math500_007_precalculus_989_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 53
+    },
+    {
+      "task_id": "v10ev_math500_008_est_algebra_518_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 69
+    },
+    {
+      "task_id": "v10ev_math500_009_st_algebra_1214_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 74
+    },
+    {
+      "task_id": "v10ev_math500_010_ate_algebra_121_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_011_mber_theory_691_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 77
+    },
+    {
+      "task_id": "v10ev_math500_012_mber_theory_911_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 237
+    },
+    {
+      "task_id": "v10ev_math500_013_precalculus_452_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 98
+    },
+    {
+      "task_id": "v10ev_math500_014_te_algebra_1566_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 268
+    },
+    {
+      "task_id": "v10ev_math500_015_mber_theory_516_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 164
+    },
+    {
+      "task_id": "v10ev_math500_016_st_algebra_2159_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 86
+    },
+    {
+      "task_id": "v10ev_math500_017_iate_algebra_90_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 49
+    },
+    {
+      "task_id": "v10ev_math500_018_est_algebra_972_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_math500_019_st_algebra_2551_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 147
+    },
+    {
+      "task_id": "v10ev_math500_020_st_geometry_967_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 129
+    },
+    {
+      "task_id": "v10ev_math500_021_prealgebra_1730_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_math500_022_ate_algebra_446_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 262
+    },
+    {
+      "task_id": "v10ev_math500_023_ate_algebra_207_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 216
+    },
+    {
+      "task_id": "v10ev_math500_024_probability_199_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 117
+    },
+    {
+      "task_id": "v10ev_math500_025_prealgebra_2086_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 78
+    },
+    {
+      "task_id": "v10ev_math500_026_est_algebra_791_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_027_ber_theory_1172_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_028_prealgebra_1113_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 38
+    },
+    {
+      "task_id": "v10ev_math500_029_st_geometry_434_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 123
+    },
+    {
+      "task_id": "v10ev_math500_030_mber_theory_183_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 149
+    },
+    {
+      "task_id": "v10ev_math500_031_ate_algebra_623_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 146
+    },
+    {
+      "task_id": "v10ev_math500_032_st_geometry_221_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 62
+    },
+    {
+      "task_id": "v10ev_math500_033__prealgebra_465_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 107
+    },
+    {
+      "task_id": "v10ev_math500_034_st_algebra_1960_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 66
+    },
+    {
+      "task_id": "v10ev_math500_035_mber_theory_357_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 44
+    },
+    {
+      "task_id": "v10ev_math500_036_probability_508_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 160
+    },
+    {
+      "task_id": "v10ev_math500_037_ate_algebra_515_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 86
+    },
+    {
+      "task_id": "v10ev_math500_038_precalculus_285_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 176
+    },
+    {
+      "task_id": "v10ev_math500_039_prealgebra_2019_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 45
+    },
+    {
+      "task_id": "v10ev_math500_040_st_algebra_1035_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 200
+    },
+    {
+      "task_id": "v10ev_math500_041_te_algebra_1014_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 177
+    },
+    {
+      "task_id": "v10ev_math500_042_prealgebra_2057_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 81
+    },
+    {
+      "task_id": "v10ev_math500_043_mber_theory_521_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 139
+    },
+    {
+      "task_id": "v10ev_math500_044_te_algebra_1151_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 51
+    },
+    {
+      "task_id": "v10ev_math500_045_umber_theory_72_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 102
+    },
+    {
+      "task_id": "v10ev_math500_046_st_algebra_2592_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 98
+    },
+    {
+      "task_id": "v10ev_math500_047_st_algebra_1937_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 60
+    },
+    {
+      "task_id": "v10ev_math500_048_precalculus_826_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 49
+    },
+    {
+      "task_id": "v10ev_math500_049_st_algebra_2476_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_math500_050__precalculus_96_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 93
+    },
+    {
+      "task_id": "v10ev_math500_051_prealgebra_1686_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 111
+    },
+    {
+      "task_id": "v10ev_math500_052_te_algebra_1168_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 73
+    },
+    {
+      "task_id": "v10ev_math500_053_est_algebra_988_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 57
+    },
+    {
+      "task_id": "v10ev_math500_054_st_algebra_1184_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_055_est_algebra_114_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 110
+    },
+    {
+      "task_id": "v10ev_math500_056_est_algebra_722_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 48
+    },
+    {
+      "task_id": "v10ev_math500_057_te_algebra_1992_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 234
+    },
+    {
+      "task_id": "v10ev_math500_058__prealgebra_996_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 121
+    },
+    {
+      "task_id": "v10ev_math500_059_st_geometry_547_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_060_ber_theory_1032_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 109
+    },
+    {
+      "task_id": "v10ev_math500_061_te_algebra_1405_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 225
+    },
+    {
+      "task_id": "v10ev_math500_062_st_algebra_1547_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 82
+    },
+    {
+      "task_id": "v10ev_math500_063_st_geometry_226_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 143
+    },
+    {
+      "task_id": "v10ev_math500_064__probability_14_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 115
+    },
+    {
+      "task_id": "v10ev_math500_065_te_algebra_1300_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 86
+    },
+    {
+      "task_id": "v10ev_math500_066_est_geometry_73_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 91
+    },
+    {
+      "task_id": "v10ev_math500_067_te_algebra_1411_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_068_st_algebra_2570_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 136
+    },
+    {
+      "task_id": "v10ev_math500_069__prealgebra_153_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 73
+    },
+    {
+      "task_id": "v10ev_math500_070_prealgebra_1973_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 120
+    },
+    {
+      "task_id": "v10ev_math500_071_te_algebra_2046_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 125
+    },
+    {
+      "task_id": "v10ev_math500_072_est_algebra_170_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 66
+    },
+    {
+      "task_id": "v10ev_math500_073_st_geometry_456_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 99
+    },
+    {
+      "task_id": "v10ev_math500_074_ber_theory_1257_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 158
+    },
+    {
+      "task_id": "v10ev_math500_075_st_algebra_2680_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 40
+    },
+    {
+      "task_id": "v10ev_math500_076_st_algebra_2214_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 110
+    },
+    {
+      "task_id": "v10ev_math500_077_prealgebra_1302_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 63
+    },
+    {
+      "task_id": "v10ev_math500_078__prealgebra_192_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 79
+    },
+    {
+      "task_id": "v10ev_math500_079_ate_algebra_776_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_080_st_geometry_283_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 203
+    },
+    {
+      "task_id": "v10ev_math500_081_est_algebra_661_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 90
+    },
+    {
+      "task_id": "v10ev_math500_082_iate_algebra_47_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_083_est_algebra_873_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 203
+    },
+    {
+      "task_id": "v10ev_math500_084_prealgebra_1742_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 140
+    },
+    {
+      "task_id": "v10ev_math500_085_est_algebra_849_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 77
+    },
+    {
+      "task_id": "v10ev_math500_086_st_algebra_1199_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_math500_087_ate_algebra_752_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_088_probability_389_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 103
+    },
+    {
+      "task_id": "v10ev_math500_089_mber_theory_132_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 43
+    },
+    {
+      "task_id": "v10ev_math500_090_recalculus_1082_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_091_mber_theory_483_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 84
+    },
+    {
+      "task_id": "v10ev_math500_092_probability_119_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 59
+    },
+    {
+      "task_id": "v10ev_math500_093_ate_algebra_362_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 293
+    },
+    {
+      "task_id": "v10ev_math500_094_probability_803_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 134
+    },
+    {
+      "task_id": "v10ev_math500_095_probability_377_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 133
+    },
+    {
+      "task_id": "v10ev_math500_096_probability_430_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_math500_097_prealgebra_1458_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 89
+    },
+    {
+      "task_id": "v10ev_math500_098_prealgebra_1747_json",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 85
+    },
+    {
+      "task_id": "v10ev_math500_099_te_algebra_1410_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 131
+    },
+    {
+      "task_id": "v10ev_math500_100_st_algebra_2430_json",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": true,
+      "thought_words": 0
+    },
+    {
+      "task_id": "v10ev_mbpp_117",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 46
+    },
+    {
+      "task_id": "v10ev_mbpp_68",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 44
+    },
+    {
+      "task_id": "v10ev_mbpp_88",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 38
+    },
+    {
+      "task_id": "v10ev_mbpp_135",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 54
+    },
+    {
+      "task_id": "v10ev_mbpp_139",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 28
+    },
+    {
+      "task_id": "v10ev_mbpp_130",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 47
+    },
+    {
+      "task_id": "v10ev_mbpp_19",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 47
+    },
+    {
+      "task_id": "v10ev_mbpp_141",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 43
+    },
+    {
+      "task_id": "v10ev_mbpp_96",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 36
+    },
+    {
+      "task_id": "v10ev_mbpp_120",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 67
+    },
+    {
+      "task_id": "v10ev_mbpp_109",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 76
+    },
+    {
+      "task_id": "v10ev_mbpp_131",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 49
+    },
+    {
+      "task_id": "v10ev_mbpp_67",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 31
+    },
+    {
+      "task_id": "v10ev_mbpp_18",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 50
+    },
+    {
+      "task_id": "v10ev_mbpp_165",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 57
+    },
+    {
+      "task_id": "v10ev_mbpp_87",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 41
+    },
+    {
+      "task_id": "v10ev_mbpp_66",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 39
+    },
+    {
+      "task_id": "v10ev_mbpp_222",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 40
+    },
+    {
+      "task_id": "v10ev_mbpp_132",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 43
+    },
+    {
+      "task_id": "v10ev_mbpp_92",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 50
+    },
+    {
+      "task_id": "v10ev_mbpp_85",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 58
+    },
+    {
+      "task_id": "v10ev_mbpp_115",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 54
+    },
+    {
+      "task_id": "v10ev_mbpp_123",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 75
+    },
+    {
+      "task_id": "v10ev_mbpp_83",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 59
+    },
+    {
+      "task_id": "v10ev_mbpp_143",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 46
+    },
+    {
+      "task_id": "v10ev_mbpp_124",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 44
+    },
+    {
+      "task_id": "v10ev_mbpp_70",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 47
+    },
+    {
+      "task_id": "v10ev_mbpp_16",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 59
+    },
+    {
+      "task_id": "v10ev_mbpp_167",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 34
+    },
+    {
+      "task_id": "v10ev_mbpp_105",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 37
+    },
+    {
+      "task_id": "v10ev_mbpp_164",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 29
+    },
+    {
+      "task_id": "v10ev_mbpp_56",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 55
+    },
+    {
+      "task_id": "v10ev_mbpp_142",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 52
+    },
+    {
+      "task_id": "v10ev_mbpp_118",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 60
+    },
+    {
+      "task_id": "v10ev_mbpp_126",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 44
+    },
+    {
+      "task_id": "v10ev_mbpp_104",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 41
+    },
+    {
+      "task_id": "v10ev_mbpp_116",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 43
+    },
+    {
+      "task_id": "v10ev_mbpp_79",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 44
+    },
+    {
+      "task_id": "v10ev_mbpp_80",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 37
+    },
+    {
+      "task_id": "v10ev_mbpp_84",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 51
+    },
+    {
+      "task_id": "v10ev_mbpp_62",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 36
+    },
+    {
+      "task_id": "v10ev_mbpp_102",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 45
+    },
+    {
+      "task_id": "v10ev_mbpp_14",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 49
+    },
+    {
+      "task_id": "v10ev_mbpp_58",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 35
+    },
+    {
+      "task_id": "v10ev_mbpp_86",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 45
+    },
+    {
+      "task_id": "v10ev_mbpp_93",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 41
+    },
+    {
+      "task_id": "v10ev_mbpp_106",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 41
+    },
+    {
+      "task_id": "v10ev_mbpp_103",
+      "domain": "code",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 58
+    },
+    {
+      "task_id": "v10ev_mbpp_11",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 47
+    },
+    {
+      "task_id": "v10ev_mbpp_64",
+      "domain": "code",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 56
+    },
+    {
+      "task_id": "v10ev_sql_001_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_002_cloud_billing",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 122
+    },
+    {
+      "task_id": "v10ev_sql_003_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 93
+    },
+    {
+      "task_id": "v10ev_sql_004_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 123
+    },
+    {
+      "task_id": "v10ev_sql_005_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 114
+    },
+    {
+      "task_id": "v10ev_sql_006_ecommerce",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 125
+    },
+    {
+      "task_id": "v10ev_sql_007_cloud_billing",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_008_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 101
+    },
+    {
+      "task_id": "v10ev_sql_009_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 116
+    },
+    {
+      "task_id": "v10ev_sql_010_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_011_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 114
+    },
+    {
+      "task_id": "v10ev_sql_012_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 94
+    },
+    {
+      "task_id": "v10ev_sql_013_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 135
+    },
+    {
+      "task_id": "v10ev_sql_014_supply_chain",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 113
+    },
+    {
+      "task_id": "v10ev_sql_015_fintech_ledger",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_sql_016_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_017_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_018_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 93
+    },
+    {
+      "task_id": "v10ev_sql_019_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 123
+    },
+    {
+      "task_id": "v10ev_sql_020_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 113
+    },
+    {
+      "task_id": "v10ev_sql_021_ecommerce",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 125
+    },
+    {
+      "task_id": "v10ev_sql_022_cloud_billing",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 114
+    },
+    {
+      "task_id": "v10ev_sql_023_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 101
+    },
+    {
+      "task_id": "v10ev_sql_024_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 116
+    },
+    {
+      "task_id": "v10ev_sql_025_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_026_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 115
+    },
+    {
+      "task_id": "v10ev_sql_027_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 94
+    },
+    {
+      "task_id": "v10ev_sql_028_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 135
+    },
+    {
+      "task_id": "v10ev_sql_029_supply_chain",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 113
+    },
+    {
+      "task_id": "v10ev_sql_030_fintech_ledger",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_sql_031_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_032_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_033_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 93
+    },
+    {
+      "task_id": "v10ev_sql_034_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 123
+    },
+    {
+      "task_id": "v10ev_sql_035_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 112
+    },
+    {
+      "task_id": "v10ev_sql_036_ecommerce",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 125
+    },
+    {
+      "task_id": "v10ev_sql_037_cloud_billing",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_038_hospital_ops",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 103
+    },
+    {
+      "task_id": "v10ev_sql_039_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 116
+    },
+    {
+      "task_id": "v10ev_sql_040_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 117
+    },
+    {
+      "task_id": "v10ev_sql_041_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 115
+    },
+    {
+      "task_id": "v10ev_sql_042_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 94
+    },
+    {
+      "task_id": "v10ev_sql_043_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 138
+    },
+    {
+      "task_id": "v10ev_sql_044_supply_chain",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 113
+    },
+    {
+      "task_id": "v10ev_sql_045_fintech_ledger",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 126
+    },
+    {
+      "task_id": "v10ev_sql_046_ecommerce",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 108
+    },
+    {
+      "task_id": "v10ev_sql_047_cloud_billing",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 118
+    },
+    {
+      "task_id": "v10ev_sql_048_hospital_ops",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 93
+    },
+    {
+      "task_id": "v10ev_sql_049_supply_chain",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 109
+    },
+    {
+      "task_id": "v10ev_sql_050_fintech_ledger",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": true,
+      "unclosed_think": false,
+      "thought_words": 97
+    }
+  ]
+}

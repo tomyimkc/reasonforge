@@ -1,0 +1,51 @@
+{
+    "adapter_path": "./runs/flagship_v10/armB_backward_trace_inv/adapters",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "./runs/flagship_v10/armB_backward_trace_inv/mlx_lora_config.yaml",
+    "data": "./runs/flagship_v10/armB_backward_trace_inv/mlx_data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 75,
+    "learning_rate": 3e-05,
+    "lora_parameters": {
+        "rank": 32,
+        "scale": 2.0,
+        "dropout": 0.0,
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj"
+        ]
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 4096,
+    "model": "mlx-community/Qwen3-1.7B-4bit",
+    "num_layers": -1,
+    "optimizer": "adamw",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 25,
+    "seed": 0,
+    "steps_per_eval": 25,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": -1
+}

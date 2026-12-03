@@ -1,0 +1,399 @@
+{
+  "arm": "onehop40_armD_hybrid_4gate_fusion",
+  "passed": 26,
+  "total": 40,
+  "pass_rate": 0.65,
+  "wilson_95_ci": [
+    0.4951,
+    0.7787
+  ],
+  "explicit_think_count": 0,
+  "unclosed_think_count": 0,
+  "avg_thought_words": 0.0,
+  "domain_breakdown": {
+    "code": {
+      "passed": 4,
+      "total": 10,
+      "pass_rate": 0.4
+    },
+    "math_logic": {
+      "passed": 6,
+      "total": 10,
+      "pass_rate": 0.6
+    },
+    "sql_data": {
+      "passed": 6,
+      "total": 10,
+      "pass_rate": 0.6
+    },
+    "tool_mcp": {
+      "passed": 10,
+      "total": 10,
+      "pass_rate": 1.0
+    }
+  },
+  "passed_flags": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false
+  ],
+  "tasks": [
+    {
+      "task_id": "ho_code_01_clamp_walk",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_02_strictly_increasing_runs",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_03_chunk_with_padding",
+      "domain": "code",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_04_invert_multimap",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_05_safe_matrix_trace",
+      "domain": "code",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_06_second_distinct_max",
+      "domain": "code",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_07_slugify_clean",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_08_pair_sum_count_unique",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_09_ema_filter_none",
+      "domain": "code",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_code_10_rotate_sublist",
+      "domain": "code",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_01_project_billable",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_02_warehouse_net_stock",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_03_clinic_completed_visits",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_04_campaign_paid_clicks",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_05_queue_sla_breaches",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_06_user_verified_emails",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_07_repo_open_critical_bugs",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_08_plan_annual_mrr",
+      "domain": "sql_data",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_09_sensor_high_temp_max",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_sql_10_wallet_settled_balance",
+      "domain": "sql_data",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_01_resize_pool",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_02_drain_node",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_03_create_index",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_04_budget_alert",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_05_failover_dns",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_06_schedule_vacuum",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_07_toggle_flag",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_08_export_audit",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_09_throttle_tenant",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_mcp_10_mount_checkpoint",
+      "domain": "tool_mcp",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_01_cache_latency",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_02_three_set_overlap",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_03_drain_fill",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_04_roundtrip_harmonic",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_05_mod_power",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_06_directed_pairs",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_07_discount_markup",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_08_detector_flags",
+      "domain": "math_logic",
+      "passed": true,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_09_gpu_batch_tokens",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    },
+    {
+      "task_id": "ho_math_10_pigeonhole_racks",
+      "domain": "math_logic",
+      "passed": false,
+      "has_think": false,
+      "unclosed_think": false,
+      "thought_words": 0
+    }
+  ]
+}

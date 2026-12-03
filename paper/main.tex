@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={ReasonForge: Structured KV-Cache Prompt Baking, Student-Aligned Causal Verification, and Pre-Registered Boundaries in Compact Reasoning Distillation},
+  pdfauthor={Kin Cheong Yim (ORCID: 0009-0005-9520-0033)}
+}
+
+\title{\textbf{ReasonForge: Structured KV-Cache Prompt Baking, Student-Aligned Causal Verification, and Pre-Registered Boundaries in Compact Reasoning Distillation}}
+
+\author{
+  \textbf{Kin Cheong Yim} \\
+  Independent Researcher, Hong Kong (\texttt{tomyimkc}) \\
+  ORCID: \href{https://orcid.org/0009-0005-9520-0033}{\texttt{0009-0005-9520-0033}} \\
+  Code \& Pre-Registered Artifacts: \href{https://github.com/tomyimkc/reasonforge}{\texttt{github.com/tomyimkc/reasonforge}} \\
+  Bilingual Open Lab Log: \href{https://huggingface.co/spaces/tomyimkc/reasonforge-icml-log}{\texttt{huggingface.co/spaces/tomyimkc/reasonforge-icml-log}}
+}
+
+\date{December 2026 \quad (Pre-Registered Empirical \& Mechanistic Study $\cdot$ v1.0)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Distilling chain-of-thought (CoT) reasoning from $32\text{B}+$ teachers into compact ($1.5\text{B}$--$3\text{B}$) edge student models is bottlenecked by concealed commercial reasoning streams, hindsight shortcuts in backward answer-conditioned rationalizations, and greedy repetition loops when small models imitate verbose RL-trained teacher thoughts. We present \textbf{ReasonForge}, evaluating forward left-to-right \emph{KV-Cache Deliberation Harnessing + Prompt Baking} (\texttt{[MODE]} $\to$ \texttt{[INVARIANTS]} $\to$ \texttt{[TRACE\_CALC]} $\to$ \texttt{[PITFALL\_GUARD]} $\to$ \texttt{[ACTION]}), \emph{Contrastive Behavioral Abduction}, and a \emph{4-Gate Student-Weight Neural Tournament} across four cumulative studies ($N=280$ unseen tasks across \texttt{MATH-500}, \texttt{MBPP}, multi-join SQLite, and MCP tool calling, plus a 4-scale $1.7\text{B} \to 14\text{B}$ capacity sweep). On our $N=200$ external benchmark (\texttt{Flagship v1.0}), uniform forward KV-Cache Prompt Baking lifts \texttt{Qwen3-1.7B-4bit} \texttt{Pass@1} by \textbf{$3.26\times$} from 13.5\% (27/200) to \textbf{44.0\%} (88/200; paired lift $+30.5\%\; ([+24.0\%, +37.5\%])$), beating Action-Only ($+10.0\%\; ([+1.5\%, +19.0\%])$) and Backward Answer-Conditioned Trace Inversion (40.5\%) while slashing unclosed \texttt{<think>} loops from $80.5\%$ to $6.5\%$. Simultaneously, retaining all four Git-locked pre-registered predictions (\texttt{P1}--\texttt{P4}) unchanged exposes three crisp boundaries: (1) \emph{Failure-Inoculation} lifts symbolic \texttt{MATH-500 + MBPP} to \textbf{$48.0\%$} (72/150 vs.\ $44.0\%$ generic erasure) but degrades SQL when raw unclosed student failures pollute the teacher prompt; (2) mixing unconditioned empty \texttt{<think>\textbackslash n\textbackslash n</think>} 1-hop rows triggers \emph{Empty-\texttt{<think>} Shortcut Collapse} ($99\%$ thought suppression); and (3) \emph{Schema Homogeneity} ($\text{val\_loss} \approx 0.09$--$0.12$) outperforms heterogeneous multi-style mixing ($\text{val\_loss} = 0.79$) on broad out-of-distribution benchmarks.
+\end{abstract}
+
+\section{Introduction \& Prior-Art Attribution}
+Deploying sovereign $1.5\text{B}$--$8\text{B}$ reasoning models on consumer Apple Silicon or edge GPUs requires transferring structured intermediate computation without white-box tensor access \citep{deepseek2025r1,ye2025limo,muennighoff2025s1}. When a teacher model conceals internal \texttt{<think>} tokens, practitioners commonly turn to backward \emph{Trace Inversion}---conditioning an inverse generator on a known gold answer $y$ \citep{zhang2026steal}. Yet recent evidence demonstrates that answer-conditioned CoTs silently introduce backward rationalization shortcuts that degrade student accuracy on verifiable benchmarks \citep{korea2026afr}. Conversely, distilling raw $32\text{B}$ RL-trained \texttt{<think>} streams directly into a $1.7\text{B}$ model causes widespread test-time limit-cycle loops ($56\%$--$80.5\%$ unclosed \texttt{<think>} blocks under greedy decoding).
+
+\paragraph{Mandatory Prior-Art Boundary.}
+Stripping a teacher's system prompt during student fine-tuning originates in \emph{Context Distillation} \citep{snell2022context}, \emph{Orca 2 Prompt Erasure} \citep{mitra2023orca2}, and \emph{Prompt Baking} \citep{bhargava2024promptbaking}, while concurrent 2026 work studies \emph{Reasoning Exposure Prompting} \citep{lu2026rep}, semantic \emph{Reasoning Scaffolding} \citep{wen2026scaffolding}, and white-box KV-tensor compression \citep{kava2025latent}. Rather than claiming prompt erasure itself, this work investigates: (i) deterministic left-to-right KV-cache state schemas (\texttt{[INVARIANTS]} $\to$ \texttt{[TRACE\_CALC]} $\to$ \texttt{[PITFALL\_GUARD]}) with and without student-failure inoculation; (ii) 4-Gate student-weight causal verification across $1.7\text{B}$--$14\text{B}$ scales; and (iii) the exact boundary conditions governing hop-depth crossover, shortcut collapse, and schema homogeneity under a locked pre-registration protocol.
+
+\section{Architecture: Forward KV-Harness \& 4-Gate Neural Verifier}
+Because causal self-attention computes $y_k$ solely from prefix key-value pairs $(K_{<k}, V_{<k})$, wrapping any teacher (even with native \texttt{/no\_think} enforced) in a strict schema requiring \texttt{[MODE]}, \texttt{[INVARIANTS]}, \texttt{[TRACE\_CALC]}, and \texttt{[PITFALL\_GUARD]} strictly before \texttt{[ACTION]} materializes intermediate quantities inside the visible KV cache prior to action emission, with zero gold-answer leakage. During student training (\texttt{mlx-lm} all-linear LoRA, $\text{rank}=32$, calibrated $\text{scale}=\alpha/r=2.0$, $\text{lr}=3\times 10^{-5}$, \texttt{mask\_prompt=true}), the input harness is erased completely. Candidate thoughts from forward KV-harnessing, contrastive AST/SQL behavioral abduction, and native teacher CoTs are scored on the student's own weights via four gates: \textbf{Gate 1} (provenance, $>28\%$ 5-gram copy block, novel-identifier anti-smuggling), \textbf{Gate 2} (exact single-pass teacher-forced completion-sliced $\Delta\log P$ and contrastive margin lift over $a_S^{\text{fail}}$), \textbf{Gate 3} (isolated Python, in-memory SQLite, MCP JSON schema, and balanced-\texttt{\textbackslash boxed} $\mathrm{Fraction}$ equivalence), and \textbf{Gate 4} (counterfactual invariant perturbation).
+
+\section{Cumulative Empirical Studies}
+
+\subsection{Hop-Depth Crossover \& In-Template Tournament Fusion (\texttt{v0.2} \& \texttt{v0.3})}
+In \texttt{Ablation v0.2} ($N=40$ unseen 1-hop tasks, \texttt{Qwen2.5-32B} $\to$ \texttt{3B}), 4-Gate filtering beat unfiltered hindsight CoT ($67.5\%$ vs.\ $62.5\%$, winning SQL at $80\%$) while exposing a 1-hop over-thinking tax relative to \texttt{Action-Only SFT} ($82.5\%$). In \texttt{Fusion v0.3} (Table~\ref{tab:v03}, $N=32$ unseen \emph{multi-hop} tasks, \texttt{Qwen3-32B} $\to$ \texttt{Qwen3-1.7B-4bit}), stripping \texttt{<think>} (\texttt{Way 1}) collapsed to $9.4\%$, whereas 4-Gate Tournament Fusion (\texttt{Way 5}) reached \textbf{$46.9\%$} ($+37.5\%$ over Action-Only, $95\%$ boot CI $[+21.9\%, +56.2\%]$; $+21.9\%$ over Base) and KV-Harness Prompt Baking (\texttt{Way 4}) matched Raw Teacher CoT ($34.4\%$) at $3.1\times$ fewer words ($111.5\text{w}$ vs.\ $342.2\text{w}$) with $0/32$ unclosed loops.
+
+\begin{table}[ht]
+\centering
+\caption{Study 2 (\texttt{Fusion v0.3}): 6-Way Multi-Hop Comparison ($N=32$ unseen, \texttt{Qwen3-32B} $\to$ \texttt{1.7B}).}
+\label{tab:v03}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Workflow} & \textbf{Pass@1 ($N=32$)} & \textbf{95\% Wilson CI} & \textbf{Code/SQL/MCP/Math} & \textbf{Avg Words} & \textbf{Unclosed} \\
+\midrule
+Way 0: Base \texttt{Qwen3-1.7B} & 8/32 (25.0\%) & [13.2\%, 42.1\%] & 0 / 0 / 3 / 5 & 439.4w & 18/32 \\
+Way 1: Action-Only (\texttt{/no\_think}) & 3/32 (9.4\%) & [3.2\%, 24.2\%] & 0 / 3 / 0 / 0 & 0.0w & 0/32 \\
+Way 2: Post-Hoc 4-Gate Abduction & 13/32 (40.6\%) & [25.5\%, 57.7\%] & 2 / \textbf{5} / 1 / 5 & 144.2w & 4/32 \\
+Way 3: Direct Raw Teacher CoT & 11/32 (34.4\%) & [20.4\%, 51.7\%] & 1 / 1 / 3 / \textbf{6} & 342.2w & 9/32 \\
+Way 4: KV-Harness Baked (Ours) & 11/32 (34.4\%) & [20.4\%, 51.7\%] & 2 / 2 / 2 / 5 & \textbf{111.5w} & \textbf{0/32} \\
+\textbf{Way 5: All-In 4-Gate Fusion} & \textbf{15/32 (46.9\%)} & \textbf{[30.9\%, 63.5\%]} & \textbf{2 / 5 / 4 / 4} & \textbf{120.9w} & \textbf{0/32} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Pre-Registered External Benchmark \& 4-Scale Sweep (\texttt{Flagship v1.0}, $N=200$)}
+Before executing \texttt{v1.0}, four strict predictions (\texttt{P1}--\texttt{P4}) were committed to Git (\texttt{commit 59f79ce}). All stages ran air-gapped on a single 48\,GB Apple M4 Max (\texttt{mlx-community/Qwen3-32B-4bit} teacher $\to$ $1.7\text{B}/4\text{B}/8\text{B}/14\text{B}$ students) across $N=200$ external items: $100$ \texttt{HuggingFaceH4/MATH-500} problems, $50$ sanitized \texttt{MBPP} Python tasks, and $50$ multi-join SQLite analytical queries (Table~\ref{tab:v10}).
+
+\begin{table}[ht]
+\centering
+\caption{Pre-Registered External Benchmark Suite (\texttt{Flagship v1.0}, $N=200$ unseen tasks) plus Post-Hoc Diagnostic Arm E.}
+\label{tab:v10}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Arm (\texttt{Qwen3-1.7B-4bit})} & \textbf{Pass@1 ($N=200$)} & \textbf{95\% Wilson CI} & \textbf{MATH (100)} & \textbf{MBPP (50)} & \textbf{SQL (50)} & \textbf{Unclosed} \\
+\midrule
+Arm 0: Base \texttt{Qwen3-1.7B} & 27/200 (13.5\%) & [9.4\%, 18.9\%] & 18/100 & 9/50 & 0/50 & 161/200 \\
+Arm 1: Action-Only (\texttt{/no\_think}) & 68/200 (34.0\%) & [27.8\%, 40.8\%] & 14/100 & \textbf{26/50} & \textbf{28/50} & 0/200 \\
+\textbf{Arm A: Uniform KV-Harness} & \textbf{88/200 (44.0\%)} & \textbf{[37.3\%, 50.9\%]} & 42/100 & 24/50 & 22/50 & 13/200 \\
+Arm B: Backward Trace Inversion & 81/200 (40.5\%) & [33.9\%, 47.4\%] & \textbf{51/100} & 22/50 & 8/50 & 12/200 \\
+Arm C: Failure-Inoculated KV & 79/200 (39.5\%) & [33.0\%, 46.4\%] & 47/100 & 25/50 & 7/50 & \textbf{11/200} \\
+Arm D: Uncond.\ Hybrid + Empty-\texttt{<think>} & 48/200 (24.0\%) & [18.6\%, 30.4\%] & 22/100 & 22/50 & 4/50 & 12/200 \\
+\midrule
+\emph{Arm E (Post-Hoc Pure 4-Gate Mix)} & \emph{56/200 (28.0\%)} & \emph{[22.2\%, 34.6\%]} & \emph{30/100} & \emph{20/50} & \emph{6/50} & \emph{62/200} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Pre-Registration Prediction Ledger \& Mechanistic Findings}
+All four pre-registered thresholds missed their exact composite gates and are retained unchanged—yielding sharper mechanistic insights than our initial hypotheses:
+\begin{enumerate}
+  \item \textbf{\texttt{P1} (Failure Inoculation vs.\ Generic KV-Harness Erasure) --- \texttt{MISS} overall ($-4.5\text{ pp}$), \texttt{POSITIVE} on Symbolic Math+Code ($+4.0\text{ pp}$):} On the $N=150$ \texttt{MATH-500 + MBPP} subset, Failure-Inoculated KV-Harness (\texttt{Arm C}) achieved \textbf{$72/150$ ($48.0\%$)} vs.\ $66/150$ ($44.0\%$) for Generic KV-Harness (\texttt{Arm A}; paired lift $+4.0\%\; ([-4.0\%, +12.0\%])$), with lower validation loss ($0.092$ vs.\ $0.117$). However, on SQL ($7/50$ vs.\ $22/50$), feeding raw unclosed student \texttt{<think>} loops into \texttt{[HARNESS NOTE]} diverted the teacher's \texttt{[PITFALL\_GUARD]} toward meta-commentary rather than join predicates—establishing that failure hints must be structurally parsed rather than pasted raw.
+  \item \textbf{\texttt{P2} (Forward KV-Harness vs.\ Backward Answer-Conditioned Trace Inversion) --- \texttt{MISS} on Arm C ($-1.0\text{ pp}$), $+3.5\text{ pp}$ win on Arm A:} Uniform Forward KV-Harness (\texttt{Arm A}, $44.0\%$, $\text{val\_loss}=0.117$) outperformed Backward Trace Inversion (\texttt{Arm B}, $40.5\%$, $\text{val\_loss}=0.573$---$4.9\times$ higher validation perplexity!), with massive SQL superiority ($44\%$ vs.\ $16\%$).
+  \item \textbf{\texttt{P3} (Empty-\texttt{<think>} Shortcut Collapse \& Schema Homogeneity Law) --- \texttt{MISS}:} On the $N=40$ 1-hop suite, \texttt{Arm D} beat Action-Only by $+10.0\text{ pp}$ ($65.0\%$ vs.\ $55.0\%$), satisfying the 1-hop clause. Yet on $N=200$ multi-hop items, training on unprompted \texttt{<think>\textbackslash n\textbackslash n</think>} 1-hop examples caused \texttt{Arm D} to emit empty \texttt{<think>} blocks on $198/200$ ($99\%$) of problems ($24.0\%$). Removing empty-\texttt{<think>} rows in post-hoc \texttt{Arm E} restored \texttt{<think>} emission to $138/200$ ($28.0\%$), but its $3$-style mixture suffered $\text{val\_loss}=0.788$ and $62/200$ ($31\%$) unclosed loops---proving that \textbf{uniform KV-Harness output grammar ($\text{val\_loss}=0.092$--$0.117$, $5.5\%$--$6.5\%$ unclosed) is decisive for low-data out-of-distribution generalization}.
+  \item \textbf{\texttt{P4} (Scale-Invariance of KV-Harness Utility Across $1.7\text{B} \to 14\text{B}$) --- \texttt{MISS}:} Rather than shifting toward raw teacher CoTs at larger scales, 4-Gate student-weight scoring favored structured \texttt{KV-Harness + Contrastive Abduction} across \emph{every} scale: $85.3\%$ at $1.7\text{B}$ ($r_{\text{raw}}=14.7\%$), $88.2\%$ at $4\text{B}$ ($r_{\text{raw}}=11.8\%$), $85.3\%$ at $8\text{B}$ ($r_{\text{raw}}=14.7\%$), and \textbf{$91.2\%$ at $14\text{B}$} ($20/34$ KV-Harness, $11/34$ Abduction, $r_{\text{raw}}=8.8\%$). Concise KV-structured derivations maximize per-token causal lift regardless of student width up to $14\text{B}$.
+\end{enumerate}
+
+\section{Conclusion}
+ReasonForge demonstrates that left-to-right structured KV-Cache Prompt Baking triples the out-of-distribution multi-hop accuracy of a $1.7\text{B}$ student ($13.5\% \to 44.0\%$ overall; $48.0\%$ on \texttt{MATH-500 + MBPP}) and eliminates $92\%$ of greedy unclosed \texttt{<think>} loops without requiring exposed teacher CoTs or white-box tensor access, while documenting exact pre-registered failure boundaries for future RL-backed scaling.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,57 @@
+{
+  "arm": "armC_kv_inoculated",
+  "selected_step": 75,
+  "best_val_loss": 0.092,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 2.476
+    },
+    {
+      "iter": 10,
+      "train_loss": 1.163
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.655
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.447
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.785
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.772
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.171
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.312
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.322
+    },
+    {
+      "iter": 70,
+      "train_loss": 0.361
+    },
+    {
+      "iter": 75,
+      "val_loss": 0.092
+    },
+    {
+      "iter": 75,
+      "train_loss": 0.326
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/armC_kv_inoculated/adapters",
+  "adapter_sha256": "5a7b3598ec7b6fa1937cf7940b5343dba3749946e55d34b3805f7a0f9d293e91"
+}

@@ -1,0 +1,57 @@
+{
+  "arm": "arm1_action_only",
+  "selected_step": 75,
+  "best_val_loss": 0.047,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 1.679
+    },
+    {
+      "iter": 10,
+      "train_loss": 1.123
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.317
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.207
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.416
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.292
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.078
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.187
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.151
+    },
+    {
+      "iter": 70,
+      "train_loss": 0.196
+    },
+    {
+      "iter": 75,
+      "val_loss": 0.047
+    },
+    {
+      "iter": 75,
+      "train_loss": 0.121
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/arm1_action_only/adapters",
+  "adapter_sha256": "2b35e913996b9d4dcf6eb5298264bda1fb6257c1b1a13bc076135c276fdaad7d"
+}

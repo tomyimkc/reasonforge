@@ -1,0 +1,57 @@
+{
+  "arm": "armD_hybrid_4gate_fusion",
+  "selected_step": 50,
+  "best_val_loss": 0.132,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 2.476
+    },
+    {
+      "iter": 10,
+      "train_loss": 0.975
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.836
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.469
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.711
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.736
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.132
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.32
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.385
+    },
+    {
+      "iter": 70,
+      "train_loss": 0.375
+    },
+    {
+      "iter": 75,
+      "val_loss": 0.204
+    },
+    {
+      "iter": 75,
+      "train_loss": 0.381
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/armD_hybrid_4gate_fusion/adapters",
+  "adapter_sha256": "1c3008e2d90b634e42cab351b3ef40498c24885abe2d80a91ef80890c1395431"
+}

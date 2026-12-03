@@ -1,0 +1,57 @@
+{
+  "arm": "armA_orca2_generic",
+  "selected_step": 75,
+  "best_val_loss": 0.117,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 2.476
+    },
+    {
+      "iter": 10,
+      "train_loss": 1.086
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.631
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.261
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.706
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.609
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.133
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.259
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.323
+    },
+    {
+      "iter": 70,
+      "train_loss": 0.265
+    },
+    {
+      "iter": 75,
+      "val_loss": 0.117
+    },
+    {
+      "iter": 75,
+      "train_loss": 0.232
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/armA_orca2_generic/adapters",
+  "adapter_sha256": "3d54e4d84e38ef1ab2b08235030c9828c305a4239efa33b8e5fa5692fa2f4eaf"
+}

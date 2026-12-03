@@ -1,0 +1,57 @@
+{
+  "arm": "armB_backward_trace_inv",
+  "selected_step": 50,
+  "best_val_loss": 0.573,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 1.586
+    },
+    {
+      "iter": 10,
+      "train_loss": 0.86
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.742
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.615
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.429
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.443
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.573
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.29
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.245
+    },
+    {
+      "iter": 70,
+      "train_loss": 0.17
+    },
+    {
+      "iter": 75,
+      "val_loss": 0.668
+    },
+    {
+      "iter": 75,
+      "train_loss": 0.175
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/armB_backward_trace_inv/adapters",
+  "adapter_sha256": "9700b600001fd48d693231b2c3404fd0418f8d9f37a9166c92bb3d3a646712b4"
+}

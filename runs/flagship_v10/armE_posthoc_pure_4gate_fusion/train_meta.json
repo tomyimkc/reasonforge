@@ -1,0 +1,49 @@
+{
+  "arm": "armE_posthoc_pure_4gate_fusion",
+  "selected_step": 25,
+  "best_val_loss": 0.788,
+  "curve": [
+    {
+      "iter": 1,
+      "val_loss": 1.853
+    },
+    {
+      "iter": 10,
+      "train_loss": 1.201
+    },
+    {
+      "iter": 20,
+      "train_loss": 0.915
+    },
+    {
+      "iter": 25,
+      "val_loss": 0.788
+    },
+    {
+      "iter": 30,
+      "train_loss": 0.623
+    },
+    {
+      "iter": 40,
+      "train_loss": 0.438
+    },
+    {
+      "iter": 50,
+      "val_loss": 0.811
+    },
+    {
+      "iter": 50,
+      "train_loss": 0.316
+    },
+    {
+      "iter": 60,
+      "val_loss": 0.771
+    },
+    {
+      "iter": 60,
+      "train_loss": 0.351
+    }
+  ],
+  "adapter_dir": "./runs/flagship_v10/armE_posthoc_pure_4gate_fusion/adapters",
+  "adapter_sha256": "87d19b28f3ced9e81d1ec3a1e3a9a4d35c9b5b67c94180c64ee39cc5c0c912d5"
+}
